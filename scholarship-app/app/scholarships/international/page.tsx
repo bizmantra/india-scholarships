@@ -334,7 +334,8 @@ export default async function InternationalScholarshipsPage() {
                                     flag: '🇺🇸',
                                     links: [
                                         { label: 'PhD', href: '/scholarships-for/phd/in/usa' },
-                                        { label: 'MBA', href: '/scholarships-for/mba/in/usa' }
+                                        { label: 'MBA', href: '/scholarships-for/mba/in/usa' },
+                                        { label: 'Full Study Guide →', href: '/study-abroad/study-in/usa' }
                                     ]
                                 },
                                 {
@@ -353,7 +354,8 @@ export default async function InternationalScholarshipsPage() {
                                     flag: '🇩🇪',
                                     links: [
                                         { label: 'PhD', href: '/scholarships-for/phd/in/germany' },
-                                        { label: 'MBA', href: '/scholarships-for/mba/in/germany' }
+                                        { label: 'MBA', href: '/scholarships-for/mba/in/germany' },
+                                        { label: 'Full Study Guide →', href: '/study-abroad/study-in/germany' }
                                     ]
                                 },
                                 {

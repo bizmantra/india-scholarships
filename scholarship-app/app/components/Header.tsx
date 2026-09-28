@@ -255,6 +255,22 @@ export default function Header() {
                             </span>
                             <ArrowRight className="h-4 w-4 shrink-0 text-brand" />
                         </a>
+                        <div className="flex gap-2 pl-1">
+                            <Link
+                                href="/study-abroad/study-in/germany"
+                                onClick={() => setShowMobileMenu(false)}
+                                className="flex-1 text-center px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs font-semibold text-gray-700 hover:bg-gray-100 transition-colors"
+                            >
+                                🇩🇪 Study in Germany
+                            </Link>
+                            <Link
+                                href="/study-abroad/study-in/usa"
+                                onClick={() => setShowMobileMenu(false)}
+                                className="flex-1 text-center px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs font-semibold text-gray-700 hover:bg-gray-100 transition-colors"
+                            >
+                                🇺🇸 Study in USA
+                            </Link>
+                        </div>
 
                         {/* 2. Browse Category Chips */}
                         <div className="space-y-2">

@@ -259,6 +259,12 @@ export default async function ScholarshipDetail({ params }: { params: Promise<{ 
     const relevantNews = getNewsForScholarship(scholarship.slug);
     const bestFitPillar = getPillarForScholarship(scholarship);
 
+    // Bridge to the relevant Study Abroad country hub for launched-country scholarships
+    const STUDY_ABROAD_COUNTRY_SLUGS: Record<string, string> = { germany: 'germany', 'united states': 'usa' };
+    const studyAbroadCountrySlug = scholarship.country_of_study
+        ? STUDY_ABROAD_COUNTRY_SLUGS[scholarship.country_of_study.toLowerCase()]
+        : undefined;
+
     // Dynamic deadline check (relative to India's current date boundary)
     const today = new Date();
     today.setHours(0, 0, 0, 0);
@@ -639,6 +645,23 @@ export default async function ScholarshipDetail({ params }: { params: Promise<{ 
                                     <div>
                                         <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 block mb-0.5">Understand the bigger picture</span>
                                         <span className="text-sm font-bold text-google-blue">{bestFitPillar.title}</span>
+                                    </div>
+                                </div>
+                                <ChevronRight className="h-4 w-4 text-gray-400 shrink-0 group-hover:translate-x-0.5 transition-transform" />
+                            </Link>
+                        )}
+
+                        {/* Bridge to Study Abroad country hub */}
+                        {studyAbroadCountrySlug && (
+                            <Link
+                                href={`/study-abroad/study-in/${studyAbroadCountrySlug}`}
+                                className="flex items-center justify-between gap-4 py-3 border-t border-b border-gray-100 hover:text-google-blue transition-colors group"
+                            >
+                                <div className="flex items-center gap-3">
+                                    <Globe className="h-4 w-4 text-google-blue shrink-0" />
+                                    <div>
+                                        <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 block mb-0.5">Plan the full journey</span>
+                                        <span className="text-sm font-bold text-google-blue">{scholarship.country_of_study} Study Abroad Guide: costs, universities, visas & loans</span>
                                     </div>
                                 </div>
                                 <ChevronRight className="h-4 w-4 text-gray-400 shrink-0 group-hover:translate-x-0.5 transition-transform" />
