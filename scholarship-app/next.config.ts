@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     '/*': ['./data/scholarships.db'],
     '/api/search': ['./data/scholarships.db'],
+    '/api/assistant': ['./data/scholarships.db', './content/**/*.md'],
   },
   experimental: {
     staticGenerationMaxConcurrency: 8,
