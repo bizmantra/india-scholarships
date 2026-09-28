@@ -1,0 +1,226 @@
+{
+  "main": {
+    "id": "38d9a535604ff293",
+    "type": "split",
+    "children": [
+      {
+        "id": "324746d27bd32afe",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "08d0265b1a44cda1",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "New tab"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "9ba5b7c67e3ac464",
+    "type": "split",
+    "children": [
+      {
+        "id": "fc30fb4fce7d7296",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "438a770fa8a46605",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "c709a31ae6dc30b4",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "bf71496478d00fe6",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "ad1a312bd1a553ef",
+    "type": "split",
+    "children": [
+      {
+        "id": "5df72c29cb26d822",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "45425c52e3f937ed",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "977c3142737b553b",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "e0f45b354092d372",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "595db3710ff5b70c",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "37cce05a2a418f6d",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          },
+          {
+            "id": "442fc7ae2506bb6e",
+            "type": "leaf",
+            "state": {
+              "type": "agent-chat-view",
+              "state": {},
+              "icon": "brain-cog",
+              "title": "Chat with agent"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false,
+      "audio-recorder:Start/stop recording": false,
+      "obsidian-kanban:Create new board": false,
+      "ai-agent:Chat with Agent": false,
+      "operon:Create New Operon Task": false,
+      "operon:Operon Filter View": false,
+      "operon:Task Finder": false,
+      "operon:Operon Calendar": false,
+      "operon:Operon Kanban": false,
+      "operon:Open Pinned Tasks": false
+    }
+  },
+  "active": "08d0265b1a44cda1",
+  "lastOpenFiles": [
+    "Operon/Tasks",
+    "Operon",
+    "Operon/Demo Workspace/Set Up Your Obsidian Vault with Operon.md",
+    "Operon/Demo Workspace/Operon Command Palette.md",
+    "Operon/Demo Workspace/Operon Basics Project.md",
+    "Test.md",
+    "Operon/Demo Workspace",
+    "Chats/chat-2026-07-08T07-57-24-307Z.md",
+    "Chats",
+    "Untitled/Untitled 1.canvas",
+    "Untitled/Untitled.canvas",
+    "Untitled/Untitled.base",
+    "scholarship-app/data/content-gap-report.md",
+    "Untitled",
+    "scholarship-app/google_ads_api_design_document.pdf",
+    "scholarship-app/Obsidian",
+    "scholarship-app/scripts/temp-analyze-states.js",
+    "scholarship-app/data/scholarships.db-shm",
+    "docs/ChatGPT_Research_Claude_Onboarding_Brief_2026-06-27.md",
+    "docs/ChatGPT_Research_Platform_Generalization_2026-06-27.md",
+    "docs/ChatGPT_Research_Data_SEO_Content_2026-06-27.md",
+    "docs/ChatGPT_Research_ChatGPT_Onboarding_Advice_2026-06-27.md",
+    "docs/ChatGPT_Research_Architectural_Handoff_2026-06-27.md",
+    "PRODUCT_VISION_STRATEGY_TACTICS.md",
+    "README.md"
+  ]
+}
