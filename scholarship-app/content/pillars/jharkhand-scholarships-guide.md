@@ -21,7 +21,8 @@ hubLinks:
     href: "/pillars/sc-st-scholarships-india-guide"
   - label: "OBC Scholarships in India: Complete Guide"
     href: "/pillars/obc-scholarships-guide"
-relatedArticleSlugs: []
+relatedArticleSlugs:
+  - "how-to-apply-jharkhand-ekalyan-scholarship"
 takeaways:
   - "Jharkhand's main scholarship system runs through e-Kalyan, the state's welfare department portal — most Post-Matric support for SC, ST, and OBC students goes through it."
   - "Jharkhand also runs a dedicated overseas scholarship, the Marang Gomke Jaipal Singh Munda Overseas Scholarship, for ST students pursuing higher education abroad."

@@ -25,6 +25,7 @@ hubLinks:
 relatedArticleSlugs:
   - "engineering-btech-csr-scholarships"
   - "polytechnic-diploma-grants"
+  - "how-to-apply-aicte-pragati-scholarship"
 takeaways:
   - "Engineering scholarships come from four different sources — AICTE/government schemes, your state, corporate CSR programs, and research fellowships for postgraduate work. Most students only check one."
   - "A large share of engineering-specific funding is either girls-only (like AICTE Pragati) or tied to a specific state or category — check eligibility carefully rather than assuming a scheme applies to you."

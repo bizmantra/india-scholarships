@@ -22,6 +22,7 @@ hubLinks:
     href: "/pillars/sc-st-scholarships-india-guide"
 relatedArticleSlugs:
   - "nsp-otr-face-auth-otp-errors-fix"
+  - "how-to-apply-pm-usp-csss-scholarship"
 takeaways:
   - "NSP is not one scholarship — it's a shared application portal for over a hundred central government and UGC/AICTE scholarships, plus some state schemes."
   - "You register once on NSP (called OTR — One-Time Registration), and the portal then matches you to schemes you're eligible for based on your profile."

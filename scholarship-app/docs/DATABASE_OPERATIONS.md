@@ -78,6 +78,12 @@ Workflows that write the production database share the `database-writes` concurr
 New agent workflows: GitHub can only start a workflow whose file is on `main`, so a new agent is merged with its
 `schedule:` commented out, tested with `target: staging`, and switched on in a small follow-up pull request.
 
+## Command Center tasks (not synced)
+
+`cc_tasks` and `cc_task_messages` hold the owner's task board and the conversation on each task. They exist only in Turso,
+are created on first use by the command center, and are **not** part of the pull/push sync (they are not in `SYNCED_TABLES`).
+Never add them there, and never write to them from an agent script. See [AGENT_CENTER.md](AGENT_CENTER.md#teams-and-tasks).
+
 ## Agent inbox (approvals)
 
 Agents never change facts on the site by themselves. They put proposed changes in the **agent inbox**, and the owner

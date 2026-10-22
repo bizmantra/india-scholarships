@@ -6,8 +6,10 @@ import { useParams } from 'next/navigation';
 import { ExternalLink, Loader2 } from 'lucide-react';
 import { agentsOfTeam } from '@/lib/command-center/agents';
 import { teamById } from '@/lib/command-center/teams';
+import { timeAgo } from '@/lib/command-center/time';
 import { api } from '../../agents/orchestrator';
 import type { InboxSummary } from '../../agents/store';
+import TaskBoard from './TaskBoard';
 
 interface EventRow {
     id: number;
@@ -17,15 +19,6 @@ interface EventRow {
     run_url: string | null;
     created_at: string; // UTC, "YYYY-MM-DD HH:MM:SS"
 }
-
-const timeAgo = (utc: string) => {
-    const then = new Date(utc.replace(' ', 'T') + 'Z').getTime();
-    const mins = Math.max(0, Math.round((Date.now() - then) / 60000));
-    if (mins < 1) return 'just now';
-    if (mins < 60) return `${mins} min ago`;
-    if (mins < 60 * 24) return `${Math.round(mins / 60)} h ago`;
-    return `${Math.round(mins / 60 / 24)} d ago`;
-};
 
 // One page per team: its agents, what is waiting for the owner, and what happened lately
 export default function TeamPage() {
@@ -82,7 +75,7 @@ export default function TeamPage() {
     const newest = events[0];
 
     return (
-        <div className="mx-auto flex max-w-4xl flex-col gap-6">
+        <div className="mx-auto flex max-w-6xl flex-col gap-6">
             <div>
                 <h1 className="text-xl font-black text-cc-text">{team.label}</h1>
                 <p className="text-sm text-cc-muted">{team.goal}</p>
@@ -110,6 +103,8 @@ export default function TeamPage() {
                     <div className="mt-1 text-2xl font-black text-cc-text">{loading ? '…' : newest ? timeAgo(newest.created_at) : 'None in 30 days'}</div>
                 </div>
             </div>
+
+            <TaskBoard teamId={team.id} />
 
             <section>
                 <h2 className="mb-2 text-sm font-bold text-cc-text">Agents</h2>

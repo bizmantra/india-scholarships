@@ -28,7 +28,7 @@ const ENV_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 // Screens already built on the light/dark colours. Others stay dark until they are reworked.
-const THEMED_PAGES = ['/admin/agents', '/admin/teams'];
+const THEMED_PAGES = ['/admin/agents', '/admin/teams', '/admin/tasks'];
 
 interface SidebarItemProps {
     href: string;

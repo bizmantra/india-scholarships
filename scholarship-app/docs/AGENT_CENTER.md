@@ -34,12 +34,38 @@ The **Inbox** tab (top right, with the number waiting) shows the same inbox as a
 - **Agents are data**: `lib/command-center/agents.ts`. A new agent needs an entry there and a workflow with
   `target` and `request_id` inputs; its proposals use `scripts/lib/agent-inbox.js`.
 
+## Teams and tasks
+
+The sidebar groups the admin by **team** (Content research, Content creation, Data accuracy, Strategy, Traffic distribution).
+Teams are defined in `lib/command-center/teams.ts`; each agent in `lib/command-center/agents.ts` has a `team` (an agent with
+no team, like the morning briefing, appears only in the chat; its approvals show under the Inbox "Other" filter).
+
+- **Team page** (`/admin/teams/<team>`): the team's tasks as a board (Not started, Ongoing, Blocked, Completed, Rejected),
+  what is waiting in the Inbox, the team's agents and their recent activity.
+- **Task page** (`/admin/tasks/<id>`): status, who it is assigned to (you or one of the team's agents), priority, and a
+  conversation. Status and assignee changes are written into the conversation automatically.
+- **Inbox** has team filter chips; "Other" holds approvals from agents that belong to no team.
+- API: `GET/POST /api/admin/command/tasks`, `GET/PATCH /api/admin/command/tasks/<id>`, `POST /api/admin/command/tasks/<id>/messages`.
+  Code: `lib/command-center/tasks.ts` (server) and `lib/command-center/task-types.ts` (shared names and types).
+
+Today tasks are created and moved by the owner only. Agents do not pick tasks up yet; that comes with the generic runner.
+
+### The task tables
+
+`cc_tasks` and `cc_task_messages` live only in Turso and are created the first time the tasks API is used
+(`CREATE TABLE IF NOT EXISTS`, safe to repeat). They are deliberately **not** in `SYNCED_TABLES` in
+`scripts/push-to-turso.js`, so an agent's pull and push never read, overwrite or clash with them. The staging refresh
+(`scripts/refresh-staging.js`) copies every table, so staging gets the production tasks whenever it is refreshed.
+The daily database backup (`scripts/backup-turso.js`) copies every table, so they are backed up too.
+A task is never deleted; use the status **Rejected**.
+
 ## Setup
 
 - `GITHUB_ACTIONS_TOKEN` (Vercel, Production and Preview): fine-grained token for this repository only,
   Actions read/write, Contents read-only. Without it, approvals still work but agents can't be started from chat.
 - The agent inbox tables are created by the first agent run after they were introduced. Until then the page says so.
   The command center never creates them itself, so an agent's first push can't clash with rows written here.
+  (The task tables above are different: they are not synced by agents, so the command center creates them itself.)
 
 ## Light and dark mode
 

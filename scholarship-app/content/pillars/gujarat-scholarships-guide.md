@@ -25,6 +25,7 @@ hubLinks:
     href: "/pillars/state-scholarships-how-they-work-guide"
 relatedArticleSlugs:
   - "digital-gujarat-scholarship-portal-guide"
+  - "how-to-apply-mysy-scholarship-gujarat"
 takeaways:
   - "Almost every Gujarat scholarship runs through one website, digitalgujarat.gov.in — but within that site, forms are split by your category and by your class stage (Pre-Matric vs Post-Matric), same as most other states."
   - "Gujarat runs several named schemes beyond the basic category forms — MYSY (merit-based, up to ₹2 lakh/year), Namo Saraswati (girls studying Science in Class 11-12), MKKN (girls in MBBS), and a separate Divyang scheme for students with disabilities."
