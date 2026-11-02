@@ -1,0 +1,36 @@
+{
+  "agent": "content-editor",
+  "notes": "Australia country fact sheet (E2): official page and check date for the three Australia rows confirmed on the live Home Affairs Subclass 500 page (read in a browser on 2026-11-02; the site blocks plain fetches). Values are unchanged; only provenance is added. NOT proposed: australia.post_study_work.months_max (official 485 page says 'usually between 2 and 3 years depending on your qualification', so the seeded 24 needs a clearer label before it gets a check date), insurance (OSHC price is set by private insurers, no official figure) and intake months (no official page). The seeded note on partner/child funds is stale: from 2 October 2026 family members generally cannot be included in a Student visa application.",
+  "changes": [
+    {
+      "table": "sa_facts",
+      "key": "australia.visa.application_fee_aud",
+      "source": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
+      "fields": {
+        "official_source": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
+        "checked_at": "2026-11-02",
+        "recheck_after": "2027-01-31"
+      }
+    },
+    {
+      "table": "sa_facts",
+      "key": "australia.funds.annual_aud",
+      "source": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
+      "fields": {
+        "official_source": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
+        "checked_at": "2026-11-02",
+        "recheck_after": "2027-01-31"
+      }
+    },
+    {
+      "table": "sa_facts",
+      "key": "australia.english.ielts_min",
+      "source": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
+      "fields": {
+        "official_source": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
+        "checked_at": "2026-11-02",
+        "recheck_after": "2027-01-31"
+      }
+    }
+  ]
+}
