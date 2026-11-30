@@ -1,0 +1,47 @@
+{
+  "agent": "sa-content",
+  "notes": "Rewrites the US visa slot guide so only claims with an official source remain. Title no longer says 'hacks'; slug and URL are unchanged. Removed: release waves and 10,000+ slots, refresh times, 72-hour lockout, login limits, 60-day emergency rule, 48-hour review, EA button and upload steps, two-day OFC/interview breakdown, city list. travel.state.gov, in.usembassy.gov and usvisascheduling.com refused automated access (HTTP 403): open the two official links in a browser before approving.",
+  "changes": [
+    {
+      "table": "sa_guides",
+      "key": "us-consulate-slot-booking-hacks",
+      "source": "https://studyinthestates.dhs.gov/students/prepare/students-and-the-form-i-20",
+      "fields": {
+        "title": "US Student Visa Appointment in India: Official Rules",
+        "summary": "Booking a US F-1 visa interview from India: what to complete first, when the SEVIS fee is due, how early you can get a visa, and asking for an earlier date.",
+        "seo_title": "US F-1 Visa Appointment in India: Official Rules",
+        "meta_description": "F-1 visa appointment from India: pay the $350 SEVIS fee before your interview, apply up to 365 days ahead, and know how earlier-date requests work.",
+        "who_for": "Indian students and parents booking a US F-1 student visa interview.",
+        "body_md": "## How to Get Your US Student Visa Interview\n\nPlanning your US student visa (F-1) interview from India? Here is what official US sources say about fees, timing and earlier appointments.\n\nBook using the instructions of the US Embassy or consulate where you will apply. The [US Embassy in India](https://in.usembassy.gov/visas/) says to schedule your interview in your country of residence or nationality. It also says visa application fees cannot be refunded or transferred. Start at the [US Embassy and Consulates in India visa page](https://in.usembassy.gov/visas/). Also read the [State Department student visa page](https://travel.state.gov/content/travel/en/us-visas/study.html).\n\n## What to Do Before Your Interview\n\n- **Get your Form I-20.** This is the admission paper from your US university. You need it for an F-1 visa.\n- **Make your social media accounts public.** The [US Embassy in India](https://in.usembassy.gov/visas/) tells F, M and J visa applicants to set **all** social media accounts to \"public\" or \"open\", so officials can vet them.\n- **Submit Form DS-160.** This is the [online visa application form](/study-abroad/visas/usa-ds160-form-filing-manual).\n- **Pay the visa application fee** (also called the MRV fee), unless you are exempt.\n- **Give your biometric data.** This means a photograph, plus fingerprints if required. Follow the booking instructions on where and when.\n- **Pay the SEVIS I-901 fee.** It registers you in the US student tracking system. It is [**$350** for F-1 applicants](https://www.ice.gov/sevis/i901).\n\nYou can [book the interview before paying the SEVIS fee](https://www.ice.gov/sevis/i901/faq). You must pay it before you go to the interview. Allow **at least three business days** for the payment to be received and checked. If you must pay this fee and do not, your visa will be denied.\n\n## When Can You Apply?\n\n- An F-1 visa [can be issued up to **365 days** before your course starts](https://studyinthestates.dhs.gov/students/prepare/students-and-the-form-i-20).\n- You may enter the US up to **30 days** before the start date on your I-20.\n\nA visa issued early does not let you travel earlier than that. Plan your application well before your start date.\n\n## Can You Get an Earlier Appointment?\n\nYou can ask, but approval is not automatic.\n\n- State Department [guidance to consulates](https://fam.state.gov/FAM/09FAM/09FAM040303.html) says appointment systems should allow faster handling for some people. **Students** are one of the groups it names.\n- A consular manager, or a person they choose, approves or rejects each request.\n- A [June 2026 Federal Register rule](https://www.federalregister.gov/documents/2026/06/09/2026-11513/schedule-of-fees-for-consular-services-department-of-state-and-overseas-embassies-and) also describes free requests in **extreme circumstances**. These cover humanitarian reasons or other urgent travel rules set by each embassy or consulate.\n\nRead the embassy's instructions to see whether your case qualifies and how to apply. In India, start from the **Expedited Appointment Requests** section of the [embassy visa page](https://in.usembassy.gov/visas/).\n\nThat rule also created a **$750** paid fast-track appointment. It is only for **B1/B2** (business and tourist) visas, not F-1. It runs from **1 July to 31 December 2026**, at selected locations.\n\n## What If You Cannot Reach the US by Your Start Date?\n\nTell your university early. Ask your Designated School Official (DSO), who handles international student records.\n\nUnder [State Department guidance](https://fam.state.gov/fam/09FAM/09FAM040205.html), an officer must pause your application in two cases. One is when your I-20 start date has passed. The other is when the officer believes you cannot meet it. The school must then enter a new start date that you can meet in SEVIS. If the school has not done this, you must ask it to. The officer may then issue the visa based on that updated record.\n\n## What to Take to the Interview\n\nApplicants aged **14 to 79** must generally [attend an interview in person](https://fam.state.gov/FAM/09FAM/09FAM040305.html). Exceptions are limited. Take these, plus everything the embassy's instructions list:\n\n- Your **original Form I-20**, signed by you and your DSO. If you are under 18, your parents must sign it. An officer may accept a copy only in limited cases.\n- Your **DS-160 confirmation page**.\n- **Proof that you paid the SEVIS fee.** ICE recommends taking the printed receipt.\n\nDo not plan around tips from chat groups or videos about slot timings or login limits. Rely on the official booking instructions.\n\n## What to Do Next\n\n- Check the full process in our [F-1 student visa guide](/study-abroad/visas/usa-f1-student-visa-master-guide).\n- Prepare with our [F-1 visa interview questions](/study-abroad/visas/usa-f1-visa-interview-prep-questions).\n\n## Sources\n\nChecked on **1 December 2026**. Rules and fees can change.\n\n- [Study in the States: Form I-20](https://studyinthestates.dhs.gov/students/prepare/students-and-the-form-i-20)\n- [ICE: I-901 SEVIS fee](https://www.ice.gov/sevis/i901) and [fee questions and answers](https://www.ice.gov/sevis/i901/faq)\n- State Department Foreign Affairs Manual: [visa application](https://fam.state.gov/FAM/09FAM/09FAM040302.html), [appointments](https://fam.state.gov/FAM/09FAM/09FAM040303.html), [interviews](https://fam.state.gov/FAM/09FAM/09FAM040305.html) and [student visas](https://fam.state.gov/fam/09FAM/09FAM040205.html)\n- [Federal Register: temporary rule on expedited visa appointments](https://www.federalregister.gov/documents/2026/06/09/2026-11513/schedule-of-fees-for-consular-services-department-of-state-and-overseas-embassies-and)\n",
+        "faq_json": [
+          {
+            "q": "Can I book my F-1 visa interview before paying the SEVIS fee?",
+            "a": "Yes. ICE says you can book first. You must pay before you go to the interview. Allow at least three business days for the payment to be received and checked."
+          },
+          {
+            "q": "How early can I get a US student visa?",
+            "a": "An F-1 visa can be issued up to 365 days before your course start date. You may enter the US up to 30 days before the start date on your I-20."
+          },
+          {
+            "q": "Can students ask for an earlier visa appointment?",
+            "a": "You can ask, but approval is not automatic. State Department guidance names students among groups that appointment systems should handle faster. Follow the embassy's instructions to see if your case qualifies."
+          },
+          {
+            "q": "Can I pay $750 for a faster F-1 visa appointment?",
+            "a": "No. The $750 temporary pilot, from 1 July to 31 December 2026, is only for B1/B2 business and tourist visas."
+          },
+          {
+            "q": "What if I cannot get a visa before my course starts?",
+            "a": "Contact your Designated School Official early. If you cannot meet the I-20 start date, the school must enter a new date in SEVIS that you can meet. The officer pauses your application until the record allows it."
+          },
+          {
+            "q": "Do I have to make my social media public for an F-1 visa?",
+            "a": "Yes. The US Embassy in India tells F, M and J visa applicants to set all social media accounts to public or open, so officials can vet them."
+          }
+        ],
+        "official_source": "https://studyinthestates.dhs.gov/students/prepare/students-and-the-form-i-20",
+        "checked_at": "2026-12-01"
+      }
+    }
+  ]
+}
