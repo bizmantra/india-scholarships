@@ -200,9 +200,9 @@ Key documentation required for outward international wire transfers:
 
 Tax Collected at Source applies to outward foreign remittances exceeding specified thresholds:
 
-- **Threshold Limit**: No tax collection occurs on remittances up to ₹7,00,000 annually.
-- **Remittances Above ₹7 Lakh via Loan**: A concessional 0.5% rate applies to educational loan disbursements.
-- **Remittances Above ₹7 Lakh via Savings**: A 5% rate applies to personal bank savings.
+- **Threshold Limit**: No tax is collected on the first ₹10,00,000 sent in a financial year.
+- **Money From a Qualifying Education Loan**: No TCS applies.
+- **Own Savings Above ₹10 Lakh, for Education**: A 2% rate applies to the amount above the threshold.
 
 Remitters can claim deducted tax back when filing annual Indian income tax returns.
 
