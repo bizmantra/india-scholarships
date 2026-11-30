@@ -1,0 +1,43 @@
+{
+  "agent": "monica-studyabroad",
+  "notes": "Replace unsupported slot 'hacks' (release times, 2-hour waitlist window, 15-day passport lock, IP bans, lounge queues, emergency walk-ins) with rules from German mission pages.",
+  "source": "https://india.diplo.de/in-en/service/2755482-2755482",
+  "changes": [
+    {
+      "table": "sa_guides",
+      "key": "germany-vfs-appointment-hacks",
+      "fields": {
+        "title": "Germany Student Visa Appointment in India: Official Rules",
+        "summary": "How Indian students book a German study visa appointment: the online portal comes first, which mission covers you, and what happens when no date is free.",
+        "seo_title": "German Student Visa Appointment in India: Rules",
+        "meta_description": "German study visa from India: apply in the online Consular Services Portal first, then book. Waitlists, early-date rules, fees and what to bring.",
+        "who_for": "Indian students and parents booking a German study visa appointment.",
+        "body_md": "## How to Get a German Student Visa Appointment\n\nPlanning to study in Germany from India? You apply for a National visa, also called a D visa. It is for stays longer than 90 days. Here is what the German missions in India say about booking. A mission means the German Embassy or a German Consulate.\n\n## Start in the Online Visa Portal\n\n[Study visas go through the Consular Services Portal (CSP)](https://india.diplo.de/in-en/service/2755482-2755482), the German government's online application system at [digital.diplo.de](https://digital.diplo.de/visa).\n\n1. Choose your visa type and answer the questions truthfully.\n2. Choose your **country of residence**. This may differ from your citizenship.\n3. Choose the German mission for the **state or district where you live**. The portal shows which areas each mission covers.\n4. Upload your documents and complete the pre-check.\n5. At the end, you get a **link to book your on-site appointment**.\n\nDo not skip a step. If you book without uploading your application and completing the pre-check, it **will not be accepted** at the appointment. If you choose the wrong mission, your application will not be processed.\n\n## Where You Give Biometrics\n\nBiometrics means your fingerprints and photo. VFS Global is the company the German missions use for visa appointments.\n\nThe [missions' student FAQ](https://india.diplo.de/in-en/service/2546328-2546328) says most student appointments are at VFS. This includes bachelor's or master's students who need an APS certificate, students with an EU or German scholarship, and PhD or postdoc applicants. APS is the Academic Evaluation Centre, which checks Indian study records.\n\nThe same FAQ says students at places that award **non-German degrees** apply at the Embassy or a Consulate. Rules differ between pages and missions. For example, the [Chennai Consulate](https://india.diplo.de/in-en/service/2503988-2503988) lists portal study applications with biometrics later at VFS. Follow the instructions you get from the portal and your mission. You cannot choose the place yourself.\n\n## If No Appointment Is Available\n\n- You may have to wait, because places are limited. The [Chennai Consulate](https://india.diplo.de/in-en/service/2503988-2503988) says portal applicants are **put on the waitlist automatically**. Check how your own mission handles it.\n- In an [older notice](https://india.diplo.de/in-en/ueber-uns/mumbai/waiting-list-for-student-visa-2669124), the Mumbai Consulate said it gives appointments in the order people registered. It also said the coming winter semester is **not** a valid reason for a special appointment.\n\n## Can You Get an Earlier Date?\n\nDo not count on it. The [missions say](https://india.diplo.de/in-en/service/2546328-2546328) early appointments are given only in **extreme medical or humanitarian situations**. If this applies to you, email the German mission for your area, explain the hardship and attach proof. The mission will decide.\n\nThe student FAQ also says an appointment cannot be moved earlier because your university starts sooner. Tell your university that you may arrive late.\n\n## Check These Before Your Appointment\n\n- **APS certificate:** [most students with Indian school or university study need it](https://india.diplo.de/in-en/service/2756350-2756350). There are exceptions. See our [APS certificate guide](/study-abroad/study-in/germany/germany-aps-certificate-guide).\n- **Language test:** you need a recognised certificate. For applications in India, **Duolingo, PTE and TOEFL Home Edition are not accepted**.\n- **Original documents:** [bring originals, or copies certified by a German authority](https://india.diplo.de/in-en/service/2546328-2546328). Certification by an Indian notary or authority is not accepted.\n- **Visa fee:** [**75 euros**, shown as ₹7,900](https://india.diplo.de/in-en/service/2755482-2755482). Under 18, it is 37.50 euros, shown as ₹4,000. You pay in rupees at the exchange rate on the appointment day. It is not refunded if the visa is refused or withdrawn. VFS charges an extra service fee.\n\n## Stay Safe\n\nThe missions say you [do not need an agent to apply](https://india.diplo.de/in-en/service/2755482-2755482), and the forms and information are free. False information or documents lead to refusal and can get you banned from entering Germany. Do not rely on tips about daily slot release times.\n\n## What to Do Next\n\n- Read our [German student visa guide](/study-abroad/visas/germany-national-student-visa).\n- Organise your papers with the [document checklist](/study-abroad/visas/germany-vfs-document-checklist). Always compare it with the official checklist.\n\n## Sources\n\nChecked on **1 December 2026**. Rules can change.\n\n- [German missions: National visa](https://india.diplo.de/in-en/service/2755482-2755482)\n- [German missions: National visa FAQs](https://india.diplo.de/in-en/service/2546328-2546328)\n- [German missions: study visa checklist](https://india.diplo.de/in-en/service/2756350-2756350)\n- [German Consulate General Chennai: appointments](https://india.diplo.de/in-en/service/2503988-2503988)\n- [German Consulate General Mumbai: older notice on student appointments](https://india.diplo.de/in-en/ueber-uns/mumbai/waiting-list-for-student-visa-2669124)\n",
+        "faq_json": [
+          {
+            "q": "Do I need to complete the online application before booking?",
+            "a": "Yes. For a study visa, apply in the Consular Services Portal and complete the pre-check. You then get a link to book your on-site appointment. Booking without these steps means your application will not be accepted at the appointment."
+          },
+          {
+            "q": "Can I choose any city in India for my appointment?",
+            "a": "No. You apply to the German mission responsible for the state or district where you live."
+          },
+          {
+            "q": "Can I get an earlier appointment because my classes start soon?",
+            "a": "The student FAQ says no. Early appointments are only for extreme medical or humanitarian situations. Tell your university you may arrive late."
+          },
+          {
+            "q": "How much is the German student visa fee in India?",
+            "a": "75 euros, shown as 7,900 rupees, or 37.50 euros (4,000 rupees) if you are under 18. You pay in rupees at the rate on the appointment day. VFS charges an extra service fee."
+          },
+          {
+            "q": "Do I need an agent to apply for the visa?",
+            "a": "No. The German missions say an agent is not necessary and the forms and information are free."
+          }
+        ],
+        "official_source": "https://india.diplo.de/in-en/service/2755482-2755482",
+        "checked_at": "2026-12-01"
+      }
+    }
+  ]
+}
