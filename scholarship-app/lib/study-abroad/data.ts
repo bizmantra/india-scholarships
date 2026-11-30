@@ -140,9 +140,9 @@ export const factNumber = (facts: Record<string, SaFact>, key: string, fallback:
 export interface CardScholarship {
     id: number; slug: string; title: string; provider: string; state: string; caste: string[];
     amount_annual: number; amount_min?: number; deadline?: string; application_mode: string; level: string;
-    last_verified: string; created_at?: string;
+    last_verified: string; created_at?: string; always_open?: number | null;
 }
-const SCHOLARSHIP_CARD_COLUMNS = `id, slug, title, provider, state, '[]' AS caste, amount_annual, amount_min, amount_description, deadline, application_mode, level, last_verified, created_at`;
+const SCHOLARSHIP_CARD_COLUMNS = `id, slug, title, provider, state, '[]' AS caste, amount_annual, amount_min, amount_description, deadline, always_open, application_mode, level, last_verified, created_at`;
 
 export async function getScholarshipsForCountry(country: CountrySlug, limit = 100) {
     const picks = SCHOLARSHIP_PICKS[country];
@@ -152,7 +152,7 @@ export async function getScholarshipsForCountry(country: CountrySlug, limit = 10
         `SELECT ${SCHOLARSHIP_CARD_COLUMNS}
          FROM scholarships
          WHERE scholarship_scope = 'International' AND (status = 'Active' OR status IS NULL) AND country_of_study LIKE ?${notIn}
-           AND (always_open = 1 OR deadline IS NULL OR deadline NOT GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]*' OR deadline >= date('now'))
+           AND (always_open = 1 OR deadline IS NULL OR deadline NOT GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]*' OR deadline >= date('now', '+330 minutes'))
          ORDER BY priority_score DESC, title LIMIT ?`, [`%${COUNTRIES[country].scholarshipCountry}%`, ...skip, limit]);
     if (!picks || picks.show.length === 0) return rest;
     const featured = await query<CardScholarship>(
