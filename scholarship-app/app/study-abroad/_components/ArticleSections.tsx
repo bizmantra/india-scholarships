@@ -21,7 +21,7 @@ export function Faqs({ faqs }: { faqs: { q: string; a: string }[] }) {
                             {f.q}
                             <ChevronRight className="w-4 h-4 text-gray-400 shrink-0 group-open:rotate-90 transition-transform" />
                         </summary>
-                        <p className="text-base text-gray-600 leading-relaxed mt-2">{f.a}</p>
+                        <p className="text-base text-gray-600 leading-relaxed mt-2 whitespace-pre-line">{f.a}</p>
                     </details>
                 ))}
             </div>

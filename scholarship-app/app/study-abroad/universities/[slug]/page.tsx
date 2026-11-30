@@ -8,7 +8,8 @@ import { ProgramTable } from '../../_components/blocks';
 import { faqJsonLd } from '../../_components/seo';
 import { bylineText, costLinks, EDITORIAL_TEAM, ScholarshipLinks } from '../../_components/LinkBlocks';
 
-export const revalidate = 86400;
+// Hourly, so a scholarship deadline shows as closed soon after it passes
+export const revalidate = 3600;
 
 export async function generateStaticParams() {
     return (await getUniversities()).filter(u => isCountry(u.country)).map(u => ({ slug: u.slug }));
