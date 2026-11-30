@@ -3,43 +3,25 @@
 import React, { useState } from "react";
 import { Calculator, Info, ShieldCheck, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { calculateTcs, TCS_THRESHOLD_INR, type TcsPurpose } from "@/lib/study-abroad/tcs";
 
 export default function RbiLrsTcsCalculator() {
   const [transferAmountInr, setTransferAmountInr] = useState<number>(1500000); // Default ₹15 Lakhs
-  const [fundingSource, setFundingSource] = useState<"education_loan" | "self_education" | "general_lrs">("self_education");
-  const [lrsThresholdUsed, setLrsThresholdUsed] = useState<boolean>(false);
+  const [fundingSource, setFundingSource] = useState<TcsPurpose>("self_education");
+  const [alreadySentInr, setAlreadySentInr] = useState<number>(0);
 
-  const LRS_THRESHOLD = 700000; // ₹7 Lakhs
-
-  // Determine TCS rate under Section 206C(1G)
-  const getTcsRate = () => {
-    if (fundingSource === "education_loan") return 0.005; // 0.5%
-    if (fundingSource === "self_education") return 0.05; // 5.0%
-    return 0.20; // 20.0% for general LRS
-  };
-
-  const tcsRate = getTcsRate();
-
-  // Calculate taxable amount above ₹7 Lakhs threshold
-  const taxableAmount = lrsThresholdUsed
-    ? transferAmountInr
-    : Math.max(0, transferAmountInr - LRS_THRESHOLD);
-
-  const tcsAmount = Math.round(taxableAmount * tcsRate);
-
-  // Bank Forex Markup (~2% avg) vs Direct Fintech (~0.5%)
-  const bankMarkupEst = Math.round(transferAmountInr * 0.02);
-  const fintechMarkupEst = Math.round(transferAmountInr * 0.005);
-  const potentialForexSavings = Math.max(0, bankMarkupEst - fintechMarkupEst);
-
-  const totalBankOutflow = transferAmountInr + tcsAmount + bankMarkupEst;
+  const { rate: tcsRate, taxableInr: taxableAmount, exemptInr, tcsInr: tcsAmount, totalInr } = calculateTcs({
+    amountInr: transferAmountInr,
+    alreadySentInr,
+    purpose: fundingSource,
+  });
 
   return (
     <div className="bg-white rounded-2xl p-6 border border-[#E2E8F0] space-y-6 shadow-xs">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
         <div>
           <span className="text-xs font-bold text-[#006c49] bg-[#E6F4EA] px-2.5 py-0.5 rounded-full uppercase">
-            Section 206C(1G) Tax Rule Engine
+            Income-tax Act 2025, Section 394
           </span>
           <h3 className="text-xl font-bold text-[#0F172A] font-heading mt-1 flex items-center gap-2">
             <Calculator className="w-5 h-5 text-[#006c49]" />
@@ -47,7 +29,7 @@ export default function RbiLrsTcsCalculator() {
           </h3>
         </div>
         <span className="text-xs text-[#64748B] flex items-center gap-1">
-          <ShieldCheck className="w-4 h-4 text-emerald-600" /> FY 2025-26 Tax Brackets
+          <ShieldCheck className="w-4 h-4 text-emerald-600" /> Rates from 1 April 2026
         </span>
       </div>
 
@@ -93,8 +75,8 @@ export default function RbiLrsTcsCalculator() {
                     : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
                 }`}
               >
-                <span className="block text-sm font-extrabold">0.5% TCS</span>
-                <span>Education Loan (Bank / NBFC)</span>
+                <span className="block text-sm font-extrabold">No TCS</span>
+                <span>Education loan from a qualifying lender</span>
               </button>
 
               <button
@@ -106,37 +88,45 @@ export default function RbiLrsTcsCalculator() {
                     : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
                 }`}
               >
-                <span className="block text-sm font-extrabold">5% TCS</span>
-                <span>Self / Parent Savings (Tuition)</span>
+                <span className="block text-sm font-extrabold">2% TCS</span>
+                <span>Own or parents&apos; savings, for education</span>
               </button>
 
               <button
                 type="button"
-                onClick={() => setFundingSource("general_lrs")}
+                onClick={() => setFundingSource("other")}
                 className={`p-3 rounded-xl text-left border text-xs font-bold transition-all ${
-                  fundingSource === "general_lrs"
+                  fundingSource === "other"
                     ? "border-[#006c49] bg-[#E6F4EA] text-[#006c49] shadow-xs"
                     : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
                 }`}
               >
                 <span className="block text-sm font-extrabold">20% TCS</span>
-                <span>General LRS / Unverified Living</span>
+                <span>Other purposes (not education or medical)</span>
               </button>
             </div>
           </div>
 
-          {/* LRS Threshold Toggle */}
-          <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between gap-3">
-            <div className="text-xs space-y-0.5">
-              <span className="font-bold text-[#0F172A] block">Already used ₹7 Lakh LRS exemption this FY?</span>
-              <span className="text-slate-500">If yes, TCS applies to 100% of this remittance amount.</span>
-            </div>
+          {/* Money already sent: the ₹10 lakh limit is for the whole financial year */}
+          <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+            <label htmlFor="tcs-already-sent" className="text-xs font-bold text-[#0F172A] block">
+              Already sent abroad this financial year (April to March), in ₹
+            </label>
             <input
-              type="checkbox"
-              checked={lrsThresholdUsed}
-              onChange={(e) => setLrsThresholdUsed(e.target.checked)}
-              className="w-5 h-5 accent-[#006c49] rounded cursor-pointer shrink-0"
+              id="tcs-already-sent"
+              type="number"
+              inputMode="numeric"
+              min={0}
+              step={50000}
+              value={alreadySentInr || ""}
+              placeholder="0"
+              onChange={(e) => setAlreadySentInr(Number(e.target.value))}
+              className="w-full rounded-lg border border-slate-200 bg-white p-2 text-sm"
             />
+            <p className="text-xs text-slate-500">
+              The ₹{(TCS_THRESHOLD_INR / 100000).toFixed(0)} lakh limit is for the sender&apos;s total in the year, not for each transfer.
+              If part of that money came from an education loan, ask your bank how it counts.
+            </p>
           </div>
         </div>
 
@@ -146,7 +136,7 @@ export default function RbiLrsTcsCalculator() {
             <div className="flex justify-between items-center border-b border-white/10 pb-3">
               <span className="text-xs text-[#94A3B8]">Tax Collected at Source (TCS)</span>
               <span className="text-xs font-bold bg-[#10B981]/20 text-[#10B981] px-2.5 py-0.5 rounded-full uppercase">
-                {(tcsRate * 100).toFixed(1)}% TCS Bracket
+                {(tcsRate * 100).toFixed(0)}% TCS rate
               </span>
             </div>
 
@@ -157,8 +147,8 @@ export default function RbiLrsTcsCalculator() {
               </div>
 
               <div className="flex justify-between text-xs text-[#CBD5E1]">
-                <span>Exempt Amount:</span>
-                <span className="font-medium">₹{(transferAmountInr - taxableAmount).toLocaleString("en-IN")}</span>
+                <span>No TCS on:</span>
+                <span className="font-medium">₹{exemptInr.toLocaleString("en-IN")}</span>
               </div>
 
               <div className="flex justify-between text-xs text-[#CBD5E1]">
@@ -168,7 +158,7 @@ export default function RbiLrsTcsCalculator() {
 
               <div className="flex justify-between text-sm font-extrabold text-[#10B981] pt-2 border-t border-white/10">
                 <span>TCS Payable at Counter:</span>
-                <span className="font-heading text-base">₹{tcsAmount.toLocaleString("en-IN")}</span>
+                <span className="text-base text-[#10B981]">₹{tcsAmount.toLocaleString("en-IN")}</span>
               </div>
             </div>
 
@@ -178,22 +168,28 @@ export default function RbiLrsTcsCalculator() {
                 <span>Is TCS a Permanent Tax Loss?</span>
               </div>
               <p className="text-[11px] text-[#94A3B8] leading-relaxed">
-                No! TCS is an advance tax credit. Parents can claim 100% of this ₹{tcsAmount.toLocaleString("en-IN")} refund or set it off against income tax returns (ITR) under Form 26AS.
+                No. TCS is tax collected in advance. The person it is collected from can set it off against their income tax, or claim any excess as a refund, when they file their return. Check that it appears in their tax statement.
               </p>
             </div>
           </div>
 
           <div className="pt-2 space-y-3">
+            <p className="text-[11px] text-[#94A3B8]">
+              Estimate only. Bank charges and exchange rate margins are not included. Tour packages follow a different rule.{" "}
+              <a href="https://www.indiabudget.gov.in/doc/memo.pdf" target="_blank" rel="noopener noreferrer" className="underline">
+                Source: Finance Bill 2026 memorandum
+              </a>
+            </p>
             <div className="flex justify-between items-center text-xs text-[#CBD5E1]">
-              <span>Estimated Bank Outflow:</span>
-              <span className="font-bold text-white text-sm">~₹{totalBankOutflow.toLocaleString("en-IN")}</span>
+              <span>Amount plus TCS:</span>
+              <span className="font-bold text-white text-sm">₹{totalInr.toLocaleString("en-IN")}</span>
             </div>
 
             <Link
               href="/study-abroad/loans/prodigy-vs-mpower-vs-sbi-loan-usa"
               className="w-full inline-flex items-center justify-center gap-2 text-xs font-bold text-white bg-[#006c49] hover:bg-[#005237] py-2.5 px-4 rounded-xl transition-colors shadow-sm"
             >
-              <span>Save up to ₹{potentialForexSavings.toLocaleString("en-IN")} on Forex Markups</span>
+              <span>Compare education loan options</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>

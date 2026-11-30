@@ -13,7 +13,7 @@ relatedScholarships:
   - "fulbright-nehru-masters-fellowship"
 takeaways:
   - "The RBI Liberalised Remittance Scheme permits transfers up to $250,000 per financial year."
-  - "Education loans from recognized lenders incur only 0.5% Tax Collected at Source above ₹7,00,000."
+  - "No TCS applies to education money from a qualifying education loan; your own savings for education attract 2% above ₹10,00,000."
   - "Remitters can adjust or claim deducted tax back when filing annual income tax returns."
 checklist:
   - "Form A2 foreign exchange application form provided by your bank"
@@ -55,34 +55,34 @@ Learn more about international education financing on the [Study Abroad Portal](
 
 ## TCS Tax Rates on Overseas Education Transfers
 
-Tax Collected at Source applies under Section 206C(1G) of the Income Tax Act.
+From 1 April 2026, Tax Collected at Source applies under Section 394 of the Income-tax Act, 2025.
 
 TCS operates as an advance tax collection rather than an extra permanent cost.
 
 Applicable tax percentages depend directly on how your educational remittance is funded:
 
-| Funding Mechanism | Transfers Up to ₹7,00,000 | Transfers Above ₹7,00,000 |
+| Funding Mechanism | Transfers Up to ₹10,00,000 | Transfers Above ₹10,00,000 |
 |---|---|---|
-| **Education Loan from Approved Bank** | **0% (Nil)** | **0.5%** on the excess amount |
-| **Self-Funded / Family Savings** | **0% (Nil)** | **5.0%** on the excess amount |
-| **Other Non-Education Transfers** | **0% (Nil)** | **20.0%** on the excess amount |
+| **Education Loan from a Qualifying Lender** | **0% (Nil)** | **0% (Nil)** |
+| **Self-Funded / Family Savings** | **0% (Nil)** | **2.0%** on the excess amount |
+| **Other Transfers (not education or medical)** | **0% (Nil)** | **20.0%** on the excess amount |
 
-The standard **₹7,00,000 exemption threshold** applies across all transfers in one fiscal year.
+The **₹10,00,000 threshold** is counted across the financial year, not for each transfer. Ask your bank how loan-funded transfers count toward it. Overseas tour packages follow a different rule.
 
 Plan future monthly repayment obligations with the [Education Loan EMI Calculator](/tools/education-loan-emi-calculator).
 
 ---
 
-## How to Secure the Concessional 0.5% TCS Rate
+## How to Show That Money Comes From an Education Loan
 
 Funding education through a formal bank loan offers substantial tax benefits on remittances.
 
-To secure the lower **0.5% TCS rate**, you must satisfy specific legal requirements:
+To send loan money **without TCS**, show your bank the following:
 1. **Approved Financial Institution**: Loans must come from a banking institution defined in Section 80E. Section 80E covers tax deductions on formal higher education loan interest.
 2. **Education Purpose Verification**: The remittance form must explicitly state overseas education expenses.
 3. **Formal Sanction Documentation**: Borrowers must submit a valid bank loan sanction certificate.
 
-Personal loans or unapproved non-bank lenders do not qualify for the 0.5% concessional bracket.
+Loans from lenders that do not meet this definition, such as ordinary personal loans from friends or family, do not qualify.
 
 Trust scholarships also provide valuable financial backing. Explore the [JN Tata Endowment Scholarship](/scholarships/jn-tata-endowment-scholarship) and [Narotam Sekhsaria Postgraduate Scholarship](/scholarships/narotam-sekhsaria-postgraduate-scholarship).
 
@@ -125,5 +125,6 @@ Evaluate your profile against state and central award criteria using the [Schola
 ## Sources & Official References
 
 - Reserve Bank of India: FED Master Direction No. 7/2015-16 on Other Remittance Facilities.
-- Income Tax Department, Government of India: Section 206C(1G) statutory provisions and circulars.
-- Facts and remittance guidelines verified: November 2, 2026.
+- [Income-tax Act, 2025, as amended by the Finance Act, 2026](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf): Section 394.
+- [Finance Bill 2026 memorandum](https://www.indiabudget.gov.in/doc/memo.pdf): TCS rates from 1 April 2026.
+- TCS rates and thresholds checked: December 1, 2026.
