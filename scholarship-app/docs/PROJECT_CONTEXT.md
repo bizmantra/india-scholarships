@@ -34,6 +34,7 @@ Content drafted by one AI is checked by another or by a human before it ships. A
 5. New scheduled workflows ship with the schedule off; a follow-up PR switches it on after the staging test.
 6. Assistants cannot run `gh pr merge`. Give the owner the exact command.
 7. When you merge a feature, add one line to `RECENT_CHANGES.md`.
+8. **Clean up after merge.** When the owner says a PR is merged, remove that worktree and its local branch (`git worktree remove <path>` without `--force`, then `git branch -D <branch>`). Remove only if the PR shows MERGED on GitHub, the folder has no uncommitted changes, and nothing is unpushed; otherwise ask. Leave the remote branch alone. Worktrees piled up to 73 before the first cleanup on 2026-11-20.
 
 The owner is not an engineer. Explain in plain language and check before large decisions. End analysis with an item-by-item table the owner can approve line by line, kept separate from the findings.
 
@@ -53,6 +54,7 @@ The owner is not an engineer. Explain in plain language and check before large d
 - **Never print or commit secrets.** Check that a key exists by counting lines or length only. Keep `.env*` and `.mcp.json` out of git.
 - **Turso is the master database.** Never drop Turso tables; follow the rules in `DATABASE_OPERATIONS.md`. Some Command Center tables are created on first use and are not synced.
 - **The committed `data/scholarships.db.backup` is old.** It has no `sa_*` tables, so `USE_LOCAL_DB=true next build` fails while collecting the Study Abroad pages (`no such table: sa_guides`) — not a bug in your change. Run `npm run db:pull` for a current copy before trusting a local production build; `next dev` against the backup still renders scholarship pages. (Checked 2026-11-01.)
+- **Adding a country (UK first):** (1) `propose-changes.mjs` only creates a course after its university exists in the database (approved, any status), so file universities first and courses second. (2) Approved pages are `draft`; each needs its own `status: published` proposal. (3) Hidden countries (`launched: false` in `lib/study-abroad/countries.ts`) are filtered out of the sitemap, `generateStaticParams` and the hub; do not bypass `isCountry()`. (4) Every number in an `sa_facts` value change needs a `data/study-abroad/source-checks.json` entry with an exact quote; do not register volatile figures (exchange rates) there, because `verify-sources.mjs` runs weekly. The FX rate is read live from the RBI page in `lib/study-abroad/rbi-rate.ts`. Runbook: `plans/uk-launch-runbook-2026-11-28.md`.
 - Official Indian scholarship portals are often JavaScript-rendered and unreadable by plain fetch. Use a browser, not a simple page fetch. "Could not read" is not "does not exist".
 - When you give another AI a list of existing content to compare against, give the full list, not a truncated one. A cut-off list made Antigravity pitch pages that already existed.
 - Local SQLite scripts can fail on newer Node versions until `npm rebuild better-sqlite3`.
