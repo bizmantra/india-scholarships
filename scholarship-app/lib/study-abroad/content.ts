@@ -3,6 +3,7 @@ import type { KeyFact, Faq } from '@/lib/editorial';
 import { extractHeadings, simpleMarkdownToHtml } from '@/lib/articles';
 import { parseJson, type SaGuide, type SaProgram, type SaUniversity } from './data';
 import redirects from './redirects.json';
+import { markdownToPlainText, mergeQuoteBoxes, normalizeQuotedMarkdown } from './markdown';
 
 export const SITE = 'https://www.indiascholarships.in';
 
@@ -40,7 +41,7 @@ function fencedBlockToList(block: string): string {
 
 // The migrated articles use "* " bullets, which the site's converter reads as italics
 function normalizeMarkdown(md: string): string {
-    return fixLinks(md)
+    return normalizeQuotedMarkdown(fixLinks(md))
         .replace(/^```[a-z]*\n([\s\S]*?)^```\s*$/gm, (_, block) => fencedBlockToList(block))
         .replace(/^(\s*)\* /gm, '$1- ')
         .replace(/\n{3,}/g, '\n\n')
@@ -82,9 +83,9 @@ export function renderArticle(row: ArticleRow, knownFacts: { label: string }[] =
         return true;
     });
     return {
-        html: md ? simpleMarkdownToHtml(md) : '',
+        html: md ? mergeQuoteBoxes(simpleMarkdownToHtml(md)) : '',
         headings: md ? extractHeadings(md).filter(h => h.level === 2).map(h => ({ id: h.id, text: h.text.replace(/[*_`]/g, '') })) : [],
-        faqs: parseJson<Faq[]>(row.faq_json ?? null, []).filter(f => f.q && f.a),
+        faqs: parseJson<Faq[]>(row.faq_json ?? null, []).filter(f => f.q && f.a).map(f => ({ ...f, a: markdownToPlainText(f.a) })),
         facts,
         readTime: md ? readTime(md) : '',
         updated: formatDate(row.updated_at ?? null),

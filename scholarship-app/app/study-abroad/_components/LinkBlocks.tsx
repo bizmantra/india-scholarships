@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { COUNTRIES, FUNDS_CALCULATOR, type CardScholarship, type CountrySlug } from '@/lib/study-abroad/data';
+import { deadlineLabel } from '@/lib/study-abroad/deadlines';
 import { BANNED } from '@/scripts/lib/sa-inbox';
 import { MoreLinks } from './ArticleSections';
 
@@ -32,7 +33,7 @@ export function ScholarshipLinks({ country, scholarships, title }: { country: Co
             <MoreLinks id="scholarships" title={title || `Scholarships for studying in ${c.name}`} links={scholarships.map(s => ({
                 href: `/scholarships/${s.slug}`,
                 title: s.title,
-                meta: [s.provider, s.deadline ? `Deadline ${s.deadline}` : null].filter(Boolean).join(' · ') || null,
+                meta: [s.provider, deadlineLabel(s)].filter(Boolean).join(' · ') || null,
             }))} />
             <Link href={`/study-abroad/study-in/${country}/scholarships`} className="-mt-6 inline-block text-sm font-bold text-google-blue hover:underline">
                 All scholarships for {c.name} →
