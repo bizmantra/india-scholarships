@@ -95,11 +95,11 @@ test('a missing checked_at is a rule 4 error, not a stale warning', () => {
     assert.ok(result.issues.some(i => i.rule === 4 && i.code === 'missing_source' && i.severity === 'error'));
 });
 
-test('rule 6 fails on links to redirects, drafts, unlaunched countries, and missing pages', () => {
+test('rule 6 flags links to redirects, drafts, unlaunched countries, and missing pages', () => {
     const body = [
         '[Redirect](/study-abroad/old-path)',
         '[Draft](/study-abroad/universities/draft-uni)',
-        '[Hidden](/study-abroad/study-in/uk)',
+        '[Hidden](/study-abroad/study-in/canada)',
         '[Missing](/study-abroad/universities/does-not-exist)',
     ].join(' ');
     const result = auditStudyAbroad({
@@ -111,6 +111,15 @@ test('rule 6 fails on links to redirects, drafts, unlaunched countries, and miss
     });
     const codes = result.issues.filter(i => i.rule === 6).map(i => i.code).sort();
     assert.deepEqual(codes, ['broken_internal_link', 'draft_internal_link', 'redirect_internal_link', 'unlaunched_country_link']);
+
+    // Redirect and draft links are warnings (they don't block saves); missing and hidden-country links still block.
+    const severity = Object.fromEntries(result.issues.filter(i => i.rule === 6).map(i => [i.code, i.severity]));
+    assert.deepEqual(severity, {
+        broken_internal_link: 'error',
+        draft_internal_link: 'warning',
+        redirect_internal_link: 'warning',
+        unlaunched_country_link: 'error',
+    });
 });
 
 test('link graph check flags published university/course with fewer than 3 incoming links', () => {
