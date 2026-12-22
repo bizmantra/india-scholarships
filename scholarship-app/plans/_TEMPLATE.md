@@ -1,3 +1,9 @@
+---
+title: <Feature name>
+status: draft # draft | ready | in-progress | done | blocked
+owner: Claude
+---
+
 # <Feature name>
 
 ## Goal
