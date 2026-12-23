@@ -98,7 +98,7 @@ export const PORTALS_DATA: Record<string, PortalGuide> = {
     'digital-gujarat-mysy': {
         id: 'digital-gujarat-mysy',
         aliases: ['digital-gujarat', 'mysy', 'gujarat-scholarship'],
-        name: 'Digital Gujarat & MYSY Portal',
+        name: 'Digital Gujarat Scholarship & MYSY Portal',
         state: 'Gujarat',
         fullTitle: 'Digital Gujarat Scholarship 2026: Login, Status & MYSY Application Guide',
         seoDesc: 'Digital Gujarat scholarship guide (digitalgujarat.gov.in): student login, registration, application status, document checklist and MYSY scholarship rules.',
