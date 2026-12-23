@@ -1,6 +1,6 @@
 ---
 id: "ART-4"
-title: "How to Apply for UP Scholarship 2026: Registration, Status Check & PFMS Guide"
+title: "UP Scholarship 2026: How to Apply, Check Status & Track PFMS Payment"
 slug: "up-scholarship-status-check-2026"
 relatedPillarSlug: "uttar-pradesh-scholarships-guide"
 date: "2026-07-23"
@@ -85,33 +85,39 @@ Log in as a Fresh or Renewal student. Enter your personal details, college admis
 Upload your photograph, caste paper, and income proof. Make sure file sizes match portal limits.
 
 ### Step 4: Final Lock & College Submission
-Review all entries carefully. Lock your form online. Print the hard copy and submit it to your college within 3 days.
+Review all entries carefully. Lock your form online. The portal says you can take the institute's final print-out three days after submitting (errors in your caste, income or domicile certificate numbers show on your login in that time). Hand the print-out to your school or college and keep the receipt, as the portal does not treat an application as filled without it.
 
 ---
 
 ## How to Check UP Scholarship Status Online
 
-You can track your form status in a few quick clicks:
+For the session you are applying in now, use your own login:
 
 1. Go to `scholarship.up.gov.in`.
-2. Click on the **Status** tab on the home page.
-3. Select your application year (e.g. 2025-26 or 2026-27).
-4. Enter your Registration Number and Date of Birth.
-5. Click **Search** to see your current verification stage.
+2. Log in as a student with your Registration Number and password.
+3. Read your application status on your dashboard. You also get an SMS when the form is forwarded or rejected.
+
+For earlier sessions (the portal currently lists 2024-25 and older):
+
+1. Open the **Status** menu on the home page and choose the session.
+2. Enter your Registration Number, Date of Birth and the captcha.
+3. Click search to see your verification stage.
+
+Application dates differ for Pre-Matric, Inter and Post-Matric, and for Fresh and Renewal forms. Check the Timetable on the portal home page for your scheme.
 
 ---
 
-## PFMS Verification & Money Transfer
+## UP Scholarship PFMS Status: Track Your Payment
 
-The Public Financial Management System (PFMS) handles all money transfers.
+The Public Financial Management System (PFMS) handles the money transfer. The UP portal's home page links to the PFMS "Know Your Payment" page, so you can check a payment from there.
 
-Your bank account must meet these conditions to receive money:
+Your bank account must meet these conditions:
 
-- **Aadhaar Seeding**: Your bank account must link with Aadhaar.
-- **NPCI Active**: Activate National Payments Corporation of India (NPCI) mapping at your bank branch.
-- **Active Account**: Ensure your account is not dormant or closed.
+- **Aadhaar seeding and NPCI mapping**: the portal says the bank account must be seeded with your Aadhaar and mapped with NPCI, or the transaction may fail, and without seeding the application cannot be completed.
+- **Check your seeding**: the UP portal links to the UIDAI bank-mapper page (`resident.uidai.gov.in/bank-mapper`) to check seeding status.
+- **Keep the account active**: the student instructions tell you to make a transaction in the account every 3 months.
 
-If PFMS shows an error, visit your bank branch immediately.
+If PFMS shows an error, visit your bank branch. For login and registration help, see our [UP Scholarship portal guide](/guides/up-scholarship), and browse all [Uttar Pradesh scholarships](/scholarships-in/uttar-pradesh).
 
 ---
 
