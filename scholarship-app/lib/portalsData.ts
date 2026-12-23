@@ -100,8 +100,8 @@ export const PORTALS_DATA: Record<string, PortalGuide> = {
         aliases: ['digital-gujarat', 'mysy', 'gujarat-scholarship'],
         name: 'Digital Gujarat & MYSY Portal',
         state: 'Gujarat',
-        fullTitle: 'Digital Gujarat & MYSY Scholarship Portal 2026: Login, Status & Application Guide',
-        seoDesc: 'Complete guide to Digital Gujarat (digitalgujarat.gov.in) and MYSY scholarship schemes. Check student portal login, registration status, document checklist, and renewal rules.',
+        fullTitle: 'Digital Gujarat Scholarship 2026: Login, Status & MYSY Application Guide',
+        seoDesc: 'Digital Gujarat scholarship guide (digitalgujarat.gov.in): student login, registration, application status, document checklist and MYSY scholarship rules.',
         officialUrl: 'https://www.digitalgujarat.gov.in',
         portalTag: 'State Government Portal',
         description: 'Digital Gujarat is the single-window digital services portal of the Government of Gujarat hosting over 30 post-matric, pre-matric, and higher education assistance schemes alongside the Mukhyamantri Yuva Swavalamban Yojana (MYSY).',
@@ -112,9 +112,9 @@ export const PORTALS_DATA: Record<string, PortalGuide> = {
             verificationMode: 'Online Document Verification'
         },
         loginSteps: [
-            { step: '01', title: 'Register on Digital Gujarat', desc: 'Click "Register" on digitalgujarat.gov.in using your mobile number and email ID.' },
+            { step: '01', title: 'Register on Digital Gujarat', desc: 'On digitalgujarat.gov.in click "Login/Register", choose "Citizen Login" and register with your mobile number and email ID.' },
             { step: '02', title: 'Profile Completion', desc: 'Fill personal details, Aadhaar number, bank account info, and caste category.' },
-            { step: '03', title: 'Select Scholarship Program', desc: 'Navigate to "Services" -> "Scholarship Services" and select your specific scholarship (SC/ST/OBC/MYSY).' },
+            { step: '03', title: 'Select Scholarship Program', desc: 'Open "Scholarship Services" (it takes you to the Gujarat scholarship portal, gssp.gujarat.gov.in) and select your scholarship (SC/ST/SEBC/OBC). MYSY has its own portal at mysy.gujarat.gov.in.' },
             { step: '04', title: 'Upload Files & Final Submit', desc: 'Attach income proof, marksheets, and college fee receipt. Download application PDF.' }
         ],
         statusSteps: [
@@ -132,11 +132,11 @@ export const PORTALS_DATA: Record<string, PortalGuide> = {
         topSchemes: [
             { name: 'Digital Gujarat Post-Matric SC Scholarship', slug: 'digital-gujarat-post-matric-scholarship-for-sc-students', targetGroup: 'SC Category Students', amount: 'Full Tuition + Maintenance' },
             { name: 'Gujarat Post-Matric OBC Scholarship', slug: 'gujarat-post-matric-scholarship-for-obc', targetGroup: 'OBC / SEBC Students', amount: 'Up to ₹20,000/year' },
-            { name: 'Mukhyamantri Yuva Swavalamban Yojana (MYSY)', slug: 'mukhyamantri-yuva-swavalamban-yojana-mysy', targetGroup: 'Higher Ed Merit Students (80%+)', amount: 'Up to ₹2,00,000/year' }
+            { name: 'Mukhyamantri Yuva Swavalamban Yojana (MYSY)', slug: 'mukhyamantri-yuva-swavalamban-yojana-mysy', targetGroup: 'Undergraduate students with 80+ percentile; family income up to ₹6 lakh', amount: 'Tuition aid up to 50% of fee, capped by course (₹10,000 to ₹2,00,000/year)' }
         ],
         faqs: [
-            { q: 'Can I apply for both MYSY and Digital Gujarat scholarships?', a: 'No, students can claim only one government scholarship benefit per academic year.' },
-            { q: 'What is the cutoff percentage for MYSY Gujarat?', a: 'Candidates must score at least 80 percentile in Class 12 (Board exam) or Diploma to qualify for MYSY.' },
+            { q: 'Can I apply for both MYSY and Digital Gujarat scholarships?', a: 'The MYSY FAQ says only one scheme\'s benefit applies at a time. Check the current MYSY FAQ on mysy.gujarat.gov.in before choosing.' },
+            { q: 'What is the cutoff percentage for MYSY Gujarat?', a: 'For degree courses MYSY asks for 80 percentile or more in Class 12 (Science or General stream); diploma courses use the Class 10 percentile. Family income must be up to ₹6 lakh a year (MYSY FAQ, mysy.gujarat.gov.in).' },
             { q: 'How to fix "Application Sent Back to Student" in Digital Gujarat?', a: 'Login to your portal dashboard, check the discrepancy remark noted by your principal, upload the corrected document, and resubmit.' }
         ],
         helpline: {
@@ -151,8 +151,8 @@ export const PORTALS_DATA: Record<string, PortalGuide> = {
         aliases: ['national-scholarship-portal', 'scholarships-gov-in'],
         name: 'National Scholarship Portal (NSP)',
         state: 'All India (Central)',
-        fullTitle: 'National Scholarship Portal (NSP) 2026: OTR Registration, Login & Status Guide',
-        seoDesc: 'Complete guide to National Scholarship Portal (scholarships.gov.in). Learn about NSP OTR registration, Face-RD biometric verification, PFMS status tracking, and central scholarships.',
+        fullTitle: 'NSP Scholarship 2026: NSP Login, OTR Registration & Status Guide',
+        seoDesc: 'NSP scholarship guide: how to do NSP login and OTR registration on scholarships.gov.in, Face-RD verification, application status and PFMS payment tracking, step by step.',
         officialUrl: 'https://scholarships.gov.in',
         portalTag: 'Central Government Portal',
         description: 'The National Scholarship Portal (NSP) is India’s flagship digital platform under the Ministry of Electronics and Information Technology (MeitY) hosting central, state, and autonomous body (UGC/AICTE) scholarships worth over ₹4,000 Crore annually.',
@@ -169,7 +169,7 @@ export const PORTALS_DATA: Record<string, PortalGuide> = {
             { step: '04', title: 'Institute & DNO Submission', desc: 'Submit application online and submit physical document set to college Nodal Officer.' }
         ],
         statusSteps: [
-            { title: 'Step 1: Login to NSP Portal', desc: 'Go to NSP homepage and click "Student Login" -> "Fresh / Renewal 2025-26".' },
+            { title: 'Step 1: Login to NSP Portal', desc: 'Go to scholarships.gov.in, open the "Login" menu and choose "Student", then sign in with your OTR ID.' },
             { title: 'Step 2: Track Application Lifecycle', desc: 'Monitor progress: Application Verified by INO -> Verified by DNO/SNO -> Sent to PFMS for Payment.' },
             { title: 'Step 3: Check Payment Token ID', desc: 'Once status shows "Payment Sanctioned", copy your PFMS Token ID to track bank credit.' }
         ],
@@ -191,7 +191,7 @@ export const PORTALS_DATA: Record<string, PortalGuide> = {
             { q: 'Why is my NSP payment status showing "Payment Failed"?', a: 'Payment fails if your bank account is not mapped to your Aadhaar in the NPCI mapper database. Visit your bank branch to request Aadhaar Seeding.' }
         ],
         helpline: {
-            phone: '0120-6619540 (NSP Helpdesk)',
+            phone: '0120-6619540 / Toll Free 1800 118 111 (NSP Helpdesk)',
             email: 'helpdesk@nsp.gov.in',
             address: 'National Informatics Centre (NIC), CGO Complex, Lodhi Road, New Delhi - 110003',
             hours: '24x7 Help Desk Support'
@@ -444,8 +444,8 @@ export const PORTALS_DATA: Record<string, PortalGuide> = {
         aliases: ['up-scholarship-portal', 'saksham-up', 'upscholarship'],
         name: 'UP Scholarship & Fee Reimbursement Portal (Saksham)',
         state: 'Uttar Pradesh',
-        fullTitle: 'UP Scholarship Portal 2026: Student Registration, Login, Status & Guidelines',
-        seoDesc: 'Comprehensive guide to the Uttar Pradesh Scholarship Portal (scholarship.up.gov.in / Saksham). Student login, Pre-Matric & Post-Matric Dashmottar application status, DIOS verification, and PFMS tracking.',
+        fullTitle: 'UP Scholarship 2026: Portal Login, Registration & Status Check',
+        seoDesc: 'UP Scholarship portal guide (scholarship.up.gov.in): student login, registration, how to check UP scholarship status for Pre-Matric and Post-Matric, and PFMS payment tracking.',
         officialUrl: 'https://scholarship.up.gov.in',
         portalTag: 'State Government Portal',
         description: 'The UP Scholarship & Fee Reimbursement Online System (Saksham) is the official portal of the Social Welfare, Backward Class Welfare, and Minority Welfare Departments of Uttar Pradesh. It processes educational scholarships and fee waivers for millions of students across Pre-Matric and Post-Matric Dashmottar schemes.',

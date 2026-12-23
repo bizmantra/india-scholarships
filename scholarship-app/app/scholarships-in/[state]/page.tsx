@@ -46,15 +46,20 @@ export async function generateMetadata({ params }: { params: Promise<{ state: st
         const year = new Date().getFullYear();
 
         let titleStr = `${originalState} Scholarships - Complete List & Eligibility`;
+        let descStr = `Find all scholarships in ${originalState}. Complete list with eligibility criteria, amounts, deadlines, and application process for ${originalState} students.`;
         if (stateSlug === 'odisha') {
             titleStr = `Odisha Scholarships ${year}: 20+ Schemes | Post Matric, Krishi Vidya & Apply`;
         } else if (stateSlug === 'west-bengal') {
             titleStr = `West Bengal Scholarships ${year}: Nabanna, SVMCM, Aikyashree | Apply Online`;
+        } else if (stateSlug === 'uttar-pradesh') {
+            // Target: "up scholarship", "up scholarship 2026", "up scholarship status" (DataForSEO Dec 2026).
+            titleStr = `UP Scholarship ${year}: Uttar Pradesh Schemes, Status Check & Apply`;
+            descStr = `UP Scholarship ${year}: every Uttar Pradesh scholarship with eligibility and amounts, plus how to check your UP scholarship status and PFMS payment on the official portal.`;
         }
 
         return {
             title: titleStr,
-            description: `Find all scholarships in ${originalState}. Complete list with eligibility criteria, amounts, deadlines, and application process for ${originalState} students.`,
+            description: descStr,
             alternates: {
                 canonical: `https://www.indiascholarships.in/scholarships-in/${stateSlug}`,
             }
@@ -177,7 +182,7 @@ export default async function StateHubPage({ params }: { params: Promise<{ state
                     {/* Page Header */}
                     <div className="mb-10">
                         <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-6 tracking-tight">
-                            Scholarships in {stateName} 2026
+                            {stateSlug === 'uttar-pradesh' ? 'UP Scholarship 2026: Uttar Pradesh Scholarships' : `Scholarships in ${stateName} 2026`}
                         </h1>
                         <p className="text-xl text-gray-600 max-w-3xl leading-relaxed">
                             Find the latest and most comprehensive list of {stateName} state scholarships.
@@ -194,6 +199,14 @@ export default async function StateHubPage({ params }: { params: Promise<{ state
                             )}
                         </p>
                     </div>
+
+                    {stateSlug === 'uttar-pradesh' && (
+                        <nav aria-label="UP Scholarship guides" className="mb-10 flex flex-wrap gap-3 text-sm">
+                            <Link href="/guides/up-scholarship-status-check-2026" className="px-4 py-2 rounded-full bg-blue-50 font-bold text-google-blue hover:underline">UP Scholarship status check &amp; PFMS</Link>
+                            <Link href="/guides/up-scholarship-2026-27-application-guide" className="px-4 py-2 rounded-full bg-blue-50 font-bold text-google-blue hover:underline">UP Scholarship 2026-27 application guide</Link>
+                            <Link href="/guides/up-scholarship" className="px-4 py-2 rounded-full bg-blue-50 font-bold text-google-blue hover:underline">UP Scholarship portal login guide</Link>
+                        </nav>
+                    )}
 
                     {/* Quick Stats Grid */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-16">

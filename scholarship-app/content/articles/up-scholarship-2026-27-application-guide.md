@@ -14,7 +14,7 @@ relatedScholarships:
 takeaways:
   - "The official Uttar Pradesh scholarship portal (scholarship.up.gov.in) is open for Pre-Matric and Post-Matric fresh and renewal registrations."
   - "Direct Benefit Transfer (DBT) requires mandatory Aadhaar seeding with your active bank account linked to the NPCI mapper."
-  - "Final locked application form hard copies must be submitted to school/college scholarship officers within 10 days of online locking."
+  - "After you submit online, take the final print-out and hand it to your school or college with your documents. Keep the receipt: the portal says an application without the submitted print-out is not treated as filled. Last dates differ by scheme and are on the portal's timetable."
 checklist:
   - "Domicile Certificate of Uttar Pradesh"
   - "Income Certificate issued by Tehsil"
@@ -29,7 +29,7 @@ checklist:
 > **Key Takeaways for UP Scholarship 2026-27**:
 > - The official Uttar Pradesh scholarship portal (`scholarship.up.gov.in`) is open for Pre-Matric (Classes 9-10) and Post-Matric (Classes 11-12, UG, PG, Diploma) fresh and renewal registrations.
 > - Direct Benefit Transfer (DBT) requires mandatory Aadhaar seeding with your active bank account linked to the NPCI mapper.
-> - Final locked application form hard copies must be submitted to school/college scholarship officers within 10 days of online locking.
+> - After you submit online, take the final print-out and hand it to your school or college with your documents. Keep the receipt: the portal says an application without the submitted print-out is not treated as filled. Last dates differ by scheme and are on the portal's timetable.
 
 The Government of Uttar Pradesh provides annual educational fee reimbursement and maintenance allowances to millions of students under the Social Welfare Department, Minorities Welfare Department, and Backward Classes Welfare Department. Whether pursuing school education or professional degrees in engineering, medicine, management, or arts, understanding the registration procedure, district-level verification, and status tracking ensures timely disbursement.
 
@@ -92,8 +92,8 @@ Ensure the following documents are ready before beginning registration:
 
 Applicants can track real-time approval stages by checking their application status:
 
-1. Visit `scholarship.up.gov.in` and log in to your candidate dashboard.
-2. Click on **Check Current Status** under the Status menu.
+1. Visit `scholarship.up.gov.in` and log in to your student dashboard. For the current session, the portal's student instructions say you can see your application status through your own login and password, and you also get an SMS when your form is forwarded or rejected.
+2. For earlier sessions, use the **Status** menu on the home page, pick the session, and enter your Registration Number, Date of Birth and the captcha.
 3. Review the status indicators:
    - **Institute Verification Status**: Shows whether your college approved your form.
    - **District Scholarship Committee Status**: Indicates District Welfare Officer (DWO) clearance.
