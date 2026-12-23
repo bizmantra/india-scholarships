@@ -22,6 +22,7 @@ Last updated: 2026-11-03. Merges #74-#101 since Oct 13 are not itemised below ye
 ## Merged to main
 
 **Dec 23**
+- Portal and UK visa-cost SEO (PR pending): new `/guides/saral-haryana` portal guide (SARAL vs Har-Chhatravratti), WB minority and OASIS wording, UK calculator title; UK visa-cost proposal ready, not filed. Findings and open DB items: `plans/private-state-uk-cost-seo-2026-12-23.md`.
 - SEO quick wins (PR pending): UP hub title/H1 and status/PFMS section, NSP login section, Gujarat/MYSY corrections, Germany hub meta. Plan and open Inbox items: `plans/seo-quick-wins-2026-12-23.md`.
 
 **Nov 28**
