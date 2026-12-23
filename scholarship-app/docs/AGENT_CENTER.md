@@ -158,3 +158,15 @@ decide them. Code: `lib/command-center/hermes-bridge.ts`, route `POST /api/herme
 ### Quote check (Hermes bridge)
 
 When Hermes proposes a change, the server opens the source page itself and records `quote_check` in the evidence: `found`, `not_found` (the proposal becomes high risk) or `unchecked` (page needs scripts, is a PDF, or could not be fetched). Date and amount changes can only be approved from Hermes when the check says `found`; otherwise approve them in the Command Center after reading the page. Added after proposal #2825, whose quote was stitched from two different schemes.
+
+## Automatic deadline publishing (added 2026-12-23, in trial)
+
+After its daily checks, Deadline Freshness runs every waiting deadline change through `scripts/lib/deadline-rule.js` and logs one
+`auto_trial` event with what passed, the sentence on the page, and which checks failed. Settings (`agent_settings`, agent `deadline-freshness`):
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `auto_publish` | `trial` | `off`, `trial` (records only) or `live` |
+| `auto_publish_max` | 15 | If more pass in one run, none are published and the owner is told |
+
+In live mode a change is published only if it was already waiting before the run started, so it is seen on two days and can be undone from the Agent Center.

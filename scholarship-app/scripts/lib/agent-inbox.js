@@ -75,6 +75,8 @@ const DEFAULT_SETTINGS = [
     ['deadline-freshness', 'max_checks', 30, 'Scholarships checked per run'],
     ['deadline-freshness', 'window_days_before', 14, 'Also check deadlines that passed up to this many days ago'],
     ['deadline-freshness', 'window_days_after', 30, 'Check deadlines coming up within this many days'],
+    ['deadline-freshness', 'auto_publish', 'trial', 'Automatic publishing of deadlines proven on an official page: off, trial (records only) or live'],
+    ['deadline-freshness', 'auto_publish_max', 15, 'If more than this many pass in one run, publish none and wait for the owner'],
     ['weekly-enrichment', 'enabled', true, 'Run on schedule'],
     ['scholarship-scout', 'enabled', true, 'Run on schedule'],
     ['hermes-bridge', 'enabled', false, 'Let Hermes add proposals and the owner approve them from Hermes (kill switch)'],

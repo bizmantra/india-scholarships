@@ -16,7 +16,7 @@ const COACHING = [
     'allen.ac.in', 'allen.in', 'fiitjee.com', 'aakash.ac.in', 'srichaitanya.net', 'pw.live', 'madeeasy.in', 'byjus.com',
     'unacademy.com', 'vedantu.com', 'alsias.net',
 ];
-const PLATFORMS = ['buddy4study.com', 'vidyasaarathi.co.in'];
+const PLATFORMS = ['buddy4study.com', 'b4s.in', 'vidyasaarathi.co.in'];
 const AGGREGATORS = ['govtschemes.in', 'collegedunia.com', 'shiksha.com', 'careers360.com', 'jagranjosh.com', 'scholarshipsinindia.com', 'internshala.com', 'leverageedu.com', 'unstop.com'];
 const NEWS = ['indiatoday.in', 'timesofindia.indiatimes.com', 'hindustantimes.com', 'ndtv.com', 'news18.com', 'wikipedia.org', 'youtube.com'];
 

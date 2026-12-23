@@ -65,7 +65,7 @@ jobs:
         run: node scholarship-app/scripts/clean-data-formats.js
 
       - name: Check data formats (blocks bad data from reaching Turso)
-        run: node scholarship-app/scripts/check-data-formats.js
+        run: node scholarship-app/scripts/check-data-formats.js --job=scholarships
 
       - name: Back up Turso before syncing
         run: node scholarship-app/scripts/backup-turso.js --out=backups/pre-sync.db
