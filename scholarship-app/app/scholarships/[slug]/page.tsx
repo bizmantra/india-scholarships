@@ -235,7 +235,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     } else if (slug === 'sbi-platinum-jubilee-asha-scholarship') {
         seoTitle = isDeadlinePassed
             ? `SBI Asha Scholarship ${year}: Eligibility & Details`
-            : `SBI Asha Scholarship ${year}: ₹15,000 | Eligibility, Last Date & Apply Online`;
+            : `SBI Asha Scholarship ${year}: Eligibility, Awards & Application Status`;
     } else if (slug === 'merit-cum-means-mcm-scholarship-for-minorities-professional-and-technical-courses-karnataka') {
         seoTitle = isDeadlinePassed
             ? `Karnataka Minorities MCM Scholarship ${year}: Professional & Technical Details`

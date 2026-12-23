@@ -1,6 +1,6 @@
 ---
 id: "ART-9"
-title: "TS ePASS Telangana Post-Matric Scholarship: Renewal & Status Guide"
+title: "Telangana ePASS Post-Matric Scholarship: Fresh Registration, Renewal and Status"
 slug: "telangana-epass-postmatric-guide"
 relatedPillarSlug: "telangana-scholarships-guide"
 date: "2026-07-23"
@@ -24,6 +24,10 @@ checklist:
   - "College Admission Number and Bonafide Certificate"
   - "Bank Passbook with Aadhaar NPCI seeding"
 ---
+
+## Telangana ePASS 2026–27 registration
+
+The [official fresh-registration page](https://telanganaepass.cgg.gov.in/FreshRegistration202627.do) lists the prerequisites for 2026–27. The [official Post Matric Scholarship Services page](https://telanganaepass.cgg.gov.in/epassonlinelinks.do) lists **31 March 2027** as the last date for fresh and renewal registrations. Use that page to reach the relevant registration form or check application status. Browse [Telangana scholarships](/scholarships-in/telangana) for scheme details.
 
 ## What is TS ePASS Post-Matric Scholarship?
 

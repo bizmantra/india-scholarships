@@ -1,6 +1,6 @@
 ---
 id: "ART-8"
-title: "AP ePASS & Jagananna Vidya Deevena: Eligibility & Application Steps"
+title: "AP Jnanabhumi Post-Matric Scholarship: Fresh and Renewal Applications"
 slug: "ap-epass-jagananna-vidya-deevena"
 relatedPillarSlug: "andhra-pradesh-scholarships-guide"
 date: "2026-07-23"
@@ -24,6 +24,10 @@ checklist:
   - "Class 10 Marksheet and College Admission Receipt"
   - "Mother's Bank Account Details with Aadhaar NPCI Seeding"
 ---
+
+## Jnanabhumi 2026–27 application status
+
+The [official Jnanabhumi portal](https://jnanabhumi.ap.gov.in/) publishes separate post-matric instructions for fresh and renewal applicants. We could not verify a statewide 2026–27 student deadline. Ask your college scholarship office which schedule applies to your course, and browse [Andhra Pradesh scholarships](/scholarships-in/andhra-pradesh) for scheme details.
 
 ## What is AP ePASS and Jagananna Vidya Deevena?
 

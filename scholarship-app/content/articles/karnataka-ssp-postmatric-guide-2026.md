@@ -1,6 +1,6 @@
 ---
 id: "ART-1"
-title: "How to Apply for Karnataka SSP Post-Matric Scholarship 2026"
+title: "Karnataka SSP Post-Matric Scholarship: Student Login and Application"
 slug: "karnataka-ssp-postmatric-guide-2026"
 relatedPillarSlug: "karnataka-scholarships-guide"
 date: "2026-07-23"
@@ -24,6 +24,10 @@ checklist:
   - "Previous year marksheet (50% marks minimum)"
   - "Bank Account linked with NPCI / Aadhaar Seeding"
 ---
+
+## Karnataka SSP 2026–27 application dates
+
+Check the department and scheme notices on the [official Karnataka SSP](https://ssp.karnataka.gov.in/) for the applicable window. We could not verify a statewide 2026–27 student deadline. See the [SSP portal and status guide](/guides/ssp-karnataka) or browse [Karnataka scholarships](/scholarships-in/karnataka).
 
 ## What is Karnataka SSP Post-Matric Scholarship?
 

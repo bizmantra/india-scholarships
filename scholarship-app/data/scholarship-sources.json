@@ -2806,6 +2806,12 @@
       "auto": true
     },
     {
+      "name": "SBI Foundation Asha Scholarship programme",
+      "url": "https://sbifoundation.in/ashascholarship1",
+      "kind": "provider",
+      "notes": "Programme eligibility, application dates and status."
+    },
+    {
       "name": "SBI Foundation",
       "url": "https://sbiashascholarship.co.in",
       "kind": "provider",

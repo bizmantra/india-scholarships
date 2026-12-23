@@ -89,6 +89,13 @@ export interface EditorialContent {
 // nothing is silently dropped.
 import { PortalGuide } from './portalsData';
 
+const portalRelatedGuides: Record<string, EditorialContent['relatedGuides']> = {
+  'e-kalyan-jharkhand': [{ title: 'Jharkhand scholarships', href: '/scholarships-in/jharkhand' }],
+  'ssp-karnataka': [{ title: 'Karnataka SSP post-matric application guide', href: '/guides/karnataka-ssp-postmatric-guide-2026' }],
+  'aikyashree-west-bengal': [{ title: 'Swami Vivekananda Scholarship guide', href: '/guides/west-bengal-svmcm-scholarship-guide' }],
+  'odisha-state-scholarship-portal': [{ title: 'Odisha scholarships', href: '/scholarships-in/odisha' }],
+};
+
 export function portalGuideToEditorial(guide: PortalGuide): EditorialContent {
   const stepGroups: StepGroup[] = [];
   if (guide.loginSteps?.length) {
@@ -115,8 +122,11 @@ export function portalGuideToEditorial(guide: PortalGuide): EditorialContent {
     date: '',
     readTime: '',
     author: 'IndiaScholarships Editorial Team',
-    body: guide.description,
+    body: guide.cycleStatus
+      ? `<p><strong>2026–27 update.</strong> ${guide.cycleStatus} <a href="${guide.officialUrl}">Official portal</a></p><p>${guide.description}</p>`
+      : guide.description,
     headings: [],
+    relatedGuides: portalRelatedGuides[guide.id],
     keyFacts: [
       { label: 'Active Schemes', value: guide.stats.activeSchemes },
       { label: 'Beneficiaries', value: guide.stats.beneficiaries },

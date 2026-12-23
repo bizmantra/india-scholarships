@@ -1,7 +1,7 @@
 ---
 id: "PILLAR-7"
-title: "Chhattisgarh Scholarships: The Complete Guide (2026)"
-seoTitle: "Chhattisgarh Scholarships 2026: Post-Matric, BPL & Girl Child Schemes"
+title: "Chhattisgarh Scholarships: CG Post-Matric Portal and Other Schemes"
+seoTitle: "CG Scholarship 2026–27: Chhattisgarh Post-Matric Portal and Last Date"
 seoDescription: "A simple guide to Chhattisgarh's scholarship system — caste-based, BPL, merit, and girl child schemes across 4 different portals."
 slug: "chhattisgarh-scholarships-guide"
 date: "2026-07-25"
@@ -15,7 +15,7 @@ hubLinks:
   - label: "All Chhattisgarh Scholarships"
     href: "/scholarships-in/chhattisgarh"
   - label: "SC/ST Scholarships in India: Complete Guide"
-    href: "/pillars/sc-st-scholarships-india-guide"
+    href: "/guides/sc-st-scholarships-india-guide"
   - label: "All SC Scholarships"
     href: "/scholarships-for/sc"
   - label: "All OBC Scholarships"
@@ -45,6 +45,12 @@ faqs:
   - q: "I am not SC, ST, or OBC. What can I apply for in Chhattisgarh?"
     a: "Check the BPL scholarship if your family holds a BPL card, or the Chief Minister Gyan Protsahan Yojana, which is merit-based and open to General category students too. Both are separate from the caste-based Post-Matric schemes."
 ---
+
+## CG Post-Matric Scholarship 2026–27 dates
+
+The [official Chhattisgarh Post-Matric Scholarship portal (e-Medha)](https://www.postmatric-scholarship.cg.nic.in/HomePage.aspx) lists **30 December 2026** as the last date for both fresh and renewal applications. Renewal opened on **20 June 2026** and fresh registration opened on **1 August 2026**. The notice covers eligible SC, ST and OBC students studying within or outside Chhattisgarh.
+
+Obtain your National Scholarship Portal One Time Registration (OTR) before applying. Use New Registration for a fresh application or Student Login for renewal. Complete the form, upload the requested documents and submit through e-Medha. See the scheme listings for [SC](/scholarships/chhattisgarh-post-matric-scholarship-sc), [ST](/scholarships/chhattisgarh-post-matric-scholarship-st) and [OBC](/scholarships/chhattisgarh-post-matric-scholarship-obc) students.
 
 Chhattisgarh does not use one rule for its scholarships. Some schemes depend on your caste, some on your family's poverty status, some on your marks, and one is specifically for girl children. This guide explains which is which.
 

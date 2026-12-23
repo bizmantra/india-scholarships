@@ -1,6 +1,6 @@
 ---
 id: "ART-5"
-title: "Swami Vivekananda Scholarship (SVMCM) West Bengal: Complete Rules"
+title: "Swami Vivekananda Scholarship (SVMCM): Eligibility, Application and Status"
 slug: "west-bengal-svmcm-scholarship-guide"
 relatedPillarSlug: "west-bengal-scholarships-guide"
 date: "2026-07-23"
@@ -25,6 +25,10 @@ checklist:
   - "First page of Bank Passbook showing IFSC and Account Number (Aadhaar Seeded)"
 ---
 
+## SVMCM 2026–27 application dates
+
+Check the [official SVMCM portal](https://svmcm.wbhed.gov.in/) for the current fresh and renewal schedule. We could not verify a 2026–27 student application deadline. Minority students can also review the [Aikyashree portal guide](/guides/aikyashree-west-bengal).
+
 ## What is Swami Vivekananda Scholarship (SVMCM)?
 
 The Swami Vivekananda Merit-cum-Means Scholarship (SVMCM) is a West Bengal state scheme.
@@ -34,7 +38,7 @@ Students in school, college, and university can get this money.
 The scheme helps cover your college fees and course costs.
 Money is sent directly to your bank account through Direct Benefit Transfer (DBT).
 
-> 💡 **Pro Tip**: Apply only on the official portal `svmcm.wb.gov.in`. Registration is 100% free for all students.
+> 💡 **Pro Tip**: Apply only on the official portal `svmcm.wbhed.gov.in`. Registration is 100% free for all students.
 
 ---
 
@@ -73,7 +77,7 @@ Find all state schemes on our [West Bengal Scholarships](/scholarships-in/west-b
 Follow these 4 simple steps to submit your SVMCM form online.
 
 ### Step 1: Register on Official SVMCM Portal
-Open the website `svmcm.wb.gov.in`. Click on **Registration** and pick your student category. Enter your basic details and active mobile number to get your Registration ID.
+Open the website `svmcm.wbhed.gov.in`. Click on **Registration** and pick your student category. Enter your basic details and active mobile number to get your Registration ID.
 
 ### Step 2: Fill Application Details
 Log in with your Application ID and password. Enter your academic marks, course details, and bank account number accurately.
@@ -88,7 +92,7 @@ Check all details carefully before clicking **Submit**. Print your completed app
 
 ## How to Check SVMCM Application Status
 
-Visit `svmcm.wb.gov.in` and click **Track Application**.
+Visit `svmcm.wbhed.gov.in` and click **Track Application**.
 Enter your Application ID and date of birth.
 Click **Search** to see your current application progress and payment status.
 

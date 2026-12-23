@@ -8,6 +8,7 @@ export interface PortalGuide {
     seoDesc: string;
     officialUrl: string;
     portalTag: string;
+    cycleStatus?: string;
     description: string;
     stats: {
         activeSchemes: string;
@@ -39,18 +40,20 @@ export function getPortalGuideForScholarship(s: { slug: string; apply_url?: stri
     const guides = Object.values(PORTALS_DATA).filter(g => !UNLINKED_PORTALS.has(g.id));
     const hosts = [hostOf(s.apply_url), hostOf(s.official_source)].filter(Boolean);
     return guides.find(g => g.topSchemes.some(t => t.slug === s.slug))
-        || guides.find(g => hosts.includes(hostOf(g.officialUrl)));
+        || guides.find(g => hosts.includes(hostOf(g.officialUrl)))
+        || (hosts.includes('ssp.postmatric.karnataka.gov.in') ? PORTALS_DATA['ssp-karnataka'] : undefined);
 }
 
 export const PORTALS_DATA: Record<string, PortalGuide> = {
     'e-kalyan-jharkhand': {
         id: 'e-kalyan-jharkhand',
         aliases: ['e-kalyan', 'ekalyan', 'e-kalyan-status'],
-        name: 'e-Kalyan Jharkhand Portal',
+        name: 'e-Kalyan Jharkhand Scholarship Portal',
         state: 'Jharkhand',
-        fullTitle: 'e-Kalyan Jharkhand Portal 2026: Login, Status Check & Application Guide',
+        fullTitle: 'e-Kalyan Jharkhand 2026–27: Student Login and Application Status',
         seoDesc: 'Complete guide to e-Kalyan Jharkhand scholarship portal (ekalyan.cgg.gov.in). Learn how to check application status, student login, upload income affidavit, and track PFMS payment.',
-        officialUrl: 'https://ekalyan.cgg.gov.in',
+        officialUrl: 'https://ekalyan.cgg.gov.in/',
+        cycleStatus: 'The official portal lists 2026–27 post-matric registration as open. Check its notice board for your applicable submission deadline.',
         portalTag: 'State Government Portal',
         description: 'The e-Kalyan portal is the official Welfare Department online scholarship system of Jharkhand. It processes Post-Matric and Pre-Matric educational financial aid for SC, ST, and BC category students studying within or outside Jharkhand.',
         stats: {
@@ -67,7 +70,7 @@ export const PORTALS_DATA: Record<string, PortalGuide> = {
         ],
         statusSteps: [
             { title: 'Step 1: Open Application Status Tab', desc: 'On the e-Kalyan homepage, click on "Application Status" under the quick links menu.' },
-            { title: 'Step 2: Select Academic Year & Mobile No.', desc: 'Choose the current Academic Year (2025-26) and enter your Application ID or Aadhaar Number.' },
+            { title: 'Step 2: Select Academic Year & Mobile No.', desc: 'Choose the academic year that matches your application.' },
             { title: 'Step 3: Decode Portal Status Messages', desc: 'Check if your status shows "Approved by DA Officer", "Pending at Institute", or "Sent to PFMS".' }
         ],
         documents: [
@@ -200,11 +203,12 @@ export const PORTALS_DATA: Record<string, PortalGuide> = {
     'ssp-karnataka': {
         id: 'ssp-karnataka',
         aliases: ['ssp', 'ssp-portal', 'karnataka-scholarship'],
-        name: 'SSP Karnataka Portal',
+        name: 'Karnataka SSP Scholarship Portal',
         state: 'Karnataka',
-        fullTitle: 'SSP Karnataka Portal 2026: Post-Matric & Pre-Matric Student Login & Status Guide',
-        seoDesc: 'Complete guide to SSP Karnataka (ssp.postmatric.karnataka.gov.in). Learn Kutumba ID creation, e-Attestation, student login, status check, and Social Welfare scholarships.',
-        officialUrl: 'https://ssp.postmatric.karnataka.gov.in',
+        fullTitle: 'Karnataka SSP Scholarship Portal: Student Login and Status',
+        seoDesc: 'Complete guide to SSP Karnataka (ssp.karnataka.gov.in). Learn Kutumba ID creation, e-Attestation, student login, status check, and Social Welfare scholarships.',
+        officialUrl: 'https://ssp.karnataka.gov.in/',
+        cycleStatus: 'Check the department and scheme notices on SSP for the applicable application window.',
         portalTag: 'State Government Portal',
         description: 'The State Scholarship Portal (SSP) of Karnataka automates educational financial assistance across Social Welfare, Tribal Welfare, Backward Classes Welfare, Minorities Welfare, and Technical Education departments.',
         stats: {
@@ -220,7 +224,7 @@ export const PORTALS_DATA: Record<string, PortalGuide> = {
             { step: '04', title: 'Submit SSP Application', desc: 'Login to SSP, enter SSLC Registration Number, select college, and submit form.' }
         ],
         statusSteps: [
-            { title: 'Step 1: Open Student Login', desc: 'Visit ssp.postmatric.karnataka.gov.in and click "Student Login".' },
+            { title: 'Step 1: Open Student Login', desc: 'Visit ssp.karnataka.gov.in and click "Student Login".' },
             { title: 'Step 2: Enter Student ID & Password', desc: 'Use your SSP Student ID (e.g. 2024001234) and password.' },
             { title: 'Step 3: Click "Track Student Status"', desc: 'View department-wise fee reimbursement and maintenance allowance payment status.' }
         ],
@@ -249,11 +253,12 @@ export const PORTALS_DATA: Record<string, PortalGuide> = {
     'aikyashree-west-bengal': {
         id: 'aikyashree-west-bengal',
         aliases: ['aikyashree', 'svmcm', 'wbmdfc'],
-        name: 'Aikyashree & West Bengal Welfare Portals',
+        name: 'Aikyashree Scholarship Portal',
         state: 'West Bengal',
-        fullTitle: 'Aikyashree & West Bengal Scholarship Portals 2026: Login & Status Guide',
+        fullTitle: 'Aikyashree Scholarship Portal: Login and Application Status',
         seoDesc: 'Complete guide to West Bengal scholarship portals (Aikyashree WBMDFC, Oasis, SVMCM, Kanyashree). Learn how to check status, portal login, and document submission.',
         officialUrl: 'https://wbmdfc.org/aikyashree',
+        cycleStatus: 'Check WBMDFC for the applicable Aikyashree notice and application window.',
         portalTag: 'State Government Portal',
         description: 'Aikyashree is the unified scholarship portal managed by the West Bengal Minorities Development and Finance Corporation (WBMDFC) alongside Oasis (SC/ST) and Swami Vivekananda Merit-cum-Means (SVMCM) portals.',
         stats: {
@@ -608,9 +613,10 @@ export const PORTALS_DATA: Record<string, PortalGuide> = {
         aliases: ['odisha-scholarship-portal', 'ossp', 'scholarship-odisha'],
         name: 'Odisha State Scholarship Portal',
         state: 'Odisha',
-        fullTitle: 'Odisha Scholarship Portal 2026: Login & Status Check',
+        fullTitle: 'Odisha State Scholarship Portal: Student Login and Know Your Status',
         seoDesc: 'Complete guide to the Odisha State Scholarship Portal 2026-27 (scholarship.odisha.gov.in). Learn how to check status, login, apply, and view deadlines.',
-        officialUrl: 'https://scholarship.odisha.gov.in',
+        officialUrl: 'https://www.scholarship.odisha.gov.in/home',
+        cycleStatus: 'Check the portal for the application window of your department and scheme.',
         portalTag: 'State Government Portal',
         description: 'The Odisha State Scholarship Portal (OSSP) is an integrated platform by the Government of Odisha designed to bridge the gap between scholarship providers and seekers. It hosts various pre-matric, post-matric, and merit schemes including e-Medhabruti, Gopabandhu, and ST/SC Post-Matric scholarships.',
         stats: {
