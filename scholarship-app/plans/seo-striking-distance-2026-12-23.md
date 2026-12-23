@@ -1,6 +1,6 @@
 ---
 title: Striking-distance scholarship guide refresh
-status: in-progress
+status: done
 owner: Codex
 ---
 
@@ -40,11 +40,9 @@ Run TypeScript, lint and the internal-linking checklist. Check staged rendering 
 - Karnataka SSP redirected to its consolidated portal. The available Karnataka, SVMCM, Aikyashree, Andhra Pradesh and Odisha sources did not establish a 2026–27 student deadline for the pages updated. [Karnataka SSP](https://ssp.karnataka.gov.in/) · [SVMCM](https://svmcm.wbhed.gov.in/) · [WBMDFC guidelines](https://dev.wbmdfcscholarship.in/main/pdf_view/691727770536.pdf) · [Jnanabhumi](https://jnanabhumi.ap.gov.in/) · [Odisha portal](https://www.scholarship.odisha.gov.in/home)
 - TypeScript passed. Full repository lint exited 1 with existing lint findings (1,137 errors and 173 warnings). The workspace link check reported 0 broken links. The editorial links use canonical guide URLs or scholarship detail/state hub URLs.
 
-## Inbox proposal drafts
+## Staging and Inbox review
 
-Compare against the current record before filing. File each field through the Inbox and retain existing source history when adding a source page.
-
-| Existing scholarship | Proposed changes | Official evidence |
-| --- | --- | --- |
-| `sbi-platinum-jubilee-asha-scholarship` | Set `deadline` to `2026-09-04` and `deadline_status` to `confirmed`. Set `official_source` to the Foundation programme page. Keep the application portal as the apply URL. Add the programme page to `source_pages` for deadline and application status. | The Important Dates section shows “4 September” and “2026” under Application Deadline. The page displays “Application Closed.” [SBI Foundation](https://sbifoundation.in/ashascholarship1) |
-| `chhattisgarh-post-matric-scholarship-sc`, `chhattisgarh-post-matric-scholarship-st`, `chhattisgarh-post-matric-scholarship-obc` | Set `deadline` to `2026-12-30` and `deadline_status` to `confirmed` for each record. Add the official notice page to `source_pages` for the deadline. | The notices show “20‑06‑2026 से 30‑12‑2026 तक” for renewal and “01‑08‑2026 से 30‑12‑2026 तक” for fresh applications. [Chhattisgarh e-Medha](https://www.postmatric-scholarship.cg.nic.in/HomePage.aspx) |
+- Vercel reported a successful deployment for the content commit. All nine updated routes returned HTTP 200 and rendered their expected title or cycle text on the preview.
+- Production Inbox **#4972** proposes linking to the [SBI Foundation programme page](https://sbifoundation.in/ashascholarship1) as the official source. The existing **19 September 2026** deadline matches the [official application portal](https://www.sbiashascholarship.co.in/), which reports that the round closed on that date. The Foundation programme page carries the earlier 4 September date. No deadline change was filed.
+- Production Inbox **#4973–#4975** propose confirming the existing **30 December 2026** deadline for Chhattisgarh Post-Matric SC, ST and OBC scholarships. The [official e-Medha notice](https://www.postmatric-scholarship.cg.nic.in/HomePage.aspx) gives that date for both fresh and renewal applications. Approval keeps the date and sets its status to confirmed.
+- Each proposal carries the official evidence. The Inbox field whitelist does not support source history edits.
