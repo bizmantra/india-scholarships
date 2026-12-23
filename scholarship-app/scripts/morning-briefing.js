@@ -144,8 +144,17 @@ function agentReports(db) {
     };
 }
 
+// The checker's "finished" note only reaches Turso when a run saves, so an old note means its work is being lost
+function engineSection(db) {
+    if (inbox.getSetting(db, 'deadline-freshness', 'enabled', true) === false) return { alert: '' };
+    const last = db.prepare(`SELECT julianday('now') - julianday(MAX(created_at)) AS days FROM agent_events
+        WHERE agent = 'deadline-freshness' AND kind IN ('run_finished', 'run_warning')`).get().days;
+    if (last !== null && last < 2) return { alert: '' };
+    return { alert: last === null ? 'Deadline checks have never saved.' : `Deadline checks have not saved for ${Math.round(last)} day(s). Ask Claude to fix this first.` };
+}
+
 function headline(b) {
-    const parts = [];
+    const parts = b.engine.alert ? [`🚨 ${b.engine.alert}`] : [];
     if (b.inbox.total) {
         const key = [
             b.inbox.groups.date_change && `${b.inbox.groups.date_change} deadline change(s)`,
@@ -246,6 +255,7 @@ async function run() {
         decisions: decisionsSection(db),
         runs: await runsSection(db),
         deadlines: deadlinesSection(db),
+        engine: engineSection(db),
         reports: agentReports(db),
         backlog: await backlogSection(target),
     };
@@ -268,7 +278,7 @@ async function run() {
     if (!dryRun) inbox.logEvent(db, { agent: AGENT, kind: 'briefing', summary: briefing.headline, details: compact });
     db.close();
     if (process.env.GITHUB_OUTPUT) {
-        fs.appendFileSync(process.env.GITHUB_OUTPUT, `send=true\nsubject=${target === 'staging' ? '[STAGING] ' : ''}Morning briefing · ${briefing.date}\n`);
+        fs.appendFileSync(process.env.GITHUB_OUTPUT, `send=true\nsubject=${target === 'staging' ? '[STAGING] ' : ''}${briefing.engine.alert ? 'ACTION NEEDED: deadline checks are down · ' : ''}Morning briefing · ${briefing.date}\n`);
     }
 }
 

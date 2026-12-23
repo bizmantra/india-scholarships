@@ -40,16 +40,16 @@ export default function AboutPage() {
                 {/* Visual Stats Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-16">
                     <div className="bg-blue-50/50 p-8 rounded-3xl border border-blue-100 text-center">
-                        <h3 className="text-google-blue font-bold mb-1 uppercase tracking-wider text-xs">Verified Schemes</h3>
-                        <p className="text-4xl font-black text-blue-900">1,000+</p>
+                        <h3 className="text-google-blue font-bold mb-1 uppercase tracking-wider text-xs">Schemes Listed</h3>
+                        <p className="text-4xl font-black text-blue-900">600+</p>
                     </div>
                     <div className="bg-orange-50/50 p-8 rounded-3xl border border-orange-100 text-center">
                         <h3 className="text-orange-700 font-bold mb-1 uppercase tracking-wider text-xs">Target Audience</h3>
                         <p className="text-4xl font-black text-orange-900">80M+ Eligible</p>
                     </div>
                     <div className="bg-green-50/50 p-8 rounded-3xl border border-green-100 text-center">
-                        <h3 className="text-green-700 font-bold mb-1 uppercase tracking-wider text-xs">Data Accuracy</h3>
-                        <p className="text-4xl font-black text-green-900">100% Human Verified</p>
+                        <h3 className="text-green-700 font-bold mb-1 uppercase tracking-wider text-xs">How We Check</h3>
+                        <p className="text-4xl font-black text-green-900">Official Sources First</p>
                     </div>
                 </div>
 
@@ -109,7 +109,7 @@ export default function AboutPage() {
                             <div className="text-4xl mb-4">🛡️</div>
                             <h3 className="font-bold text-lg text-gray-900 mb-2">Trust First</h3>
                             <p className="text-sm text-gray-600 leading-relaxed">
-                                We utilize multi-source verification. We would rather mark a field "Unknown" than present unverified data. Zero hallucinations policy.
+                                We look for facts on official pages first, using software and human review. Dates can change without notice, so always confirm on the official website before you apply.
                             </p>
                         </div>
                         <div className="p-8 rounded-3xl border border-gray-100 hover:shadow-xl transition-all">

@@ -7,6 +7,7 @@ Last updated: 2026-11-03. Merges #74-#101 since Oct 13 are not itemised below ye
 
 ## What agents must do differently now
 
+- 2026-12-23: Deadline engine. Upcoming deadlines are checked first; Study Abroad errors no longer block scholarship agents; failed runs email the owner and lead the morning briefing; waiting deadline changes are judged by an automatic rule in trial mode (records only). See "Automatic deadline publishing" in `PROJECT_CONTEXT.md`.
 - 2026-12-01: TCS calculator and two guides moved to the 1 April 2026 rules (2% education above ₹10 lakh, 20% other, none on qualifying education loans). `incometax.gov.in` added to `data/study-abroad/official-domains.json`. After merge, file `proposals/us-education-loans-80e-fix-2026-12-01.json` to the Inbox.
 - 2026-11-05: 4 correction proposals `scripts/study-abroad/proposals/uk-course-{university-of-birmingham,coventry-university}-{cs,ds}-visa-cost-fix-2026-11-05.json` for the live Birmingham and Coventry CS/DS pages: visa living money to the HC 584 rate (£1,203 a month outside London from 30 November 2026), totals +£288. Built from the live page text and filed to the production Inbox.
 - 2026-11-28: **UK Study Abroad is launched** (`launched: true` in `lib/study-abroad/countries.ts`; `uk` removed from `UNLAUNCHED_COUNTRIES`; UK scholarships now match UK universities). The UK pages, fixes and publish proposals are filed with `scripts/study-abroad/file-uk-launch.sh` (see `plans/uk-launch-runbook-2026-11-28.md`).
@@ -22,7 +23,8 @@ Last updated: 2026-11-03. Merges #74-#101 since Oct 13 are not itemised below ye
 ## Merged to main
 
 **Dec 23**
-- SEO quick wins (PR pending): UP hub title/H1 and status/PFMS section, NSP login section, Gujarat/MYSY corrections, Germany hub meta. Plan and open Inbox items: `plans/seo-quick-wins-2026-12-23.md`. Merged as #160. Four deadline proposals and 7 `source_pages` backfills filed to production the same day.
+- Trust fixes: scholarship pages give Google their real published and updated dates (was the page-load time); the closed message no longer names a fixed cycle or says the next one "opens soon"; fixed "Verified for 2026-27" labels removed; About page no longer claims 1,000+ schemes or 100% human verified; new `/contact` page. Do not hard-code a cycle year or a "verified" label again.
+- SEO quick wins (#160, #161): UP hub title/H1 and status/PFMS section, NSP login section, Gujarat/MYSY corrections, Germany hub meta. Plan and open Inbox items: `plans/seo-quick-wins-2026-12-23.md`. Merged as #160. Four deadline proposals and 7 `source_pages` backfills filed to production the same day.
 
 **Nov 28**
 - UK pre-launch fixes (PR `fix/uk-prelaunch-blockers`): the UK funds proposal now uses supported actions and has 5 source-registry entries (3 gov.uk money-page facts, 2 HC 584 monthly rates); the calculator reads the GBP→INR rate live from the RBI page instead of a stored fact; calculator IHS now follows visa length (ST 25.3); hidden countries are filtered out of the sitemap, static params, hub and calculator page; the hub and planning helpers handle UK. UK stays hidden. Filing order and commands: `plans/uk-launch-runbook-2026-11-28.md` (`scripts/study-abroad/file-uk-launch.sh`). Launch itself is a separate PR.

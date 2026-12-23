@@ -138,6 +138,7 @@ export default async function sitemap({ id }: { id: string }): Promise<MetadataR
             '/guides/tracking',
             '/guides/documents',
             '/about',
+            '/contact',
             '/scholarships-by-university',
             '/scholarships-by-course',
             '/scholarships/international',
