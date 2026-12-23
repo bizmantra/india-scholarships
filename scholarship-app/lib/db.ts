@@ -141,7 +141,7 @@ export async function getAllScholarships() {
         }
     }
     const client = getClient();
-    const res = await client.execute('SELECT * FROM scholarships');
+    const res = await client.execute("SELECT * FROM scholarships WHERE status = 'Active'");
     return res.rows.map(parseScholarship);
 }
 
@@ -170,6 +170,7 @@ export async function getScholarshipsCatalog() {
                scholarship_type, scholarship_scope, country_of_study, last_verified,
                income_limit, created_at, application_mode
         FROM scholarships
+        WHERE status = 'Active'
     `);
     return res.rows.map((row: any) => ({
         ...row,
@@ -248,7 +249,7 @@ export async function getScholarshipsByState(state: string) {
     }
     const client = getClient();
     const res = await client.execute({
-        sql: 'SELECT * FROM scholarships WHERE state = ?',
+        sql: "SELECT * FROM scholarships WHERE status = 'Active' AND state = ?",
         args: [state]
     });
     return res.rows.map(parseScholarship);
@@ -317,7 +318,7 @@ export async function getScholarshipsByCategory(category: string) {
     }
     const client = getClient();
     const res = await client.execute({
-        sql: 'SELECT * FROM scholarships WHERE caste LIKE ?',
+        sql: "SELECT * FROM scholarships WHERE status = 'Active' AND caste LIKE ?",
         args: [`%${category}%`]
     });
     return res.rows.map(parseScholarship);
@@ -387,8 +388,8 @@ export async function getScholarshipsByLevel(levelOrSlug: string) {
         const likeClauses = canonical.rawLevels.map(() => 'level LIKE ?').join(' OR ');
         const query = `
             SELECT * FROM scholarships 
-            WHERE ${likeClauses}
-            OR level LIKE ?
+            WHERE status = 'Active'
+            AND (${likeClauses} OR level LIKE ?)
         `;
 
         const likeParams = canonical.rawLevels.map(raw => `%${raw}%`);
@@ -401,7 +402,7 @@ export async function getScholarshipsByLevel(levelOrSlug: string) {
     }
 
     const res = await client.execute({
-        sql: 'SELECT * FROM scholarships WHERE level = ?',
+        sql: "SELECT * FROM scholarships WHERE status = 'Active' AND level = ?",
         args: [levelOrSlug]
     });
     return res.rows.map(parseScholarship);
@@ -414,11 +415,11 @@ export async function getScholarshipsByIncomeRange(minIncome: number, maxIncome:
     let res;
     if (minIncome === -1) {
         res = await client.execute(
-            "SELECT * FROM scholarships WHERE (income_limit IS NULL OR income_limit = 0 OR income_limit = '')"
+            "SELECT * FROM scholarships WHERE status = 'Active' AND (income_limit IS NULL OR income_limit = 0 OR income_limit = '')"
         );
     } else {
         res = await client.execute({
-            sql: 'SELECT * FROM scholarships WHERE (income_limit >= ? AND income_limit <= ?)',
+            sql: "SELECT * FROM scholarships WHERE status = 'Active' AND (income_limit >= ? AND income_limit <= ?)",
             args: [minIncome, maxIncome]
         });
     }
@@ -429,7 +430,7 @@ export async function getScholarshipsByIncomeRange(minIncome: number, maxIncome:
 // Get all income ranges with counts
 export async function getIncomeRanges() {
     const client = getClient();
-    const res = await client.execute('SELECT income_limit FROM scholarships');
+    const res = await client.execute("SELECT income_limit FROM scholarships WHERE status = 'Active'");
 
     const ranges = [
         { label: 'No Income Bar', min: -1, max: 0, slug: 'no-income-bar' },
@@ -453,7 +454,7 @@ export async function getIncomeRanges() {
 export async function getScholarshipsByProviderType(providerType: string) {
     const client = getClient();
     const res = await client.execute({
-        sql: 'SELECT * FROM scholarships WHERE provider_type = ?',
+        sql: "SELECT * FROM scholarships WHERE status = 'Active' AND provider_type = ?",
         args: [providerType]
     });
     return res.rows.map(parseScholarship);
@@ -473,9 +474,8 @@ export async function searchScholarships(query: string) {
     const res = await client.execute({
         sql: `
             SELECT * FROM scholarships 
-            WHERE title LIKE ? 
-            OR provider LIKE ? 
-            OR state LIKE ?
+            WHERE status = 'Active'
+            AND (title LIKE ? OR provider LIKE ? OR state LIKE ?)
             ORDER BY title
         `,
         args: [searchTerm, searchTerm, searchTerm]
@@ -503,7 +503,7 @@ export async function getFeaturedScholarships(limit: number = 6) {
     }
     const client = getClient();
     const res = await client.execute({
-        sql: 'SELECT * FROM scholarships WHERE is_featured = 1 ORDER BY priority_score DESC LIMIT ?',
+        sql: "SELECT * FROM scholarships WHERE status = 'Active' AND is_featured = 1 ORDER BY priority_score DESC LIMIT ?",
         args: [limit]
     });
     return res.rows.map(parseScholarship);
@@ -513,7 +513,7 @@ export async function getFeaturedScholarships(limit: number = 6) {
 export async function getScholarshipsByType(type: string) {
     const client = getClient();
     const res = await client.execute({
-        sql: 'SELECT * FROM scholarships WHERE scholarship_type = ?',
+        sql: "SELECT * FROM scholarships WHERE status = 'Active' AND scholarship_type = ?",
         args: [type]
     });
     return res.rows.map(parseScholarship);
@@ -704,7 +704,7 @@ export async function getScholarshipStats() {
 export async function getScholarshipsByCourse(course: string) {
     const client = getClient();
     const res = await client.execute({
-        sql: 'SELECT * FROM scholarships WHERE course_stream LIKE ?',
+        sql: "SELECT * FROM scholarships WHERE status = 'Active' AND course_stream LIKE ?",
         args: [`%${course}%`]
     });
     return res.rows.map(parseScholarship);

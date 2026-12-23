@@ -59,6 +59,8 @@ const nextConfig: NextConfig = {
       { from: 'rajasthan-uttar-matric-scholarship-sc-st-obc', to: 'rajasthan-post-matric-scholarship-sc' },
       { from: 'ssp-postmatric-sc-st-obc-karnataka', to: 'ssp-pre-matric-post-matric-scholarship-karnataka' },
       { from: 'aikyashree-scholarship-west-bengal-minority', to: 'aikyashree-merit-cum-means-scholarship-for-minorities-west-bengal' },
+      // Dec 2026: two pages for the same scheme showed different last dates
+      { from: 'amazon-future-engineer-scholarship', to: 'amazon-future-engineer-scholarship-india' },
     ];
 
     const stateMappings = [
