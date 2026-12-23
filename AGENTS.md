@@ -10,6 +10,7 @@
 | Execute a plan in `plans/` | [plans/CONTEXT.md](scholarship-app/plans/CONTEXT.md) | `tsc`, `lint`, `## Done` |
 | Research India scholarships | [SCHOLARSHIP_SOURCES.md](scholarship-app/docs/SCHOLARSHIP_SOURCES.md) & `scholarship-app/data/scholarship-sources.json` | Official `source_pages` verified |
 | Study Abroad content & proposals | [study-abroad/CONTEXT.md](scholarship-app/docs/study-abroad/CONTEXT.md) | `check-draft-numbers.mjs` & `check-links.mjs` |
+| Launch or check a Study Abroad country | [country-launch/CONTEXT.md](scholarship-app/plans/country-launch/CONTEXT.md) | The check in the current step |
 | Docs & reference lookup | [docs/CONTEXT.md](scholarship-app/docs/CONTEXT.md) | — |
 | Find or run a script | [scripts/_index.md](scholarship-app/scripts/_index.md) | — |
 | Check workspace links | `python3 -I _tools/links.py --skip content --skip archive` | Exit 0 |
