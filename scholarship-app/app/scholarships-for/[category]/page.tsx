@@ -290,10 +290,6 @@ export default async function CategoryHubPage({ params }: { params: Promise<{ ca
                                 These scholarships are designed to ensure equitable access to education for students from {displayName} backgrounds.
                                 Most of these schemes are offered by the Ministry of Social Justice and Empowerment or state welfare departments.
                             </p>
-                            <div className="flex items-center gap-3">
-                                <div className="h-2 w-2 rounded-full bg-blue-500" />
-                                <span className="text-sm font-medium text-gray-600">Verified for 2026-27</span>
-                            </div>
                         </div>
                         <div className="bg-white p-8 rounded-3xl shadow-sm border border-blue-100 min-w-[180px] text-center">
                             <span className="text-sm text-gray-500 font-medium block mb-1 uppercase tracking-tight">Active Schemes</span>
