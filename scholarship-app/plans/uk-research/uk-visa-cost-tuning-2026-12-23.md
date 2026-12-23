@@ -11,6 +11,8 @@ Every figure below is already on the live UK visa guide; nothing new was introdu
 | 28 days in a row | https://www.gov.uk/student-visa/money | "at least 28 days in a row" |
 | 3 weeks decision | `plans/uk-research/uk-visa-facts.md` | "3 weeks, if you're outside the UK" |
 | 2 years / 18 months Graduate visa; 31 December 2026; 1 January 2027 | `plans/uk-research/uk-visa-facts.md` | gov.uk/graduate-visa |
+| 3 months (apply from inside the UK) | https://www.gov.uk/student-visa (re-read 2026-12-23) | "The earliest you can apply is 3 months before your course starts." |
+| 8 weeks (decision from inside the UK) | https://www.gov.uk/student-visa (re-read 2026-12-23) | "8 weeks, if you're inside the UK." |
 | £1,722 | Calculated | £558 + £1,164 |
 | £10,827 / £14,130 | Calculated, already on the live page | 9 x £1,203; 9 x £1,570 |
 | 6 months, 12-month, 17 months, 28 days, 9 months | as above | |

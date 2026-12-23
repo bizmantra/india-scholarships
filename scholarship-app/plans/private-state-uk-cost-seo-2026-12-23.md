@@ -33,9 +33,10 @@ Live-site check (from the DB backup being stale): `/scholarships/aikyashree-scho
 - **UK:** see proposal below. Calculator title/meta carry "UK Student Visa Cost".
 
 ## Proposal ready to file (needs owner)
-`scripts/study-abroad/proposals/uk-visa-cost-tuning-2026-12-23.json` on `sa_guides` `uk-student-visa-guide`: seo_title "UK Student Visa Cost from India: £558 Fee + £1,164 IHS", cost-first H2 "How much does a UK student visa cost?" with a table, H2s rephrased as questions, calculator link, FAQ rebuilt. It also removes a stray CEFR B2 sentence that had been merged into the live fee FAQ answer. `check-draft-numbers.mjs` finds 21 of 23 figures; the two left ("3 months" from inside the UK, "8 weeks") already sit unchanged in the live page body and are not in the notes files: re-check them on gov.uk before filing, or drop them. Not filed: no Turso access in this session.
+`scripts/study-abroad/proposals/uk-visa-cost-tuning-2026-12-23.json` on `sa_guides` `uk-student-visa-guide`: seo_title "UK Student Visa Cost from India: £558 Fee + £1,164 IHS", cost-first H2 "How much does a UK student visa cost?" with a table, H2s rephrased as questions, calculator link, FAQ rebuilt. It also removes a stray CEFR B2 sentence that had been merged into the live fee FAQ answer. `check-draft-numbers.mjs` finds all figures once the notes list the two carried-over ones, which were re-read on gov.uk on 2026-12-23: "3 months" to apply from inside the UK and "8 weeks" for a decision from inside the UK both match the live page. Not filed: no Turso access in this session.
 
 ## Needs a person with a browser or Turso (not done)
+**Rows deliberately left out of this PR:** Google, Azim Premji, Reliance, Sitaram Jindal and Nabanna. Their official pages were unreadable (or state no amount), so no number, date or helpline for them was added or changed anywhere in code or proposals. Items 1 to 5 flag what is wrong in each row for a person to verify in a browser first.
 1. **Google:** two rows exist, `generation-google-scholarship-apac` (deadline 2026-08-31, which has passed) and `generation-google-scholarship` ("Check Portal"). Read the cycle on `buildyourfuture.withgoogle.com` in a normal browser, then update the APAC row and make the duplicate point to it. Official quotes needed for the amount, income limit (600000) and marks (75) before any change.
 2. **Azim Premji** (`azim-premji-scholarship`): deadline 2026-08-31 has passed. `amount_description` contains "likely via Direct Benefit Transfer ... as standard for ..." which is a guess, not a source. Needs a browser read of `azimpremjifoundation.org/scholarship`.
 3. **Reliance:** PG row deadline is 2025-10-07 (a year old); UG 2026-10-15 has passed. Needs a browser read of `scholarships.reliancefoundation.org`.
@@ -49,6 +50,15 @@ Live-site check (from the DB backup being stale): `/scholarships/aikyashree-scho
 - Local `next dev` on the old backup DB: `/guides/saral-haryana`, `/guides/saral-haryana/status-check`, `/guides/aikyashree-west-bengal`, `/guides/oasis-west-bengal` return 200 with the new titles. The UK calculator page gives 500 locally because the backup has no `sa_*` tables (known trap in `PROJECT_CONTEXT.md`); it needs the staging preview.
 - `check-links.mjs` could not run (needs Turso).
 - Staging: merge into `staging`, open `/guides/saral-haryana`, `/study-abroad/tools/uk-funds-calculator`; then file the UK proposal to the staging Inbox and open `/study-abroad/visas/uk-student-visa-guide`.
+
+## Filing command (staging Turso credentials not on this machine)
+From a checkout whose `scholarship-app/.env.local` has `TURSO_STAGING_DATABASE_URL` and `TURSO_STAGING_AUTH_TOKEN`:
+```bash
+cd scholarship-app
+node scripts/study-abroad/propose-changes.mjs scripts/study-abroad/proposals/uk-visa-cost-tuning-2026-12-23.json --target=staging --dry-run
+node scripts/study-abroad/propose-changes.mjs scripts/study-abroad/proposals/uk-visa-cost-tuning-2026-12-23.json --target=staging
+```
+Then approve in staging `/admin/agents` and open `/study-abroad/visas/uk-student-visa-guide`. If the dry run says the page does not exist, run `node scripts/refresh-staging.js` first.
 
 ## Done
 Code and proposal as above. Staging test, Inbox filing and the DB items are open.
