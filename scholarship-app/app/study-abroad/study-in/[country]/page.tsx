@@ -23,9 +23,16 @@ export async function generateMetadata({ params }: { params: Promise<{ country: 
     const { country } = await params;
     if (!isCountry(country)) return {};
     const name = COUNTRIES[country].name;
+    // Germany targets "study in germany for indian students" and "masters study in germany" (DataForSEO Dec 2026).
+    const title = country === 'germany'
+        ? 'Study in Germany for Indian Students 2026: Masters, Costs & Visa'
+        : `Study in ${name} for Indian Students 2026: Costs, Universities, Visa & Loans`;
+    const description = country === 'germany'
+        ? "Study in Germany from India: Master's universities and programs, total costs, scholarships, student visa and blocked account steps, with official sources."
+        : `Plan a Master's in ${name} from India: universities and programs, total costs, scholarships, loans, visa steps and work rules, with official sources.`;
     return {
-        title: pageTitle(`Study in ${name} for Indian Students 2026: Costs, Universities, Visa & Loans`),
-        description: `Plan a Master's in ${name} from India: universities and programs, total costs, scholarships, loans, visa steps and work rules, with official sources.`,
+        title: pageTitle(title),
+        description,
         alternates: { canonical: `${SITE}/study-abroad/study-in/${country}` },
     };
 }
@@ -49,7 +56,7 @@ export default async function CountryHub({ params }: { params: Promise<{ country
     return (
         <ListingShell
             crumbs={[{ label: 'Home', href: '/' }, { label: 'Study Abroad', href: '/study-abroad' }, { label: c.name }]}
-            title={`Study in ${c.name} 2026`}
+            title={country === 'germany' ? 'Study in Germany for Indian Students 2026' : `Study in ${c.name} 2026`}
             intro={<>Everything an Indian student needs to plan a Master&apos;s in {c.name}: <a href="#universities" className="font-bold text-google-blue hover:underline">{universities.length} universities</a>, program requirements, costs, scholarships, loans and the visa process, step by step.</>}
             stats={stats}
             jump={[{ label: '🏛️ Universities', href: '#universities' }, ...(programs.length ? [{ label: '🎓 Programs', href: '#programs' }] : []), ...stagesWithGuides.map(s => ({ label: s.title.split(' ')[0], href: `#${s.id}` })), { label: '🏅 Scholarships', href: '#scholarships' }]}>

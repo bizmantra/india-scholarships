@@ -1,6 +1,6 @@
 ---
 id: "ART-102"
-title: "NSP One-Time Registration (OTR) 2026-27: Step-by-Step Face Authentication Guide"
+title: "NSP Login & OTR Registration 2026-27: Step-by-Step Guide"
 slug: "nsp-otr-one-time-registration-guide-2026"
 relatedPillarSlug: "national-scholarships-guide"
 date: "2026-08-07"
@@ -81,6 +81,25 @@ Once your 14-digit OTR ID is active:
 5. Select your target scheme, upload marksheets and institute fee receipts, and submit the final form.
 
 For scheme details, check out the official [NSP OTR Scheme Page](/scholarships/nsp-otr-one-time-registration-scheme) and state hub portals.
+
+---
+
+## NSP Login: How to Sign In After You Get Your OTR ID
+
+Once you have your OTR ID, you can sign in to the National Scholarship Portal (NSP) and apply for an NSP scholarship.
+
+1. Open `scholarships.gov.in`.
+2. Open the **Login** menu and choose **Student**.
+3. Sign in with your 14-digit OTR ID.
+4. Pick the scholarship scheme you qualify for and complete the application.
+
+NSP says OTR is a unique 14-digit number issued from your Aadhaar or Aadhaar Enrolment ID and applies for your whole academic career. It is required to apply on NSP.
+
+**If face authentication fails:** NSP's own notice says to update the UIDAI AadhaarFaceRD app from the Play Store if you see error 904. It also says your Aadhaar biometric lock must be set to "Unlocked" before you start face authentication.
+
+**Need help?** The NSP helpdesk is on 0120-6619540 and toll free on 1800 118 111 (`scholarships.gov.in/nsphelpdesk`).
+
+NSP's 2026-27 notice says students may apply for one merit-based scheme and one or more welfare-based schemes. Always read the live scheme dates on the portal before you apply.
 
 ---
 
