@@ -10,6 +10,7 @@ import { getNewsForScholarship } from '@/lib/news';
 import { getPillarForScholarship } from '@/lib/pillars';
 import { getPortalGuideForScholarship } from '@/lib/portalsData';
 import { SCHOLARSHIP_SEARCH_ALIASES } from '@/lib/constants';
+import { latestDate, scholarshipLastModified } from '@/lib/sitemap-dates';
 import { getCanonicalSlugForLevel, getCanonicalSlugForIncome, getCanonicalSlugForCategory, slugify, getScholarshipTypeRoute, sanitizeApplyUrl, formatDeadlineDate, deadlineDisplay } from '@/lib/utils';
 import {
     Calendar,
@@ -580,8 +581,9 @@ export default async function ScholarshipDetail({ params }: { params: Promise<{ 
                         headline: scholarship.title,
                         description: scholarship.intro_seo,
                         image: 'https://www.indiascholarships.in/icon.png',
-                        datePublished: new Date().toISOString(),
-                        dateModified: new Date().toISOString(),
+                        // Real dates only; left out when unknown, never "now"
+                        datePublished: latestDate([scholarship.created_at])?.toISOString(),
+                        dateModified: scholarshipLastModified(scholarship)?.toISOString(),
                         author: { '@type': 'Organization', name: 'IndiaScholarships' },
                         publisher: {
                             '@type': 'Organization',
@@ -686,7 +688,7 @@ export default async function ScholarshipDetail({ params }: { params: Promise<{ 
                                 <div>
                                     <p className="font-bold text-amber-900 mb-1 text-sm">Status check</p>
                                     <p className="text-amber-800 text-sm leading-relaxed">
-                                        The previous application cycle (2025–26) closed on {formatDeadlineDate(scholarship.deadline, { day: 'numeric', month: 'long', year: 'numeric' }, 'the previous cycle')}. The upcoming 2026–27 cycle is expected to open soon. We will update the links here as soon as the official notification is released.
+                                        The last date we have for this scholarship was {formatDeadlineDate(scholarship.deadline, { day: 'numeric', month: 'long', year: 'numeric' }, 'in a past cycle')}, which has passed. We have not confirmed dates for the next cycle yet. Check the official website for any extension or new notice.
                                     </p>
                                     <a href="#similar-opportunities" className="mt-2 inline-block text-xs font-bold text-google-blue hover:underline">
                                         View active scholarships you can apply for today →

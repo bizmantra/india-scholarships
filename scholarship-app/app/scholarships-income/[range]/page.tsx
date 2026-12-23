@@ -89,10 +89,6 @@ export default async function IncomeRangeHubPage({ params }: { params: Promise<{
                             Most scholarships for this income range are "Needs-Based", meaning they prioritize students from economically weaker backgrounds.
                             Ensure your **Income Certificate** is issued by a Tehsildar or Gazetted Officer for these schemes.
                         </p>
-                        <div className="flex items-center gap-3">
-                            <div className="h-2 w-2 rounded-full bg-green-500" />
-                            <span className="text-sm font-medium text-green-700">Verified for 2026-27 Session</span>
-                        </div>
                     </div>
                     <div className="bg-white p-8 rounded-3xl shadow-sm border border-green-100 min-w-[180px] text-center">
                         <span className="text-sm text-gray-500 font-medium block mb-1 uppercase tracking-tight">Available Funds</span>

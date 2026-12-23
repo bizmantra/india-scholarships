@@ -22,6 +22,7 @@ Last updated: 2026-11-03. Merges #74-#101 since Oct 13 are not itemised below ye
 ## Merged to main
 
 **Dec 23**
+- Trust fixes: scholarship pages give Google their real published and updated dates (was the page-load time); the closed message no longer names a fixed cycle or says the next one "opens soon"; fixed "Verified for 2026-27" labels removed; About page no longer claims 1,000+ schemes or 100% human verified; new `/contact` page. Do not hard-code a cycle year or a "verified" label again.
 - SEO quick wins (PR pending): UP hub title/H1 and status/PFMS section, NSP login section, Gujarat/MYSY corrections, Germany hub meta. Plan and open Inbox items: `plans/seo-quick-wins-2026-12-23.md`.
 
 **Nov 28**
