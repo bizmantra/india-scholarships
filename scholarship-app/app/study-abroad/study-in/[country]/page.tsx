@@ -17,6 +17,7 @@ const KEY_FACTS: Record<string, { key: string; tone: Stat['tone']; note: string 
     germany: [{ key: 'germany.blocked_account.annual_eur', tone: 'blue', note: 'Blocked account per year' }, { key: 'germany.aps.fee_inr', tone: 'green', note: 'APS certificate fee' }, { key: 'germany.visa.national_fee_eur', tone: 'emerald', note: 'Student visa fee' }],
     uk: [{ key: 'uk.visa.application_fee_gbp', tone: 'blue', note: 'Student visa fee' }, { key: 'uk.funds.monthly_outside_london_gbp', tone: 'green', note: 'Living money to show, outside London' }, { key: 'uk.ihs.annual_gbp', tone: 'emerald', note: 'Health surcharge' }],
     usa: [{ key: 'usa.visa.sevis_i901_fee_usd', tone: 'blue', note: 'SEVIS I-901 fee' }, { key: 'usa.visa.f1_mrv_fee_usd', tone: 'green', note: 'F-1 visa fee' }, { key: 'usa.living.monthly_average_usd', tone: 'emerald', note: 'Average living cost per month' }],
+    australia: [{ key: 'australia.visa.student_500_fee_aud', tone: 'blue', note: 'Student visa (subclass 500) fee, from' }, { key: 'australia.funds.living_costs_student_aud', tone: 'green', note: 'Living costs to show for the visa, per year' }, { key: 'australia.work.student_hours_per_fortnight', tone: 'emerald', note: 'Work hours per fortnight in term' }],
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ country: string }> }): Promise<Metadata> {

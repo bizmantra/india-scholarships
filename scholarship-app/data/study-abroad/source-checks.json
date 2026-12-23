@@ -50,6 +50,113 @@
       "value": "1203",
       "checked_on": "2026-11-28",
       "note": "HC 584 says APP ST8 to APP ST10 take effect on 30 November 2026 for applications made on or after that date."
+    },
+    {
+      "id": "australia-anu-sem1-2027-close",
+      "url": "https://study.anu.edu.au/apply/international-applications",
+      "quote": "Semester 1, 2027 Key dates - overview Applications are now open and will close on the 31 December 2026",
+      "value": "31 December 2026",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": "australia-anu-sem2-2027-close",
+      "url": "https://study.anu.edu.au/apply/international-applications",
+      "quote": "Semester 2, 2027 Key dates - overview Applications are now open and will close on the 15 May 2027",
+      "value": "15 May 2027",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": "australia-uq-cs-sem2-close",
+      "url": "https://study.uq.edu.au/study-options/programs/master-computer-science-5522?studentType=international",
+      "quote": "To commence study in semester 2 - May 31 of the year of commencement.",
+      "value": "May 31",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": "australia-uq-cs-sem1-close",
+      "url": "https://study.uq.edu.au/study-options/programs/master-computer-science-5522?studentType=international",
+      "quote": "To commence study in semester 1 - November 30 of the previous year.",
+      "value": "November 30",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": "australia-uq-ds-sem2-close",
+      "url": "https://study.uq.edu.au/study-options/programs/master-data-science-5660?studentType=international",
+      "quote": "To commence study in semester 2 - May 31 of the year of commencement.",
+      "value": "May 31",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": "australia-uq-ds-sem1-close",
+      "url": "https://study.uq.edu.au/study-options/programs/master-data-science-5660?studentType=international",
+      "quote": "To commence study in semester 1 - November 30 of the previous year.",
+      "value": "November 30",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": "australia-anu-mcomp-indicative-fee",
+      "url": "https://programsandcourses.anu.edu.au/2027/program/7706xmcomp",
+      "quote": "Annual indicative fee for international students $57,640.00",
+      "value": "$57,640.00",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": "australia-rmit-mit-2027-fee",
+      "url": "https://www.rmit.edu.au/study-with-us/levels-of-study/postgraduate-study/masters-by-coursework/master-of-information-technology-mc208",
+      "quote": "Fees: AU$47,040 (2027 annual)",
+      "value": "AU$47,040",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": "australia-rmit-future-leaders-masters",
+      "url": "https://www.rmit.edu.au/scholarships/international-scholarships/future-leaders-scholarship",
+      "quote": "have an offer letter to commence from 2026 intakes onwards in one of the following programs at RMIT: Bachelor degree Masters by Coursework",
+      "value": "Masters by Coursework",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": "australia-rmit-future-leaders-check-eligible",
+      "url": "https://www.rmit.edu.au/scholarships/international-scholarships/future-leaders-scholarship",
+      "quote": "Check if your program is eligible to receive the scholarship",
+      "value": "eligible",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": "australia-oshc-visa-condition",
+      "url": "https://www.privatehealth.gov.au/health_insurance/overseas/overseas_student_health_cover.htm",
+      "quote": "it is a condition of your visa to maintain Overseas Student Health Cover (OSHC) for the duration of your visa",
+      "value": "OSHC",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": "australia-studyaustralia-living-costs-vary",
+      "url": "https://www.studyaustralia.gov.au/en/life-in-australia/living-and-education-costs.html",
+      "quote": "Actual living costs vary throughout Australia and may be much higher than what is needed for the visa.",
+      "value": "much higher",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": "australia-awards-india-scholarship",
+      "url": "https://www.australiaawardsindia.org/",
+      "quote": "Join a network of leaders through an Australia Awards Scholarship",
+      "value": "Australia Awards Scholarship",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": "australia-macquarie-india-scholarship-amount",
+      "url": "https://www.mq.edu.au/study/admissions-and-entry/scholarships/international/india-10-000-early-acceptance-scholarship/",
+      "quote": "This scholarship offers talented international students from India AUD $10,000 per year towards their studies at Macquarie University.",
+      "value": "AUD $10,000 per year",
+      "checked_on": "2026-12-23",
+      "note": "Macquarie returns 403 to the checker user-agent. Quote read in a browser on 2026-12-23."
+    },
+    {
+      "id": "australia-macquarie-india-scholarship-second-session",
+      "url": "https://www.mq.edu.au/study/admissions-and-entry/scholarships/international/india-10-000-early-acceptance-scholarship/",
+      "quote": "For students enrolled in sessions, AUD $10,000 will be credited in the second session of the first year of enrolment",
+      "value": "second session",
+      "checked_on": "2026-12-23",
+      "note": "Macquarie returns 403 to the checker user-agent. Quote read in a browser on 2026-12-23."
     }
   ]
 }

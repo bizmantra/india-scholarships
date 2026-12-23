@@ -1,0 +1,47 @@
+{
+  "agent": "content-editor",
+  "notes": "Live-check fix 4. Macquarie MIT India scholarship, WAM tool and India-view closing dates. Quotes in plans/australia-research/live-check-fixes-2026-12-23.md. Hidden draft; do not publish yet.",
+  "changes": [
+    {
+      "table": "sa_programs",
+      "key": "program_macquarie-master-of-information-technology",
+      "source": "https://www.mq.edu.au/study/find-a-course/courses/master-of-information-technology",
+      "fields": {
+        "application_deadlines": {
+          "Session 1, 2027 close": "8 February 2027",
+          "Session 1, 2027 start": "22 February 2027",
+          "Session 2, 2027 close": "12 July 2027",
+          "Session 2, 2027 start": "26 July 2027"
+        },
+        "body_md": "## About this programme\n\nThe Master of Information Technology is a two-year, full-time course taught on campus at North Ryde, in Sydney. The CRICOS code is 083790M. It has 160 credit points.\n\nMacquarie says it is designed for students without an IT qualification. You choose one specialisation: applied artificial intelligence, cyber security or information systems. You finish with a research project or an industry internship. The Australian Computer Society accredits all three specialisations.\n\n**The most important fact for you:** the entry rule is **short**. A bachelor degree (AQF level 7) or a recognised equivalent is the only academic condition on the page.\n\nFor the wider university, see our [Macquarie University page](/study-abroad/universities/macquarie-university).\n\n## Can you get in?\n\nMacquarie lists one entry point for this course.\n\n| Complete the course in | You need | Structure |\n|---|---|---|\n| 2 years full time | An AQF level 7 bachelor qualification or a recognised equivalent | Foundation zone and core zone, 160 credit points |\n\nAQF level 7 is the Australian level for a bachelor degree. The page says the course is for students without an IT qualification. It does not list a minimum average mark. With India selected, the course page has a tool that converts Indian marks to Macquarie's average mark (WAM).\n\nCredit for earlier study can shorten the course. You apply for it after you get an offer.\n\n**English.** IELTS is an English test. This course needs IELTS **6.5** overall, with **6.0** in reading, writing, listening and speaking. Macquarie also accepts other approved tests.\n\n## What it costs\n\nMacquarie lists an estimated annual fee for an international student of **AUD 48,900** for a 2027 start. Macquarie bases it on a standard full-time load. Macquarie says fees may increase each year. For a course longer than one year, you pay the fee that is current in the year you enrol. Macquarie gives no whole-course fee, and this page gives none.\n\n| Item | Amount |\n|---|---|\n| First-year course fee, 2027 | AUD 48,900 |\n| Living costs for 12 months (visa rule) | AUD 29,710 |\n| Travel (visa rule) | AUD 2,000 |\n| **Money to show for the visa** | **AUD 80,610** |\n| Student visa charge | AUD 2,500 |\n| **Total before health cover** | **AUD 83,110** |\n\nAt ₹60.29 per AUD (Reserve Bank of Australia rate, 23 December 2026) the total is **₹50.11 lakh**. Health cover (OSHC) is extra and is not in the total, because we found no official price. Read the [student visa guide](/study-abroad/visas/australia-student-visa-guide) for the rules and the [proof of funds guide](/study-abroad/study-in/australia/australia-student-visa-proof-of-funds) for the evidence you need.\n\nStudents also pay the Student Services and Amenities Fee. The page gives no amount, so we give none.\n\n## Funding\n\n**India $10,000 Early Acceptance Scholarship.** Macquarie offers this to citizens of India who start a coursework degree in 2027 or later. It is worth **AUD 10,000** a year for the standard course duration. Macquarie assesses you automatically when you apply. You must accept the offer and pay the commencement fee by the acceptance deadline. The number of awards can change with funding, and Macquarie confirms the award only in the offer letter.\n\nFor courses taught in sessions, the first **AUD 10,000** is credited in the **second session** of the first year. Do not subtract it from the first payment.\n\nSee our [Australia scholarships page](/study-abroad/study-in/australia/scholarships).\n\n## Deadlines and intakes\n\nWith India selected, Macquarie gives these dates for North Ryde.\n\n| Session | Applications close | Start |\n|---|---|---|\n| Session 1, 2027 | **8 February 2027** | **22 February 2027** |\n| Session 2, 2027 | **12 July 2027** | **26 July 2027** |\n\nMacquarie says the application closing date may vary depending on your location.\n\n## How to apply\n\n1. Check that your degree is a bachelor degree or recognised equivalent.\n2. Collect your transcripts and English test result.\n3. Choose your country on the course page, to see the international entry details and dates.\n4. Apply through the Macquarie Applicant Portal.\n5. Ask for credit for earlier study once you have an offer.\n6. When you have an offer, follow the [student visa guide](/study-abroad/visas/australia-student-visa-guide).\n\n## After the programme\n\nMacquarie lists jobs such as data analyst, security analyst, systems analyst and software developer. It gives no salary figures on the page, so we give none.\n\n## Who it suits\n\n**A strong choice if:**\n\n- you have a bachelor degree in a non-IT subject and want an IT master's\n- you can show AUD 80,610 for the visa\n- you want a choice of AI, cyber security or information systems\n\n**Think carefully if:**\n\n- you cannot apply before 8 February 2027 for Session 1, or 12 July 2027 for Session 2\n- your IELTS is below **6.5** overall or **6.0** in any part\n- you cannot cover a second year at a fee that may rise\n\n## Sources\n\n- [Master of Information Technology, Macquarie University](https://www.mq.edu.au/study/find-a-course/courses/master-of-information-technology). Checked on 23 December 2026.\n- [India $10,000 Early Acceptance Scholarship, Macquarie University](https://www.mq.edu.au/study/admissions-and-entry/scholarships/international/india-10-000-early-acceptance-scholarship/). Checked on 23 December 2026.\n- [Student visa (subclass 500), Department of Home Affairs](https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500). Checked on 23 December 2026.\n- [Exchange rates, Reserve Bank of Australia](https://www.rba.gov.au/statistics/frequency/exchange-rates.html). Checked on 23 December 2026.\n\nFees and rules change. Always confirm on the university's own website before you pay or apply.",
+        "faq_json": [
+          {
+            "q": "Can I do the Macquarie Master of Information Technology without an IT degree?",
+            "a": "Yes. Macquarie designed the course for students without an IT qualification. It asks for an AQF level 7 bachelor qualification or a recognised equivalent."
+          },
+          {
+            "q": "How much does the Macquarie Master of Information Technology cost for Indian students?",
+            "a": "Macquarie lists an estimated annual fee of AUD 48,900 for a 2027 start. With living costs, travel and the visa charge, the first year comes to AUD 83,110 before health cover."
+          },
+          {
+            "q": "What IELTS score does the Macquarie Master of Information Technology need?",
+            "a": "IELTS 6.5 overall, with 6.0 in reading, writing, listening and speaking."
+          },
+          {
+            "q": "When does the Macquarie Master of Information Technology start in 2027?",
+            "a": "Session 1 starts on 22 February 2027 and Session 2 starts on 26 July 2027, at North Ryde."
+          },
+          {
+            "q": "What is the deadline for the Macquarie Master of Information Technology in 2027?",
+            "a": "With India selected, Session 1 applications close on 8 February 2027 and Session 2 applications close on 12 July 2027. Macquarie says the date may vary depending on your location."
+          },
+          {
+            "q": "Is there a scholarship for Indian students on the Macquarie Master of Information Technology?",
+            "a": "Yes. The India $10,000 Early Acceptance Scholarship is worth AUD 10,000 a year. You are assessed automatically. The first AUD 10,000 is credited in the second session of the first year, so do not take it off the first payment."
+          }
+        ],
+        "checked_at": "2026-12-23"
+      }
+    }
+  ]
+}
