@@ -61,6 +61,8 @@ test('each doubt alone is enough to stop it', () => {
     fails('official', judge({ source: 'https://www.facebook.com/p/1', row: { ...scheme, official_source: 'https://facebook.com/abc' } }));
     fails('page', judge({ page: null }));
     fails('page', judge({ source: 'https://highereduhry.gov.in/' }));
+    assert.deepEqual(judge({ value: '2026-12-01', page: undefined }).failed, ['future', 'not_earlier']); // an unopened page is not a failed page
+    assert.equal(judge({ page: undefined }).pass, false);
     fails('scheme', judge({}, 'Bihar Post Matric. Last date to apply: 15 January 2027.'));
     fails('date', judge({}, 'Haryana State Merit Scholarship. Verification closes 15 January 2027.'));
     fails('conflict', judge({}, 'Haryana State Merit Scholarship. Last date to apply: 15 January 2027. Last date for SC students 31 January 2027.'));

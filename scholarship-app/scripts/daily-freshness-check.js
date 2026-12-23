@@ -202,6 +202,7 @@ async function runDailyCheck() {
             auto = await reviewDeadlines(db, { agent: AGENT, today, idsBefore });
             console.log(`\n🤖 ${auto.summary || 'Automatic publishing is off'}`);
             auto.passed.forEach(p => console.log(`   ✅ ${p.slug}: ${p.old || '(empty)'} → ${p.new} | ${p.source} | "${p.sentence}"`));
+            auto.nearMisses.forEach(p => console.log(`   👀 ${p.slug}: ${p.new} | ${p.source} | ${p.reason}`));
             console.log(`   Checks that failed: ${JSON.stringify(auto.failedChecks)}`);
         } catch (error) {
             // The research above is still worth saving

@@ -81,8 +81,8 @@ const isSpecific = url => { try { const u = new URL(url); return u.pathname.repl
 
 /**
  * value: the proposed 'YYYY-MM-DD'. row: the live scholarship. evidence: what research recorded (verdict, jev).
- * page: { plain } from research.getPage, or null when unreadable. today: 'YYYY-MM-DD'.
- * Returns { pass, failed: [names], reason, sentence }
+ * page: { plain } from research.getPage, null when unreadable, undefined when not opened yet. today: 'YYYY-MM-DD'.
+ * Returns { pass, failed: [names], reason, sentence }. Never passes without a page.
  */
 function judgeDeadline({ value, row, source, evidence = {}, page, today }) {
     const failed = [];
@@ -98,8 +98,12 @@ function judgeDeadline({ value, row, source, evidence = {}, page, today }) {
     need('not_earlier', !(live !== null && live >= now && day < live), 'it would bring a live deadline forward');
 
     let sentence = '';
-    if (!page || !isSpecific(source)) {
-        need('page', false, page ? 'only a home page was cited' : 'the page could not be read');
+    if (!isSpecific(source)) {
+        need('page', false, 'only a home page was cited');
+    } else if (page === undefined) {
+        // Not opened yet: the caller settles the checks above first, then calls again with the page
+    } else if (!page) {
+        need('page', false, 'the page could not be read');
     } else {
         const name = nameOnPage(row.title, page.plain);
         const full = page.plain.toLowerCase().includes(String(row.title).toLowerCase());
@@ -112,7 +116,7 @@ function judgeDeadline({ value, row, source, evidence = {}, page, today }) {
         need('conflict', others.length === 0, `the page also gives ${others.slice(0, 3).join(', ')}`);
         if (typeof evidence.jev?.applicationDate === 'number') need('second_reader', evidence.jev.applicationDate >= 0.5, 'the second reader says this is not the application deadline');
     }
-    return { pass: failed.length === 0, failed, reason: why.join('; '), sentence };
+    return { pass: failed.length === 0 && Boolean(page), failed, reason: why.join('; '), sentence };
 }
 
 module.exports = { judgeDeadline, applicationDates, datesIn, isOwnOrGovernment };
