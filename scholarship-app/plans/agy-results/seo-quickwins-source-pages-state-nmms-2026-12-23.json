@@ -1,0 +1,38 @@
+[
+ {
+  "slug": "gujarat-national-means-cum-merit-scholarship-nmms",
+  "outcome": "found-official",
+  "source_pages": [
+   {
+    "url": "https://sebexam.org/AdvertiseFiles/2026/nmms-2026-27%20notification_102026.pdf",
+    "facts": [
+     "eligibility",
+     "amount_annual",
+     "income_limit"
+    ],
+    "confirmed": "2026-12-23"
+   }
+  ],
+  "secondary_sources": [],
+  "evidence": "GSEB NMMS 2026-27 notification dated 12/10/2026",
+  "notes": "Gujarati PDF read visually"
+ },
+ {
+  "slug": "nmms-scholarship-maharashtra",
+  "outcome": "found-official",
+  "source_pages": [
+   {
+    "url": "https://mscenmms.s3.ap-south-1.amazonaws.com/Information/Information-2026-27-v1.pdf",
+    "facts": [
+     "eligibility",
+     "amount_annual",
+     "income_limit"
+    ],
+    "confirmed": "2026-12-23"
+   }
+  ],
+  "secondary_sources": [],
+  "evidence": "MSCE Pune NMMS 2026-27 information booklet",
+  "notes": "Marathi PDF"
+ }
+]

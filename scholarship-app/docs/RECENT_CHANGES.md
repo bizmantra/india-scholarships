@@ -22,7 +22,7 @@ Last updated: 2026-11-03. Merges #74-#101 since Oct 13 are not itemised below ye
 ## Merged to main
 
 **Dec 23**
-- SEO quick wins (PR pending): UP hub title/H1 and status/PFMS section, NSP login section, Gujarat/MYSY corrections, Germany hub meta. Plan and open Inbox items: `plans/seo-quick-wins-2026-12-23.md`.
+- SEO quick wins (PR pending): UP hub title/H1 and status/PFMS section, NSP login section, Gujarat/MYSY corrections, Germany hub meta. Plan and open Inbox items: `plans/seo-quick-wins-2026-12-23.md`. Merged as #160. Four deadline proposals and 7 `source_pages` backfills filed to production the same day.
 
 **Nov 28**
 - UK pre-launch fixes (PR `fix/uk-prelaunch-blockers`): the UK funds proposal now uses supported actions and has 5 source-registry entries (3 gov.uk money-page facts, 2 HC 584 monthly rates); the calculator reads the GBP→INR rate live from the RBI page instead of a stored fact; calculator IHS now follows visa length (ST 25.3); hidden countries are filtered out of the sitemap, static params, hub and calculator page; the hub and planning helpers handle UK. UK stays hidden. Filing order and commands: `plans/uk-launch-runbook-2026-11-28.md` (`scripts/study-abroad/file-uk-launch.sh`). Launch itself is a separate PR.

@@ -1,0 +1,129 @@
+[
+ {
+  "slug": "national-means-cum-merit-scholarship",
+  "outcome": "found-official",
+  "source_pages": [
+   {
+    "url": "https://scholarships.gov.in/public/schemeGuidelines/NMMSSGuidelines.pdf",
+    "facts": [
+     "amount_annual",
+     "eligibility",
+     "income_limit"
+    ],
+    "confirmed": "2026-12-23"
+   },
+   {
+    "url": "https://scholarships.gov.in/All-Scholarships",
+    "facts": [
+     "deadline"
+    ],
+    "confirmed": "2026-12-23"
+   }
+  ],
+  "secondary_sources": [],
+  "evidence": "MoE NMMSS guidelines on NSP (Rs 12,000/yr, income up to Rs 3.5 lakh) and NSP scheme window",
+  "notes": "Verified by fetch 2026-12-23"
+ },
+ {
+  "slug": "pmss-capf-assam-rifles",
+  "outcome": "found-official",
+  "source_pages": [
+   {
+    "url": "https://scholarships.gov.in/public/schemeGuidelines/MoHA-(WARB)-RevisedGuidelines_PMSS(MHA).pdf",
+    "facts": [
+     "amount_annual",
+     "eligibility"
+    ],
+    "confirmed": "2026-12-23"
+   },
+   {
+    "url": "https://scholarships.gov.in/public/FAQ/FAQonPMSSS.pdf",
+    "facts": [
+     "amount_annual"
+    ],
+    "confirmed": "2026-12-23"
+   },
+   {
+    "url": "https://scholarships.gov.in/All-Scholarships",
+    "facts": [
+     "deadline"
+    ],
+    "confirmed": "2026-12-23"
+   }
+  ],
+  "secondary_sources": [],
+  "evidence": "MHA guidelines (2020-21 text), NSP FAQ and NSP scheme window",
+  "notes": "Verified by fetch 2026-12-23"
+ },
+ {
+  "slug": "prime-ministers-scholarship-scheme-pmss-for-wardswidows-of-ex-servicemen-and-ex-coast-guar",
+  "outcome": "found-official",
+  "source_pages": [
+   {
+    "url": "https://ksb.gov.in/scholarships-available.htm",
+    "facts": [
+     "amount_annual"
+    ],
+    "confirmed": "2026-12-23"
+   },
+   {
+    "url": "https://ksb.gov.in/students-eligible-scholarship.htm",
+    "facts": [
+     "eligibility"
+    ],
+    "confirmed": "2026-12-23"
+   },
+   {
+    "url": "https://ksb.gov.in/pmss-new-application.htm",
+    "facts": [
+     "apply_url"
+    ],
+    "confirmed": "2026-12-23"
+   }
+  ],
+  "secondary_sources": [],
+  "evidence": "Kendriya Sainik Board PMSS pages",
+  "notes": "Verified by fetch 2026-12-23"
+ },
+ {
+  "slug": "mukhyamantri-yuva-swavalamban-yojana-mysy",
+  "outcome": "found-official",
+  "source_pages": [
+   {
+    "url": "https://mysy.gujarat.gov.in/Noticeboard/MYSY%20FAQ%2025-26.pdf",
+    "facts": [
+     "eligibility",
+     "income_limit",
+     "amount_annual"
+    ],
+    "confirmed": "2026-12-23"
+   }
+  ],
+  "secondary_sources": [],
+  "evidence": "MYSY official FAQ (Gujarati) and notice board",
+  "notes": "Verified by fetch 2026-12-23"
+ },
+ {
+  "slug": "digital-gujarat-scholarship-portal",
+  "outcome": "found-official",
+  "source_pages": [
+   {
+    "url": "https://www.digitalgujarat.gov.in/LinkPages/FAQ.aspx",
+    "facts": [
+     "apply_url"
+    ],
+    "confirmed": "2026-12-23"
+   },
+   {
+    "url": "https://www.digitalgujarat.gov.in/LinkPages/HelpDesk.aspx",
+    "facts": [
+     "helpline"
+    ],
+    "confirmed": "2026-12-23"
+   }
+  ],
+  "secondary_sources": [],
+  "evidence": "Digital Gujarat FAQ (citizen login) and helpdesk page",
+  "notes": "Verified by fetch 2026-12-23"
+ }
+]
