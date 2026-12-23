@@ -8,8 +8,13 @@
  *
  * Study Abroad baseline exceptions live in data/study-abroad/quality-baseline.json.
  *
+ * --job=scholarships is for agents that only edit scholarships. A problem that was already on Turso when the run
+ * started cannot be made worse by saving, so it is reported and does not block (a Study Abroad link error once threw
+ * away every deadline check from 21 Nov to 14 Dec 2026). A bad value this run introduced is put back to its previous
+ * value; anything that cannot be put back still blocks. Without a base snapshot nothing is relaxed.
+ *
  * Usage:
- *   node scripts/check-data-formats.js [--db=path/to/file.db] [--target=production|staging]
+ *   node scripts/check-data-formats.js [--db=path/to/file.db] [--job=scholarships] [--target=production|staging]
  */
 const fs = require('fs');
 const path = require('path');
@@ -175,6 +180,48 @@ function check(dbPath = DB_PATH) {
     };
 }
 
+/** The check for a job that only edits scholarships (see --job above). basePath: the snapshot taken when the run pulled Turso. */
+function checkScholarshipJob(dbPath = DB_PATH, basePath = path.join(path.dirname(dbPath), `.turso-base-${process.env.DB_TARGET || 'production'}.db`)) {
+    const full = check(dbPath);
+    if (!full.errors.length || !fs.existsSync(basePath)) return full;
+
+    const db = new Database(dbPath);
+    const base = new Database(basePath, { readonly: true });
+    try {
+        const exceptions = fs.existsSync(EXCEPTIONS_PATH) ? JSON.parse(fs.readFileSync(EXCEPTIONS_PATH, 'utf8')) : {};
+        const errors = [];
+        const alreadyLive = [];
+        const same = (a, b) => (a ?? null) === (b ?? null);
+        const baseRow = base.prepare('SELECT * FROM scholarships WHERE id = ?');
+        const slugs = new Map();
+        for (const row of db.prepare('SELECT * FROM scholarships').all()) {
+            const before = baseRow.get(row.id);
+            const twin = slugs.get(row.slug);
+            if (twin) (before && twin.before && same(before.slug, row.slug) && twin.before.slug === row.slug ? alreadyLive : errors).push(`${row.slug}: duplicate slug`);
+            slugs.set(row.slug, { before });
+            for (const rule of RULES) {
+                if (rule.test(row[rule.field]) || exceptions[row.slug]?.[rule.field]) continue;
+                const text = `${row.slug}: ${rule.field} = ${JSON.stringify(row[rule.field])} (expected ${rule.expect})`;
+                if (before && same(before[rule.field], row[rule.field])) alreadyLive.push(text);
+                else if (before && rule.test(before[rule.field])) {
+                    db.prepare(`UPDATE scholarships SET ${rule.field} = ? WHERE id = ?`).run(before[rule.field], row.id);
+                    alreadyLive.push(`${text}: put back to ${JSON.stringify(before[rule.field])}`);
+                } else errors.push(text);
+            }
+        }
+        // This job must not have touched Study Abroad. If it did, those problems count in full.
+        const dump = (handle, table) => handle.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?").get(table)
+            ? JSON.stringify(handle.prepare(`SELECT * FROM ${table}`).all()) : '';
+        const untouched = Object.keys(SA_RULES).every(t => dump(db, t) === dump(base, t));
+        const studyAbroad = full.errors.filter(e => /^sa_/.test(e));
+        (untouched ? alreadyLive : errors).push(...studyAbroad);
+        return { ...full, errors, setAside: alreadyLive };
+    } finally {
+        db.close();
+        base.close();
+    }
+}
+
 async function checkTurso(target) {
     const { connect } = require('./lib/turso-target');
     const { client } = connect(target);
@@ -232,12 +279,16 @@ if (require.main === module) {
     const targetArg = process.argv.find(a => a.startsWith('--target='));
     const runner = targetArg
         ? checkTurso(targetArg.split('=')[1].toLowerCase())
-        : Promise.resolve().then(() => check());
+        : Promise.resolve().then(() => process.argv.includes('--job=scholarships') ? checkScholarshipJob() : check());
 
-    runner.then(({ total, studyAbroadTotal, errors, excepted, warnings }) => {
+    runner.then(({ total, studyAbroadTotal, errors, excepted, warnings, setAside = [] }) => {
         console.log(`🔎 Format check: ${total} scholarships, ${studyAbroadTotal} Study Abroad rows, ${errors.length} problem(s), ${excepted} acknowledged exception(s)`);
         if (warnings && warnings.length) {
             console.log(`   ℹ️  ${warnings.length} quality review warning(s)`);
+        }
+        if (setAside.length) {
+            console.log(`   ⚠️  ${setAside.length} problem(s) do not block this job (already live, or put back). They still need fixing:`);
+            setAside.slice(0, 20).forEach(e => console.log(`      - ${e}`));
         }
         if (errors.length) {
             errors.slice(0, 50).forEach(e => console.error(`   ❌ ${e}`));
@@ -252,5 +303,5 @@ if (require.main === module) {
     });
 }
 
-module.exports = { check, checkTurso };
+module.exports = { check, checkTurso, checkScholarshipJob };
 

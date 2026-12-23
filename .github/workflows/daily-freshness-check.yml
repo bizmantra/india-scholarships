@@ -65,6 +65,7 @@ jobs:
         run: node scholarship-app/scripts/collapse-duplicate-proposals.js
 
       - name: Run Daily Deadline Verification (Gemini Flash)
+        id: check
         run: |
           node scholarship-app/scripts/daily-freshness-check.js
         env:
@@ -72,28 +73,11 @@ jobs:
           TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}  # optional: Jev adds to the evidence score; blank is fine
           NODE_ENV: production
 
-      - name: Generate Daily Email Body
-        run: |
-          node scholarship-app/scripts/generate-email-reports.js --type daily
-
-      - name: Send Email Report
-        uses: dawidd6/action-send-mail@v3
-        with:
-          server_address: smtp.gmail.com
-          server_port: 465
-          username: ${{ secrets.EMAIL_USERNAME }}
-          password: ${{ secrets.EMAIL_PASSWORD }}
-          subject: "${{ env.DB_TARGET == 'staging' && '[STAGING] ' || '' }}Daily Scholarship Deadline Verification Report"
-          to: bizmantra@gmail.com
-          from: "India Scholarships Freshness Pipeline <${{ secrets.EMAIL_USERNAME }}>"
-          secure: true
-          html_body: file://${{ github.workspace }}/scholarship-app/data/daily-email-body.html
-
       - name: Normalize data formats
         run: node scholarship-app/scripts/clean-data-formats.js
 
       - name: Check data formats (blocks bad data from reaching Turso)
-        run: node scholarship-app/scripts/check-data-formats.js
+        run: node scholarship-app/scripts/check-data-formats.js --job=scholarships
 
       - name: Back up Turso before syncing
         run: node scholarship-app/scripts/backup-turso.js --out=backups/pre-sync.db
@@ -124,3 +108,47 @@ jobs:
         if: env.DB_TARGET == 'production'
         run: |
           curl -X POST "${{ secrets.VERCEL_DEPLOY_HOOK }}"
+
+      # Sent only after the results are saved, so the email never reports work that was lost
+      - name: Generate Daily Email Body
+        run: |
+          node scholarship-app/scripts/generate-email-reports.js --type daily
+
+      - name: Send Email Report
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: smtp.gmail.com
+          server_port: 465
+          username: ${{ secrets.EMAIL_USERNAME }}
+          password: ${{ secrets.EMAIL_PASSWORD }}
+          subject: "${{ env.DB_TARGET == 'staging' && '[STAGING] ' || '' }}Daily Scholarship Deadline Verification Report"
+          to: bizmantra@gmail.com
+          from: "India Scholarships Freshness Pipeline <${{ secrets.EMAIL_USERNAME }}>"
+          secure: true
+          html_body: file://${{ github.workspace }}/scholarship-app/data/daily-email-body.html
+
+      - name: Fail the run if most checks failed
+        if: steps.check.outputs.most_failed == 'true'
+        run: |
+          echo "::error::More than half of today's deadline checks failed (see the log)"
+          exit 1
+
+      - name: Alert the owner that the run failed
+        if: failure()
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: smtp.gmail.com
+          server_port: 465
+          username: ${{ secrets.EMAIL_USERNAME }}
+          password: ${{ secrets.EMAIL_PASSWORD }}
+          subject: "${{ env.DB_TARGET == 'staging' && '[STAGING] ' || '' }}ACTION NEEDED: today's deadline check failed"
+          to: bizmantra@gmail.com
+          from: "India Scholarships Freshness Pipeline <${{ secrets.EMAIL_USERNAME }}>"
+          secure: true
+          body: |
+            Today's deadline check did not finish, so its results may not have been saved.
+            This email repeats every day until a run succeeds.
+
+            What went wrong: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+            Send that link to Claude and ask for a fix.

@@ -4,6 +4,8 @@ const Database = require('better-sqlite3');
 const inbox = require('./lib/agent-inbox');
 const { researchFacts, compare, evidenceFor } = require('./lib/research');
 const sources = require('./lib/sources');
+const { selectTargets } = require('./lib/deadline-targets');
+const { reviewDeadlines } = require('./lib/auto-approve');
 require('dotenv').config({ path: path.join(__dirname, '..', '.env.local') });
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
@@ -68,90 +70,18 @@ async function runDailyCheck() {
         WHERE status = 'Active' OR status IS NULL
     `).all();
 
-    const today = new Date();
-    today.setHours(0,0,0,0);
+    const today = new Date(Date.now() + 5.5 * 60 * 60 * 1000).toISOString().slice(0, 10); // the date in India
+    const hasTraffic = db.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'gsc_traffic_cache'").get();
+    const clicks = new Map(hasTraffic ? db.prepare('SELECT slug, clicks FROM gsc_traffic_cache').all().map(r => [r.slug, r.clicks || 0]) : []);
+    // 2. Upcoming deadlines first, soonest first (lib/deadline-targets.js)
+    const { targets, counts } = selectTargets(allActive, {
+        today, clicks, maxChecks, daysBefore, daysAfter,
+        unconfirmedSlots: inbox.getSetting(db, AGENT, 'unconfirmed_slots', 10),
+    });
+    // Changes already waiting before this run: only these may be published automatically (lib/auto-approve.js)
+    const idsBefore = new Set(db.prepare("SELECT id FROM agent_proposals WHERE status = 'pending'").all().map(r => r.id));
 
-    // Filter Bucket A: near-deadline
-    const nearDeadlineTargets = [];
-    for (const s of allActive) {
-        if (s.always_open === 1 || s.always_open === true) continue;
-        // An "expected" row keeps its estimate in deadline_expected: when that date is near, the real one is worth finding
-        const windowDate = s.deadline || (s.deadline_status === 'expected' ? s.deadline_expected : '');
-        if (!windowDate) continue;
-
-        const deadlineDate = new Date(windowDate);
-        if (isNaN(deadlineDate.getTime())) continue;
-
-        const diffTime = deadlineDate - today;
-        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-
-        // Near-deadline range: [-daysBefore, +daysAfter]
-        if (diffDays >= -daysBefore && diffDays <= daysAfter) {
-            nearDeadlineTargets.push({
-                ...s,
-                diffDays,
-                reason: `Near Deadline (${diffDays} days remaining)`
-            });
-        }
-    }
-
-    // Sort by diffDays ascending (most urgent deadlines first)
-    nearDeadlineTargets.sort((a, b) => a.diffDays - b.diffDays);
-
-    // Filter Bucket B: High traffic candidates from cache not checked in last 7 days
-    const highTrafficCandidates = db.prepare(`
-        SELECT s.id, s.title, s.slug, s.provider, s.deadline, s.deadline_description, s.always_open, s.last_checked_at,
-               s.official_source, s.apply_url, s.source_pages, t.clicks, t.impressions
-        FROM scholarships s
-        JOIN gsc_traffic_cache t ON s.slug = t.slug
-        WHERE (s.status = 'Active' OR s.status IS NULL)
-        ORDER BY t.clicks DESC, t.impressions DESC
-    `).all();
-
-    const targets = [];
-    const targetIds = new Set();
-
-    // Priority 1: deadlines labelled "unknown" or "expected" (CNT-111) are the ones students cannot trust, so they get
-    // most of the remaining slots, busiest pages first. Each one is checked once a week at most.
-    const unconfirmedSlots = inbox.getSetting(db, AGENT, 'unconfirmed_slots', 20);
-    const trafficBySlug = new Map(highTrafficCandidates.map(r => [r.slug, r.clicks || 0]));
-    const unconfirmed = allActive
-        .filter(s => ['unknown', 'expected'].includes(s.deadline_status) && s.always_open !== 1 && !targetIds.has(s.id))
-        .filter(s => !s.last_checked_at || (today - new Date(s.last_checked_at)) >= 7 * 24 * 60 * 60 * 1000)
-        .sort((a, b) => (trafficBySlug.get(b.slug) || 0) - (trafficBySlug.get(a.slug) || 0));
-    let unconfirmedAdded = 0;
-    for (const s of unconfirmed) {
-        if (targets.length >= maxChecks || unconfirmedAdded >= unconfirmedSlots) break;
-        targets.push({ ...s, reason: `Unconfirmed deadline (${s.deadline_status})` });
-        targetIds.add(s.id);
-        unconfirmedAdded++;
-    }
-
-    // Priority 2: Add near-deadline targets up to 30
-    for (const t of nearDeadlineTargets) {
-        if (targets.length >= maxChecks) break;
-        targets.push(t);
-        targetIds.add(t.id);
-    }
-
-    // Priority 3: Fill remaining slots with high-traffic not checked in last 7 days
-    for (const s of highTrafficCandidates) {
-        if (targets.length >= maxChecks) break;
-        if (targetIds.has(s.id)) continue;
-
-        const lastChecked = s.last_checked_at ? new Date(s.last_checked_at) : null;
-        if (!lastChecked || (today - lastChecked) >= 7 * 24 * 60 * 60 * 1000) {
-            targets.push({
-                ...s,
-                reason: 'High Traffic Freshness Check'
-            });
-            targetIds.add(s.id);
-        }
-    }
-
-    console.log(`🎯 Selection results:`);
-    console.log(`   - Near-deadline matching rows: ${nearDeadlineTargets.length}`);
-    console.log(`   - Unconfirmed deadlines waiting (unknown or expected, not checked this week): ${unconfirmed.length}; added today: ${unconfirmedAdded}`);
+    console.log(`🎯 Due for a check: ${counts.upcoming} upcoming, ${counts.unconfirmed} unconfirmed, ${counts.justClosed} recently closed, ${counts.busy} high traffic`);
     console.log(`   - Selected total targets: ${targets.length}`);
     if (args.includes('--select-only')) {
         targets.forEach((t, i) => console.log(`   ${String(i + 1).padStart(2)}. ${t.slug} | ${t.reason}`));
@@ -253,8 +183,8 @@ async function runDailyCheck() {
             console.error(`   ❌ Failed to check: ${error.message}`);
 
             if (!dryRun) {
+                // Not marked as checked, so it is tried again tomorrow
                 insertChangelog.run(item.id, item.title, 'check_failed', `Deadline check failed: ${error.message}`);
-                updateLastChecked.run(item.id);
             }
         }
 
@@ -265,8 +195,25 @@ async function runDailyCheck() {
         }
     }
 
+    // 3. Judge every waiting deadline change by the automatic rule (trial: records only)
+    let auto = null;
+    if (!dryRun) {
+        try {
+            auto = await reviewDeadlines(db, { agent: AGENT, today, idsBefore });
+            console.log(`\n🤖 ${auto.summary || 'Automatic publishing is off'}`);
+            auto.passed.forEach(p => console.log(`   ✅ ${p.slug}: ${p.old || '(empty)'} → ${p.new} | ${p.source} | "${p.sentence}"`));
+            console.log(`   Checks that failed: ${JSON.stringify(auto.failedChecks)}`);
+        } catch (error) {
+            // The research above is still worth saving
+            console.error(`❌ Automatic review failed: ${error.message}`);
+            inbox.logEvent(db, { agent: AGENT, kind: 'run_warning', summary: `Automatic deadline review failed: ${error.message}` });
+        }
+    }
+
+    const mostFailed = targets.length > 0 && failedCount > targets.length / 2;
     const summary = {
         checked: targets.length,
+        auto: auto && { mode: auto.mode, judged: auto.judged, passed: auto.passed, published: auto.published.length, held: auto.held },
         pending_review: pendingReviewCount,
         check_failed: failedCount,
         outcomes,
@@ -288,8 +235,13 @@ async function runDailyCheck() {
 
     // Save summary json for Github Actions email reporting
     fs.writeFileSync(SUMMARY_PATH, JSON.stringify(summary, null, 2));
+    // The workflow saves what did work, then fails so that an alert goes out
+    if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `most_failed=${mostFailed}\n`);
 
     db.close();
 }
 
-runDailyCheck();
+runDailyCheck().catch(error => {
+    console.error(`❌ Deadline check stopped: ${error.message}`);
+    process.exit(1);
+});

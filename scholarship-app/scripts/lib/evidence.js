@@ -74,7 +74,7 @@ function nameOnPage(title, plain) {
     if (words.length === 0) return null;
     const lower = plain.toLowerCase();
     const at = words.map(w => lower.indexOf(w)).filter(i => i >= 0);
-    return { share: at.length / words.length, index: at.length ? Math.min(...at) : -1 };
+    return { share: at.length / words.length, words: words.length, index: at.length ? Math.min(...at) : -1 };
 }
 
 /**
