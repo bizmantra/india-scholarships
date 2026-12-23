@@ -255,12 +255,12 @@ export const PORTALS_DATA: Record<string, PortalGuide> = {
         aliases: ['aikyashree', 'svmcm', 'wbmdfc'],
         name: 'Aikyashree Scholarship Portal',
         state: 'West Bengal',
-        fullTitle: 'Aikyashree Scholarship Portal: Login and Application Status',
-        seoDesc: 'Complete guide to West Bengal scholarship portals (Aikyashree WBMDFC, Oasis, SVMCM, Kanyashree). Learn how to check status, portal login, and document submission.',
+        fullTitle: 'Aikyashree West Bengal Minority Scholarship: Login and Application Status',
+        seoDesc: 'West Bengal minority scholarship (Aikyashree, WBMDFC) guide: portal login, how to check application status and documents. Also links OASIS and SVMCM.',
         officialUrl: 'https://wbmdfc.org/aikyashree',
         cycleStatus: 'Check WBMDFC for the applicable Aikyashree notice and application window.',
         portalTag: 'State Government Portal',
-        description: 'Aikyashree is the unified scholarship portal managed by the West Bengal Minorities Development and Finance Corporation (WBMDFC) alongside Oasis (SC/ST) and Swami Vivekananda Merit-cum-Means (SVMCM) portals.',
+        description: 'Aikyashree is the unified scholarship portal managed by the West Bengal Minorities Development and Finance Corporation (WBMDFC) alongside OASIS (SC/ST/OBC) and Swami Vivekananda Merit-cum-Means (SVMCM) portals.',
         stats: {
             activeSchemes: '10+ Major Scholarships',
             beneficiaries: '25 Lakh+ Students',
@@ -268,7 +268,7 @@ export const PORTALS_DATA: Record<string, PortalGuide> = {
             verificationMode: 'School/College + BDO Level'
         },
         loginSteps: [
-            { step: '01', title: 'Select Portal & Scholarship', desc: 'Choose Aikyashree (Minorities), Oasis (SC/ST), or SVMCM (Merit) based on eligibility.' },
+            { step: '01', title: 'Select Portal & Scholarship', desc: 'Choose Aikyashree (Minorities), OASIS (SC/ST/OBC), or SVMCM (Merit) based on eligibility.' },
             { step: '02', title: 'Student Registration', desc: 'Enter district, institution, name, mobile number, and bank account details.' },
             { step: '03', title: 'Generate Application ID', desc: 'Save your unique Application ID (e.g. SSP20250100...) and password.' },
             { step: '04', title: 'Upload & Submit Hard Copy', desc: 'Upload marksheets and submit printed application copy to your school/college.' }
@@ -560,7 +560,7 @@ export const PORTALS_DATA: Record<string, PortalGuide> = {
         seoDesc: 'OASIS West Bengal (oasis.gov.in) guide for SC, ST and OBC students: login, status check, NSP OTR, OBC certificate revalidation and documents.',
         officialUrl: 'https://oasis.gov.in',
         portalTag: 'State Government Portal',
-        description: 'The OASIS portal is the dedicated scholarship platform administered by the Backward Classes Welfare Department and Tribal Development Department of West Bengal. It is exclusively for processing Pre-Matric and Post-Matric scholarships for SC, ST, and OBC students.',
+        description: 'The OASIS portal is the dedicated scholarship platform administered by the Backward Classes Welfare Department and Tribal Development Department of West Bengal. It is exclusively for processing Pre-Matric and Post-Matric scholarships for SC, ST, and OBC students. oasis.gov.in redirects to oasis.wb.gov.in. On 23 December 2026 the portal home page showed the 2026-27 session open for post-matric SC, ST and OBC and for pre-matric SC, Component-II, ST and OBC applications.',
         stats: {
             activeSchemes: '6 Active Scholarships',
             beneficiaries: 'SC, ST & OBC students of West Bengal',
@@ -606,6 +606,56 @@ export const PORTALS_DATA: Record<string, PortalGuide> = {
             email: 'bcwoasis@gmail.com',
             address: 'Backward Classes Welfare Department, Government of West Bengal',
             hours: ''
+        }
+    },
+    'saral-haryana': {
+        id: 'saral-haryana',
+        aliases: ['saral-haryana-portal', 'saralharyana', 'saral', 'haryana-scholarship-portal', 'har-chhatravratti', 'haryana-scholarship'],
+        name: 'SARAL Haryana & Har-Chhatravratti Scholarship Portal',
+        state: 'Haryana',
+        fullTitle: 'SARAL Haryana Portal & Haryana Scholarship Portal: Login, Status & Schemes',
+        seoDesc: 'SARAL Haryana (saralharyana.gov.in) is a services portal. Haryana scholarships are applied for on the Har-Chhatravratti portal. See login, track application and schemes.',
+        officialUrl: 'https://saralharyana.gov.in',
+        portalTag: 'State Government Portal',
+        description: 'Antyodaya SARAL (saralharyana.gov.in) is the Haryana Government\'s single service-delivery portal for certificates, licences and other citizen services; its home page lists no scholarship application. Most Haryana scholarships are applied for on the Department of Higher Education\'s "Centralized Online Scholarship" portal, called Har-Chhatravratti (harchhatravratti.highereduhry.ac.in). Check each scheme\'s own page for the portal it uses, because some Haryana scholarship schemes are handled on SARAL or on the National Scholarship Portal.',
+        stats: {
+            activeSchemes: '14 schemes on Har-Chhatravratti (per its home page, Dec 2026)',
+            beneficiaries: 'Haryana students',
+            disbursementType: 'Bank transfer (see each scheme page)',
+            verificationMode: 'Institute and department verification'
+        },
+        loginSteps: [
+            { step: '01', title: 'Pick the right portal first', desc: 'SARAL Haryana (saralharyana.gov.in) is for citizen services such as certificates. For Higher Education Department scholarships, go to harchhatravratti.highereduhry.ac.in. For post-matric SC and OBC/EBC/DNT scholarships, the Har-Chhatravratti notice of 8 October 2026 says to apply on the National Scholarship Portal.' },
+            { step: '02', title: 'Register as a student', desc: 'On Har-Chhatravratti, use "Student Registration" in the menu. Existing users choose "User Login".' },
+            { step: '03', title: 'Check eligibility and how to apply', desc: 'Open "Eligibility" and "How To Apply" on the portal for the scheme you want, then choose it from the list of open schemes.' },
+            { step: '04', title: 'On SARAL: log in or register', desc: 'On saralharyana.gov.in use "Login Here" with your Login ID and password, or "New User? Register Here", for the services listed there.' }
+        ],
+        statusSteps: [
+            { title: 'Har-Chhatravratti: Track Application', desc: 'Open "Track Application" from the menu of harchhatravratti.highereduhry.ac.in and enter the details it asks for.' },
+            { title: 'SARAL: Track Application / Appeal', desc: 'On saralharyana.gov.in choose "Track Application" (it opens status.saralharyana.nic.in) to follow a SARAL service request.' },
+            { title: 'If your status does not move', desc: 'Use "Register Grievance" and "Track Grievance" on Har-Chhatravratti, or the helpline below.' }
+        ],
+        documents: [
+            { name: 'Scheme-specific documents', format: 'As listed on the portal', note: 'The documents differ by scheme. The portal\'s "How To Apply" page and the application form list them; we do not repeat a general list here because it has not been checked against the portal.' }
+        ],
+        topSchemes: [
+            { name: 'Haryana State Merit Scholarship', slug: 'haryana-state-merit-scholarship', targetGroup: 'Merit students', amount: 'See scheme page' },
+            { name: 'Consolidated Stipend Scheme for SC Students', slug: 'haryana-consolidated-stipend-scheme-for-sc-students', targetGroup: 'SC students', amount: 'See scheme page' },
+            { name: 'Kalpana Chawla Chhatravritti Yojna', slug: 'haryana-kalpana-chawla-chhatravritti-yojna', targetGroup: 'Girl students', amount: 'See scheme page' },
+            { name: 'Dr. Ambedkar Medhavi Chhattar Sansodhit Yojana', slug: 'dr-ambedkar-medhavi-chhattar-sansodhit-yojana', targetGroup: 'Eligible students (see scheme page)', amount: 'See scheme page' }
+        ],
+        faqs: [
+            { q: 'Is SARAL Haryana the portal for scholarships?', a: 'Not mainly. SARAL (saralharyana.gov.in) is a service-delivery portal for certificates, licences and similar services, and its home page lists no scholarship application. Most Haryana scholarships are applied for on harchhatravratti.highereduhry.ac.in. Some individual schemes still point to SARAL, so follow the apply link on the scheme\'s page.' },
+            { q: 'What is the Har-Chhatravratti portal?', a: 'It is the Haryana Department of Higher Education\'s "Centralized Online Scholarship" portal. Its home page says it brings 14 scholarship schemes of three departments under one platform.' },
+            { q: 'Where do post-matric SC and OBC students in Haryana apply for 2026-27?', a: 'A notice on the Har-Chhatravratti home page dated 8 October 2026 invites post-matric SC and OBC/EBC/DNT applications for 2026-27 on the National Scholarship Portal (NSP), not on Har-Chhatravratti.' },
+            { q: 'How do I track my Haryana scholarship application?', a: 'On Har-Chhatravratti use "Track Application" in the menu. For a SARAL service request, use "Track Application" on saralharyana.gov.in.' },
+            { q: 'What is the last date for Haryana scholarships?', a: 'Each scheme has its own last date on the Har-Chhatravratti home page, and dates change. Check the scheme page on IndiaScholarships and the portal before you apply.' }
+        ],
+        helpline: {
+            phone: 'SARAL: 0172-3968400 | Higher Education Directorate: 0172-2565530',
+            email: 'helpdeskscholarship@highereduhry.ac.in',
+            address: 'Directorate of Higher Education, Haryana',
+            hours: 'SARAL helpline: 7:00 AM to 8:00 PM, Monday to Saturday (excluding Government holidays)'
         }
     },
     'odisha-state-scholarship-portal': {
