@@ -27,7 +27,7 @@ const DATE = new RegExp([
 ].join('|'), 'gi');
 
 // Words just before a date that make it the students' last date to apply...
-const APPLY = /last date|closing date|deadline|due date|application end date|apply (?:by|before|till|until|on or before)|applications? (?:will )?(?:be )?(?:closes?|open till|accepted (?:till|until|up ?to))|submi(?:t|tted|ssion)\b.{0,60}\b(?:by|before|till|until)\b|extended (?:to|till|until|up ?to)/i;
+const APPLY = /last date|closing date|deadline|due date|application end date|open till|apply (?:by|before|till|until|on or before)|applications? (?:will )?(?:be )?(?:closes?|open till|accepted (?:till|until|up ?to))|submi(?:t|tted|ssion)\b.{0,60}\b(?:by|before|till|until)\b|extended (?:to|till|until|up ?to)/i;
 // ...and words that make it some other date. When both appear, it is treated as some other date.
 const OTHER = /verif|institut|nodal|district|\bl[12]\b|defective|correction|\bedit\b|result|merit list|interview|\bexam|test date|admit card|\bopen(?:s|ing|ed)?\b(?! till)|start|begin|commenc|publish|\bdated\b|update|posted|announce|disburs|payment|\bfees?\b|referee|reference letter|recommendation|transcript|admission|enrol|previous(?:ly)?|earlier|^(?!.*fresh).*renewal/i;
 

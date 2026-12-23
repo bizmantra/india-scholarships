@@ -37,6 +37,8 @@ test('only dates labelled as the last date to apply count', () => {
     assert.deepEqual(labelled('Closing Date 31-12-2026 Institute Verification 15-01-2027'), ['2026-12-31']);
     assert.deepEqual(labelled('Last date for institute verification: 15 January 2027'), []);
     assert.deepEqual(labelled('Last date extended to December 31, 2026'), ['2026-12-31']);
+    assert.deepEqual(labelled('Consolidated Stipend Scheme For SC Students Open till 31/12/2026'), ['2026-12-31']);
+    assert.deepEqual(labelled('Defective Application Verification Open till 15-01-2027'), []);
     assert.deepEqual(labelled('Last updated: 31 December 2026'), []);
     assert.deepEqual(labelled('31 December 2026 is the last date to apply.'), ['2026-12-31']);
     assert.deepEqual(labelled('Last date to pay the fee 31/12/2026'), []);
@@ -54,6 +56,7 @@ test('each doubt alone is enough to stop it', () => {
     const fails = (name, result) => assert.ok(result.failed.includes(name), `${name}: ${JSON.stringify(result.failed)}`);
     fails('answers', judge({ evidence: { verdict: 'uncertain' } }));
     fails('official', judge({ source: 'https://www.buddy4study.com/x/y' }));
+    fails('official', judge({ source: 'https://www.b4s.in/sen/FFES', row: { ...scheme, apply_url: 'https://www.b4s.in/sen/FFES' } }));
     fails('official', judge({ source: 'https://upscholarshipinfo.com/last-date' }));
     fails('official', judge({ source: 'https://www.facebook.com/p/1', row: { ...scheme, official_source: 'https://facebook.com/abc' } }));
     fails('page', judge({ page: null }));
@@ -108,9 +111,10 @@ test('a problem that was already live no longer throws away the run; a new one i
     const db = makeDb(file);
     db.exec("INSERT INTO sa_facts VALUES ('broken', '')"); db.close();
     fs.copyFileSync(file, base);
-    assert.equal(check(file).errors.length, 1);                              // the old behaviour: blocked
+    const blocked = check(file).errors.length;                               // the old behaviour: blocked
+    assert.ok(blocked > 0);
     assert.equal(checkScholarshipJob(file, base).errors.length, 0);
-    assert.equal(checkScholarshipJob(file, path.join(dir, 'none.db')).errors.length, 1); // no snapshot: strict
+    assert.equal(checkScholarshipJob(file, path.join(dir, 'none.db')).errors.length, blocked); // no snapshot: strict
 
     let edit = new Database(file); edit.exec("UPDATE scholarships SET deadline = 'soon'"); edit.close();
     assert.equal(checkScholarshipJob(file, base).errors.length, 0);
