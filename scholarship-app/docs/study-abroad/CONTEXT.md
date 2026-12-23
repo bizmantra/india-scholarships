@@ -2,6 +2,8 @@
 
 One job: author, update, and verify Study Abroad content (`app/study-abroad/`, `sa_*` tables) and proposal JSONs.
 
+Launching a whole country? Start at [country-launch](../../plans/country-launch/CONTEXT.md); it sends you here for drafting.
+
 ## Inputs
 - Working (this run): task-specific research notes or proposal JSON (e.g. `../../plans/uk-research/...`)
 - Reference (every run): `CONTENT_RULES.md`
