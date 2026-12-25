@@ -10,6 +10,7 @@ import { getNewsForScholarship } from '@/lib/news';
 import { getPillarForScholarship } from '@/lib/pillars';
 import { getPortalGuideForScholarship } from '@/lib/portalsData';
 import { SCHOLARSHIP_SEARCH_ALIASES } from '@/lib/constants';
+import { getApplyIntro } from '@/lib/apply-intro';
 import { latestDate, scholarshipLastModified } from '@/lib/sitemap-dates';
 import { getCanonicalSlugForLevel, getCanonicalSlugForIncome, getCanonicalSlugForCategory, slugify, getScholarshipTypeRoute, sanitizeApplyUrl, formatDeadlineDate, deadlineDisplay } from '@/lib/utils';
 import {
@@ -341,6 +342,8 @@ export default async function ScholarshipDetail({ params }: { params: Promise<{ 
         }
         return val;
     };
+
+    const applyIntro = getApplyIntro(scholarship.application_mode, scholarship.step_guide);
 
     // FAQPage schema
     let faqSchema = null;
@@ -804,9 +807,9 @@ export default async function ScholarshipDetail({ params }: { params: Promise<{ 
 
                         {/* How to Apply — numbered steps */}
                         <section id="apply-online" className="scroll-mt-24">
-                            <h2 className="text-2xl font-bold text-slate-900 mb-4 pb-3 border-b border-gray-100 font-heading">How to Apply Online</h2>
+                            <h2 className="text-2xl font-bold text-slate-900 mb-4 pb-3 border-b border-gray-100 font-heading">{applyIntro.heading}</h2>
                             <p className="text-base text-gray-600 mb-4">
-                                Applications are submitted online via <strong className="font-bold text-gray-900">{scholarship.application_mode || 'the official portal'}</strong>. Complete eKYC, upload scanned documents, and submit before the closing date.
+                                {applyIntro.text}
                             </p>
                             <FormattedText text={scholarship.step_guide} type="steps" />
                         </section>

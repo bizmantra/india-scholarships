@@ -23,6 +23,9 @@ Last updated: 2026-11-03. Merges #74-#101 since Oct 13 are not itemised below ye
 
 ## Merged to main
 
+**Dec 25**
+- Scholarship pages: the line above the application steps no longer says "submitted online via Online" or asks everyone for eKYC. Its wording now comes from `lib/apply-intro.ts`. `application_mode` is not reliable: all 19 "Form-only" schemes use online portals.
+
 **Dec 23**
 - Merging duplicate scholarships: add the old slug to `mappings` in `next.config.ts`, then set the old row's `status` to `Inactive` (do not delete it). List pages, search and the sitemap now show only `Active` rows. First use: the two Amazon Future Engineer pages.
 - Trust fixes: scholarship pages give Google their real published and updated dates (was the page-load time); the closed message no longer names a fixed cycle or says the next one "opens soon"; fixed "Verified for 2026-27" labels removed; About page no longer claims 1,000+ schemes or 100% human verified; new `/contact` page. Do not hard-code a cycle year or a "verified" label again.
