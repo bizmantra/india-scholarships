@@ -15,7 +15,7 @@
 const fs = require('fs');
 const path = require('path');
 const { isSpecificSource } = require('./research');
-const { sourceTier, isSecondaryTier, hostOf } = require('./source-tiers');
+const { sourceTier, splitUrls, isSecondaryTier, hostOf } = require('./source-tiers');
 
 const MAX_PAGES = 8;
 const MAX_HINTS = 5;
@@ -41,10 +41,6 @@ function readPages(row, column = 'source_pages') {
     } catch {
         return [];
     }
-}
-
-function splitUrls(value) {
-    return clean(value).split(/[\s,]+/).filter(u => /^https?:\/\//.test(u));
 }
 
 /**

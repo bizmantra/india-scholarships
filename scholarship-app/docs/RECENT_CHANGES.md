@@ -24,6 +24,7 @@ Last updated: 2026-11-03. Merges #74-#101 since Oct 13 are not itemised below ye
 ## Merged to main
 
 **Dec 25**
+- Links: when a record holds several addresses joined by commas, the site now opens the first usable one, and research grades each address separately (`splitUrls`, `bestUrl` in `scripts/lib/source-tiers.js`). Google search redirects are never shown or saved. New scholarships are published with one address per link.
 - Scholarship pages: the line above the application steps no longer says "submitted online via Online" or asks everyone for eKYC. Its wording now comes from `lib/apply-intro.ts`. `application_mode` is not reliable: all 19 "Form-only" schemes use online portals.
 
 **Dec 23**

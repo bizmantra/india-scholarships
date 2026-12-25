@@ -11,7 +11,7 @@
  *   'none'       neither answer found a value (nothing is proposed)
  */
 const { spawnSync } = require('child_process');
-const { sourceTier, isSecondaryTier, TIER_RANK } = require('./source-tiers');
+const { sourceTier, splitUrls, bestUrl, isSecondaryTier, TIER_RANK } = require('./source-tiers');
 const { scoreEvidence } = require('./evidence');
 const RUNS = 2;
 const MODEL = process.env.RESEARCH_MODEL || 'gemini-2.5-flash';
@@ -165,7 +165,11 @@ Provide ONLY the raw JSON object.`;
     const facts = {};
     for (const name of names) {
         const got = answers.map(a => a?.[name]).filter(x => x && clean(x.value) && clean(x.value) !== '0');
-        for (const g of got) g.source_url = await realUrl(g.source_url);
+        for (const g of got) {
+            // An answer can join several addresses: follow each, then keep the most trustworthy one
+            const urls = await Promise.all(splitUrls(g.source_url).map(realUrl));
+            g.source_url = bestUrl(urls.join(' ')) || clean(g.source_url);
+        }
         if (got.length === 0) { facts[name] = { value: '', verdict: 'none' }; continue; }
         const [a, b] = got;
         const same = got.length === RUNS && (fields[name].compare || ((x, y) => squash(x) === squash(y)))(a.value, b.value);
