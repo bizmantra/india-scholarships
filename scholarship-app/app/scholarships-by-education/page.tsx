@@ -6,8 +6,8 @@ import Footer from '@/app/components/Footer';
 import { GraduationCap, Sparkles, ArrowRight, BookOpen, Laptop, Stethoscope, Briefcase, Trophy, Globe } from 'lucide-react';
 
 export const metadata = {
-    title: 'Scholarships by Education Level 2026 - School, UG, PG, Diploma, PhD | IndiaScholarships',
-    description: 'Find scholarships by academic qualification stage. Browse Pre-Matric school, Post-Matric 11-12, Diploma, Engineering, Medical, Masters, and PhD grants.',
+    title: 'Scholarships by Education Level (2026) | IndiaScholarships',
+    description: 'Find scholarships by academic stage: Pre-Matric school, Post-Matric Class 11-12, Diploma, UG, PG, Engineering, Medical, and PhD fellowships.',
     alternates: {
         canonical: 'https://www.indiascholarships.in/scholarships-by-education',
     }
@@ -109,6 +109,22 @@ export default async function ScholarshipsByEducationPage() {
                         );
                     })}
                 </div>
+
+                {/* Plain-language guidance for choosing by stage */}
+                <section className="bg-blue-50/40 rounded-3xl p-8 border border-blue-100 mb-12">
+                    <h2 className="text-xl font-bold text-gray-900 mb-3 font-serif">How Education-Level Scholarships Work in India</h2>
+                    <p className="text-sm text-gray-700 leading-relaxed mb-3">
+                        Indian scholarship schemes are grouped by your current class or degree rather than your final career goal. Pre-Matric schemes cover Classes 1 to 10 (most major central and state grants begin in Class 9). Post-Matric schemes cover Classes 11 and 12, polytechnic diplomas, ITI certificates, undergraduate degrees, postgraduate programmes, and doctoral fellowships.
+                    </p>
+                    <p className="text-sm text-gray-700 leading-relaxed mb-4">
+                        Before applying, confirm that your institution is registered on the official portal (such as the National Scholarship Portal or your state scholarship portal) and keep your latest marksheet, Aadhaar-seeded bank account, and current-year income certificate ready.
+                    </p>
+                    <div className="flex flex-wrap gap-3 text-xs font-bold">
+                        <Link href="/guides/nsp-national-scholarship-portal-guide" className="text-google-blue hover:underline">Read the NSP Guide →</Link>
+                        <Link href="/guides/state-scholarships-how-they-work-guide" className="text-google-blue hover:underline">How State Scholarships Work →</Link>
+                        <Link href="/tools" className="text-google-blue hover:underline">Free Eligibility Tools →</Link>
+                    </div>
+                </section>
 
             </main>
 

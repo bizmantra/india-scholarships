@@ -5,8 +5,8 @@ import Footer from '@/app/components/Footer';
 import { Sparkles, IndianRupee, FileCheck, CheckCircle2, ArrowRight, ShieldCheck, HelpCircle } from 'lucide-react';
 
 export const metadata = {
-    title: 'Scholarships by Income Limit 2026 - EWS, BPL & Income Caps | IndiaScholarships',
-    description: 'Browse scholarships by annual family income limits. Find EWS schemes (< ₹1L, ₹2.5L, ₹6L, and Merit No Income Bar) with income certificate guidelines.',
+    title: 'Scholarships by Income Limit (2026) | IndiaScholarships',
+    description: 'Browse scholarships by annual family income limit: EWS, BPL, ₹1L–₹8L caps, and merit schemes with no income bar, plus certificate guidelines.',
     alternates: {
         canonical: 'https://www.indiascholarships.in/scholarships-by-income',
     }
@@ -94,6 +94,13 @@ export default async function ScholarshipsByIncomePage() {
                             <span className="font-bold text-gray-900 block mb-1">👨‍👩‍👧 Family Definition</span>
                             Includes gross annual income from all sources (salaries, agriculture, business, profession) of parents/guardian for the preceding financial year.
                         </div>
+                    </div>
+                    <p className="text-xs text-gray-700 leading-relaxed mt-5">
+                        If your family income falls just above one scheme&apos;s threshold, check merit-based and corporate CSR scholarships listed under higher income brackets or &ldquo;No Income Bar&rdquo;. Always verify the exact income cap on the official scheme notification before submitting your application, as central and state limits can differ.
+                    </p>
+                    <div className="flex flex-wrap gap-3 text-xs font-bold mt-3">
+                        <Link href="/guides/documents" className="text-google-blue hover:underline">Document Checklist →</Link>
+                        <Link href="/guides/state-scholarships-how-they-work-guide" className="text-google-blue hover:underline">How State Scholarships Work →</Link>
                     </div>
                 </div>
 

@@ -18,8 +18,8 @@ const inText = LAUNCHED_COUNTRIES.length > 1
     : the(names[0]);
 
 export const metadata: Metadata = {
-    title: pageTitle(`Study Abroad for Indian Students: ${inTitle} Costs, Universities, Visas`),
-    description: `Plan a Master's in ${inText} without agency fees or sign-ups: university costs, program comparisons, scholarships, loans, visa guides and free calculators.`,
+    title: pageTitle(`Study Abroad: ${inTitle} (2026)`),
+    description: `Plan a Master's in ${inText} with no agency fees: tuition costs, scholarships, loans, visa guides, and free calculators.`,
     alternates: { canonical: `${SITE}/study-abroad` },
 };
 

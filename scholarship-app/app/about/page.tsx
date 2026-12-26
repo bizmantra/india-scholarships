@@ -129,6 +129,22 @@ export default function AboutPage() {
                     </div>
                 </section>
 
+                {/* Editorial Standards & Sources */}
+                <section className="mb-16 bg-gray-50 rounded-3xl p-8 md:p-10 border border-gray-100">
+                    <h2 className="text-2xl font-extrabold text-gray-900 mb-4 tracking-tight">
+                        Editorial Methodology & Official Sources
+                    </h2>
+                    <p className="text-sm text-gray-700 leading-relaxed mb-3">
+                        Every scholarship listing and guide published on IndiaScholarships is checked against official government portals (such as the National Scholarship Portal, state scholarship departments, ministries, and AICTE/UGC notifications) or official corporate CSR websites before publication.
+                    </p>
+                    <p className="text-sm text-gray-700 leading-relaxed mb-3">
+                        Dates that are not yet announced for the current cycle are explicitly labelled as <strong>expected</strong>, <strong>rolling</strong>, or <strong>check portal</strong> rather than guessed. Because eligibility thresholds, income caps, and deadlines can change without notice, every listing links directly to the official application page so students can confirm details before applying.
+                    </p>
+                    <p className="text-sm text-gray-700 leading-relaxed">
+                        IndiaScholarships is free to read, requires no account or phone number to use its tools, and is maintained by the <strong>IndiaScholarships Editorial Team</strong>.
+                    </p>
+                </section>
+
                 {/* Contact CTA Section */}
                 <div className="bg-blue-600 rounded-[2.5rem] p-10 text-white text-center">
                     <h2 className="text-3xl font-extrabold mb-4 tracking-tight">Have questions or feedback?</h2>
