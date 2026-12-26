@@ -10,8 +10,8 @@ export const revalidate = 86400;
 
 export async function generateMetadata(): Promise<Metadata> {
     return {
-        title: pageTitle('UK Student Visa Proof of Funds Calculator in INR'),
-        description: 'Calculate the exact GBP and INR funds required for a UK Student visa, including London vs outside London living costs, 9-month cap, 28-day rule, and IHS.',
+        title: pageTitle('UK Student Visa Cost & Proof of Funds Calculator in INR'),
+        description: 'UK student visa cost in INR: work out the proof of funds to show, London vs outside London living money, the 9-month cap, the 28-day rule and the health surcharge (IHS).',
         alternates: { canonical: `${SITE}/study-abroad/tools/uk-funds-calculator` },
     };
 }

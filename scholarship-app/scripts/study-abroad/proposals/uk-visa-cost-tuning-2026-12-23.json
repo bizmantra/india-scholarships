@@ -1,0 +1,41 @@
+{
+  "agent": "content-editor",
+  "notes": "UK visa cost tuning for the query 'uk student visa cost' / 'cost of student visa uk' (DataForSEO, Dec 2026). Adds a cost-first H2 and table to the live UK visa guide, retitles it, and replaces its FAQ: removes a stray English-level sentence that had been merged into the fee answer. No fee, rate or date changed: £558, £776 a year (£1,164 for a 12-month course, ST 25.3), £1,203 / £1,570 a month for 9 months are the figures already on the live page; gov.uk Student visa, money and healthcare surcharge pages re-read 2026-12-23. £1,722 is £558 + £1,164. Check with check-draft-numbers against plans/uk-research/uk-visa-cost-tuning-2026-12-23.md.",
+  "changes": [
+    {
+      "table": "sa_guides",
+      "key": "uk-student-visa-guide",
+      "source": "https://www.gov.uk/student-visa",
+      "fields": {
+        "title": "UK Student Visa Cost for Indian Students: Fees, Documents, Money Proof",
+        "summary": "What a UK Student visa costs from India: the £558 fee, the £1,164 health surcharge for a 12-month course, living money to show, documents and the Graduate visa.",
+        "seo_title": "UK Student Visa Cost from India: £558 Fee + £1,164 IHS",
+        "meta_description": "UK student visa cost for Indian students: £558 visa fee, £1,164 health surcharge for a 12-month course, living money to show and documents. Checked 2026.",
+        "body_md": "## How much does a UK student visa cost?\n\nFor a 12-month master's, the fees you pay the UK government are **£1,722**: the **£558** visa fee plus the **£1,164** health surcharge. You must also show living money, but you do not spend it.\n\n| Cost | Amount | What it is |\n|---|---|---|\n| **Visa fee** | **£558** | Paid when you apply from outside the UK. |\n| **Immigration Health Surcharge** (a fee that covers your use of the UK health service, the NHS) | **£776 for each year** of your visa. For a 12-month course the visa runs about 17 months, so **£1,164** (the yearly £776 plus half of it, £388). | Paid when you apply. |\n| **Living money to show** | **£1,203 a month** outside London or **£1,570 a month** in London, for up to **9 months** | Held in your account for **28 days in a row**. Not a fee. |\n| **First-year course fee to show** | The amount on your CAS | Also held in your account. Not a fee. |\n\nDecision time: usually **3 weeks** if you apply from outside the UK. To turn these amounts into rupees, use our [UK visa proof of funds calculator](/study-abroad/tools/uk-funds-calculator).\n\n## When to apply\n\nApply after your university gives you a **Confirmation of Acceptance for Studies (CAS)**. A CAS is a reference number that proves the university will teach you. It also shows the course fee you must be able to pay for the first year.\n\nFrom outside the UK, you can apply up to **6 months** before your course starts. From inside the UK, the earliest is **3 months** before.\n\n## Documents you need\n\n- Your **CAS reference number** from the university.\n- Your valid **passport**.\n- **Proof of your money** (see the next section).\n- **Proof of English.** For degree study the level is **CEFR B2**. Your university can check your English itself, as long as the result is equal to B2.\n- **TB test result.** You need one if you will stay 6 months or more and have lived in a listed country for 6 months or more. India is on the list. Take the test at a Home Office approved clinic.\n\n## How much money do you need to show for a UK student visa?\n\nYou need enough money to pay for your course for **1 academic year** (up to 9 months). The amount is on your CAS.\n\nYou also need living money, shown separately:\n\n| Where you study | Living money per month | For up to 9 months |\n|---|---|---|\n| Outside London | **£1,203** | **£10,827** |\n| London | **£1,570** | **£14,130** |\n\nThe money must stay in your account for **28 days in a row**. This is money you must show, not what you will spend.\n\n## How to apply and pay the UK student visa fee\n\n1. Get your **CAS** from your university.\n2. Check that your money meets the rule above.\n3. Apply online and pay the **£558** visa fee and the health surcharge (**£776 for each year** of your visa).\n4. Prove your identity as part of the application.\n5. Wait for a decision. It usually takes **3 weeks** from outside the UK and **8 weeks** from inside the UK.\n\n## After you finish your degree\n\nThe **Graduate visa** lets you stay in the UK after your degree. If you apply on or before **31 December 2026** it lasts **2 years**. If you apply on or after **1 January 2027** it lasts **18 months**. The fee is **£937**, plus a health surcharge that is usually **£1,035 a year**.\n\n## Sources\n\nOfficial pages, checked on 1 and 2 November 2026: [Student visa](https://www.gov.uk/student-visa), [Money you need](https://www.gov.uk/student-visa/money), [Knowledge of English](https://www.gov.uk/student-visa/knowledge-of-english), [Apply](https://www.gov.uk/student-visa/apply), [TB test](https://www.gov.uk/tb-test-visa/who-needs-a-tb-test), [Graduate visa](https://www.gov.uk/graduate-visa), [Healthcare surcharge](https://www.gov.uk/healthcare-immigration-application/how-much-pay).",
+        "faq_json": [
+          {
+            "q": "How much does a UK student visa cost?",
+            "a": "The Student visa fee is £558 to apply from outside the UK. You also pay the Immigration Health Surcharge: £776 for each year of your visa. For a 12-month course the visa runs about 17 months, so the surcharge is £1,164. Together that is £1,722 in fees, before the living money you must show."
+          },
+          {
+            "q": "What is the UK student visa fee and health surcharge?",
+            "a": "The visa fee is £558. The Immigration Health Surcharge is £776 for each year of your visa. For a 12-month course the visa runs about 17 months, so the surcharge is £1,164 (the yearly £776 plus half of it, £388)."
+          },
+          {
+            "q": "How much money do I need for a UK student visa?",
+            "a": "You need your first-year course fee plus £1,203 a month outside London or £1,570 a month in London, for up to 9 months. Keep it in your account for 28 days in a row."
+          },
+          {
+            "q": "How long is the UK Graduate visa?",
+            "a": "It lasts 2 years if you apply on or before 31 December 2026 and 18 months if you apply on or after 1 January 2027."
+          },
+          {
+            "q": "Does India need a TB test for the UK?",
+            "a": "Yes, if you will stay 6 months or more and have lived in a listed country for 6 months or more. India is on the list. Use a Home Office approved clinic."
+          }
+        ],
+        "checked_at": "2026-12-23"
+      }
+    }
+  ]
+}
