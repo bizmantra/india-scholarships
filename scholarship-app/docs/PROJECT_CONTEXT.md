@@ -18,7 +18,7 @@ Last reviewed: 2026-10-31. Facts below carry a date where they can go stale; che
 
 | Assistant | Role | Does not |
 |---|---|---|
-| Claude | Plans and builds features, fixes bugs, opens PRs | Merge PRs (the owner does) |
+| Claude | Plans and builds features, fixes bugs, opens PRs; may merge ready PRs when the owner asks | Merge PRs without the owner's go-ahead, or merge draft/failing/conflicting PRs |
 | Codex | Brainstorming, independent second pass, fact-checking | Build features |
 | Antigravity (`agy`) | Content or research from a plan file in `plans/` only | Build features. The owner has said it will not. |
 | Hermes bots | Propose changes through the bridge, with human approval | Approve high-risk items, change dates or amounts without a source and quote, run on production |
@@ -32,7 +32,7 @@ Content drafted by one AI is checked by another or by a human before it ships. A
 3. One PR per change, off `main`. No stacked PRs: they merge into their base branch, not `main`, and have gone wrong here.
 4. Test on staging first (merge the branch into `staging`, check the Vercel preview, which uses the staging database). Only then ask the owner to merge to `main`, which is the live site and the production agents.
 5. New scheduled workflows ship with the schedule off; a follow-up PR switches it on after the staging test.
-6. Assistants cannot run `gh pr merge`. Give the owner the exact command.
+6. **Merging (updated 2026-12-26):** Assistants may run `gh pr merge` when the owner explicitly asks in the current chat, provided the PR is not a draft, has no merge conflicts, and all required checks are green. Otherwise, give the owner the exact command. Never merge a draft, conflicting, or failing PR without explicit approval of those issues.
 7. When you merge a feature, add one line to `RECENT_CHANGES.md`.
 8. **Clean up after merge.** When the owner says a PR is merged, remove that worktree and its local branch (`git worktree remove <path>` without `--force`, then `git branch -D <branch>`). Remove only if the PR shows MERGED on GitHub, the folder has no uncommitted changes, and nothing is unpushed; otherwise ask. Leave the remote branch alone. Worktrees piled up to 73 before the first cleanup on 2026-11-20.
 
