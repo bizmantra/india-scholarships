@@ -29,6 +29,20 @@ function hostOf(url) {
     try { return new URL(String(url).trim()).hostname.replace(/^www\./, '').toLowerCase(); } catch { return ''; }
 }
 
+// Every web address in a text field. Research answers sometimes join several with commas, which would
+// otherwise be graded by the first one alone. Splits only before "http", so commas inside an address are kept.
+function splitUrls(value) {
+    return String(value ?? '').split(/(?:[\s,;]|%20)+(?=https?:\/)/)
+        .map(u => u.trim().replace(/^(https?:)\/(?!\/)/, '$1//').split(/\s/)[0].replace(/[,;]+$/, ''))
+        .filter(u => /^https?:\/\//.test(u));
+}
+
+// The most trustworthy address in a text field, or '' when none can be a source
+function bestUrl(value) {
+    return splitUrls(value).filter(u => sourceTier(u) !== 'invalid')
+        .sort((a, b) => TIER_RANK[sourceTier(a)] - TIER_RANK[sourceTier(b)])[0] || '';
+}
+
 function sourceTier(url) {
     const host = hostOf(url);
     if (!host || onList(host, NOT_SOURCES)) return 'invalid';
@@ -45,4 +59,12 @@ const isSecondaryTier = tier => ['platform', 'aggregator', 'news'].includes(tier
 // Best first: used to prefer the more trustworthy of two answers
 const TIER_RANK = { official: 0, provider: 1, platform: 2, aggregator: 3, news: 4, coaching: 5, invalid: 6 };
 
-module.exports = { sourceTier, isSecondaryTier, hostOf, TIER_RANK, COACHING, PLATFORMS, AGGREGATORS, NEWS };
+// The two links of a new record, one address each: never a joined list or a Google search redirect.
+// Values with no web address in them (such as a bare "scholarships.gov.in") are left alone.
+function cleanLinks({ apply_url, official_source }) {
+    const one = (value, pick) => (/https?:\//.test(value ?? '') ? pick(value) || null : value ?? null);
+    const official = one(official_source, bestUrl);
+    return { official_source: official, apply_url: one(apply_url, v => splitUrls(v).find(u => sourceTier(u) !== 'invalid')) || official };
+}
+
+module.exports = { sourceTier, splitUrls, bestUrl, cleanLinks, isSecondaryTier, hostOf, TIER_RANK, COACHING, PLATFORMS, AGGREGATORS, NEWS };

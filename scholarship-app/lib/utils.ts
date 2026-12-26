@@ -192,17 +192,20 @@ export function getCanonicalSlugForCategory(category: any): string {
 }
 
 /**
- * Extracts a valid HTTP/HTTPS URL from a messy/descriptive apply url field.
+ * Extracts one valid HTTP/HTTPS URL from a messy/descriptive apply url field.
+ * Some records hold several addresses joined by commas or semicolons: the first usable one wins,
+ * and Google search redirects are skipped because they expire.
  * Returns null if no valid URL is found.
- */export function sanitizeApplyUrl(urlStr: string | null | undefined): string | null {
+ */
+export function sanitizeApplyUrl(urlStr: string | null | undefined): string | null {
     if (!urlStr) return null;
     const trimmed = urlStr.trim();
-    if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
-        return trimmed;
-    }
-    const match = trimmed.match(/https?:\/\/[^\s\)]+/);
-    if (match) return match[0];
-    
+    const urls = trimmed
+        .split(/(?:[\s,;]|%20)+(?=https?:\/\/)/)
+        .map(part => part.match(/https?:\/\/(?:\([^\s)]*\)|[^\s)])+/)?.[0].replace(/[,;]+$/, ''))
+        .filter((url): url is string => Boolean(url));
+    if (urls.length > 0) return urls.find(url => !url.includes('/grounding-api-redirect/')) ?? null;
+
     // Fallback: If it looks like a domain name (contains . and no spaces), prepend https://
     if (trimmed.includes('.') && !trimmed.includes(' ') && trimmed.length > 3) {
         return `https://${trimmed}`;

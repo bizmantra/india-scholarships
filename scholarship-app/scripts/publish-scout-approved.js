@@ -14,6 +14,7 @@ const fs = require('fs');
 const path = require('path');
 const Database = require('better-sqlite3');
 const inbox = require('./lib/agent-inbox');
+const { cleanLinks } = require('./lib/source-tiers');
 
 const dryRun = process.argv.includes('--dry-run');
 const AGENT = 'scout-publisher';
@@ -45,6 +46,7 @@ function toRow(candidate) {
         created_at: now,
         ...candidate,
     };
+    Object.assign(row, cleanLinks(row));
     const out = {};
     for (const col of COLUMNS) {
         const value = row[col];
