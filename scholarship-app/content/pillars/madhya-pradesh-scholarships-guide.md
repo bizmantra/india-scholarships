@@ -23,6 +23,7 @@ hubLinks:
   - label: "All OBC Scholarships"
     href: "/scholarships-for/obc"
 relatedArticleSlugs:
+  - "mptaas-portal-profile-registration-guide"
   - "mp-taas-scholarship-portal-guide"
 takeaways:
   - "Madhya Pradesh splits its scholarships across three different websites: MPTAAS (caste-based), MMVY (merit-based), and the main state scholarship portal (welfare schemes)."
@@ -84,3 +85,5 @@ Most schemes on this list are yearly applications tied to your current class or 
 3. **If you are a girl student from a rural area**, check Gaon Ki Beti Yojana on the state scholarship portal.
 4. **If you don't fit any of the above**, browse the other schemes on scholarshipportal.mp.nic.in — several are open to General category students.
 5. **Get your Samagra ID ready** before you start any application — most MP forms ask for it alongside Aadhaar.
+
+Need help with your beneficiary profile? Read the [MPTAAS portal registration guide](/guides/mptaas-portal-profile-registration-guide).

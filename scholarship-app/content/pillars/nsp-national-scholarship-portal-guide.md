@@ -22,6 +22,7 @@ hubLinks:
     href: "/pillars/sc-st-scholarships-india-guide"
 relatedArticleSlugs:
   - "nsp-otr-face-auth-otp-errors-fix"
+  - "pfms-scholarship-payment-status-tracking-guide"
 takeaways:
   - "NSP is not one scholarship — it's a shared application portal for over a hundred central government and UGC/AICTE scholarships, plus some state schemes."
   - "You register once on NSP (called OTR — One-Time Registration), and the portal then matches you to schemes you're eligible for based on your profile."
@@ -91,6 +92,8 @@ Two issues account for most of the confusion:
 
 1. **Bank account not Aadhaar-seeded.** NSP pays scholarship money through the NPCI mapper system, which requires your bank account to be linked to your Aadhaar as the active DBT (Direct Benefit Transfer) account. If it isn't, your application can be fully approved and still show no payment.
 2. **Stuck at Institute verification.** After you submit, your Institute Nodal Officer (INO) — a designated staff member at your school or college — has to verify your application before it moves forward. If your status shows "Pending at Institute" for a long time, the delay is on your institution, not a portal error. Contact your INO directly.
+
+For help checking a disbursement and resolving bank mapping issues, read the [PFMS scholarship payment status guide](/guides/pfms-scholarship-payment-status-tracking-guide).
 
 ## Step-by-step: how to actually use NSP
 
