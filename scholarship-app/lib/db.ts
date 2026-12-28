@@ -568,6 +568,7 @@ export async function getRelatedScholarships(currentId: string, limit: number = 
         SELECT * FROM scholarships 
         WHERE id != ? 
         AND status = 'Active'
+        AND slug != 'khelo-india-sports-scholarship-scheme'
         AND (${placeholders})
         AND (
             always_open = 1
@@ -601,7 +602,8 @@ export async function getRelatedScholarships(currentId: string, limit: number = 
             SELECT * FROM scholarships
             WHERE id NOT IN (${placeholdersExclude})
             AND status = 'Active'
-            AND (
+            AND slug != 'khelo-india-sports-scholarship-scheme'
+        AND (
                 always_open = 1
                 OR deadline IS NULL 
                 OR deadline = '' 
@@ -987,6 +989,7 @@ export async function getRecentlyAddedScholarships(limit: number = 6) {
         sql: `
             SELECT * FROM scholarships 
             WHERE status = 'Active' 
+            AND slug != 'khelo-india-sports-scholarship-scheme'
             AND (always_open = 1 OR deadline IS NULL OR deadline = '' OR deadline = 'NA' OR deadline = 'Not specified' OR deadline = 'Open Year-Round' OR deadline = 'Rolling' OR deadline = 'Open Now' OR deadline >= date('now'))
             ORDER BY created_at DESC, last_verified DESC, id DESC
             LIMIT ?
@@ -1005,6 +1008,7 @@ export async function getClosingSoonScholarships(limit: number = 6) {
         sql: `
             SELECT * FROM scholarships
             WHERE status = 'Active'
+            AND slug != 'khelo-india-sports-scholarship-scheme'
             ${confirmedOnly}
             AND (LOWER(scholarship_scope) IS NOT 'international')
             AND (always_open IS NULL OR always_open = 0)
@@ -1030,6 +1034,7 @@ export async function getTrendingScholarships(limit: number = 6) {
         sql: `
             SELECT * FROM scholarships
             WHERE status = 'Active'
+            AND slug != 'khelo-india-sports-scholarship-scheme'
             AND (LOWER(scholarship_scope) IS NOT 'international')
             AND (always_open = 1 OR deadline IS NULL OR deadline = '' OR deadline = 'NA' OR deadline = 'Not specified' OR deadline = 'Open Year-Round' OR deadline = 'Rolling' OR deadline = 'Open Now' OR deadline >= date('now'))
             ORDER BY priority_score DESC, is_popular DESC, id DESC

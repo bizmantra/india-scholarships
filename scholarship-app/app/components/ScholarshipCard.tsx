@@ -34,6 +34,7 @@ export default function ScholarshipCard({ scholarship, viewMode = 'grid' }: Scho
     // Calculate status badges — rounded-full pills, soft bg + solid text (matches
     // the "Applications Open" badge in the Figma mockup)
     const getStatusBadge = () => {
+        if (scholarship.slug === 'khelo-india-sports-scholarship-scheme') return { text: 'Talent scouting', color: 'text-slate-600 bg-slate-100' };
         if (!scholarship.deadline) return null;
 
         const deadlineDate = !isNaN(new Date(scholarship.deadline).getTime())
@@ -101,6 +102,7 @@ export default function ScholarshipCard({ scholarship, viewMode = 'grid' }: Scho
 
     // An estimated date reads "Expected ~31 Oct 2026", never as a deadline
     const deadlineText = () => {
+        if (scholarship.slug === 'khelo-india-sports-scholarship-scheme') return 'No direct application';
         if (scholarship.deadline_status === 'expected' && scholarship.deadline_expected) {
             const date = new Date(`${scholarship.deadline_expected}T00:00:00Z`);
             if (!isNaN(date.getTime())) {

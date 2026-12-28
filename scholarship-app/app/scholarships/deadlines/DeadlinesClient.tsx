@@ -26,7 +26,7 @@ export default function DeadlinesClient({ scholarships }: DeadlinesClientProps) 
 
     // Process all scholarships to add countdown/dates metadata
     const processedScholarships = useMemo(() => {
-        return scholarships.map(s => {
+        return scholarships.filter(s => s.slug !== 'khelo-india-sports-scholarship-scheme').map(s => {
             const isRollingOrOpen = s.deadline && (s.deadline.toLowerCase() === 'open now' || s.deadline.toLowerCase() === 'rolling');
             const dateObj = s.deadline && s.deadline !== 'NA' && s.deadline !== 'Not specified' && !isRollingOrOpen ? new Date(s.deadline) : null;
             const isValidDate = dateObj && !isNaN(dateObj.getTime());

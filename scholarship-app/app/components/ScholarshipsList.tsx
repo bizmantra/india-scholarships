@@ -136,7 +136,9 @@ export default function ScholarshipsList({
             const isExpired = !!(isValidDate && dateObj! < today);
             const daysLeft = isValidDate ? Math.ceil((dateObj!.getTime() - today.getTime()) / (1000 * 60 * 60 * 24)) : null;
 
-            if (selectedDeadlineStatus === 'Closing Soon' || selectedDeadlineStatus === 'ClosingSoon') {
+            if (s.slug === 'khelo-india-sports-scholarship-scheme') {
+                matchesDeadline = selectedDeadlineStatus === 'All';
+            } else if (selectedDeadlineStatus === 'Closing Soon' || selectedDeadlineStatus === 'ClosingSoon') {
                 matchesDeadline = isValidDate && daysLeft !== null && daysLeft >= 0 && daysLeft <= 15;
             } else if (selectedDeadlineStatus === 'Expired') {
                 matchesDeadline = isExpired;

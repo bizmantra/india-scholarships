@@ -162,10 +162,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const deadlineDate = scholarship.deadline && !isNaN(new Date(scholarship.deadline).getTime()) ? new Date(scholarship.deadline) : null;
     const isAlwaysOpen = scholarship.always_open === 1;
     const isDeadlinePassed = isAlwaysOpen ? false : (deadlineDate ? deadlineDate < today : false);
+    const isScoutSelected = slug === 'khelo-india-sports-scholarship-scheme';
     const statusLabel = isDeadlinePassed ? 'Closed' : 'Open';
 
     // Specific brand overrides for June & July high-opportunity keywords
-    if (TITLE_OVERRIDES[slug]) {
+    if (isScoutSelected) {
+        seoTitle = `${cleanTitle}: Talent Scouting & Selection`;
+    } else if (TITLE_OVERRIDES[slug]) {
         seoTitle = TITLE_OVERRIDES[slug].replace('{year}', String(year));
     } else if (slug === 'pm-yashasvi-scholarship') {
         // "YASASVI" is the official spelling; many students search "Yashasvi", so the title carries both.
@@ -289,8 +292,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
             }
         },
         openGraph: {
-            title: `${scholarship.title} – ${isDeadlinePassed ? 'Details & Eligibility' : 'Application Open'} (${year})`,
-            description: isDeadlinePassed ? `Check ${scholarship.title} details, eligibility, benefits, and expected dates for the next cycle.` : `Apply for ${scholarship.title}. Amount: ₹${scholarship.amount_annual > 0 ? scholarship.amount_annual : 'Variable'}/year. ${scholarship.level} students in ${scholarship.state || 'India'}.`,
+            title: `${scholarship.title} – ${isScoutSelected ? 'Talent Scouting & Selection' : isDeadlinePassed ? 'Details & Eligibility' : 'Application Open'} (${year})`,
+            description: isScoutSelected ? 'Selection through talent scouting; no direct application.' : isDeadlinePassed ? `Check ${scholarship.title} details, eligibility, benefits, and expected dates for the next cycle.` : `Apply for ${scholarship.title}. Amount: ₹${scholarship.amount_annual > 0 ? scholarship.amount_annual : 'Variable'}/year. ${scholarship.level} students in ${scholarship.state || 'India'}.`,
             url: `https://www.indiascholarships.in/scholarships/${scholarship.slug}`,
             type: 'article',
             siteName: 'IndiaScholarships',
@@ -298,7 +301,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         twitter: {
             card: 'summary_large_image',
             title: `${scholarship.title}`,
-            description: `Check eligibility and apply for ${scholarship.title}.`,
+            description: isScoutSelected ? 'See official talent scouting and selection guidance.' : `Check eligibility and apply for ${scholarship.title}.`,
         }
     };
 
@@ -314,7 +317,8 @@ export default async function ScholarshipDetail({ params }: { params: Promise<{ 
 
     // Try each field in turn: a few records have a sentence in apply_url, which must not
     // hide a valid official_source (that left those pages without an Apply button).
-    const cleanApplyUrl = sanitizeApplyUrl(scholarship.apply_url) || sanitizeApplyUrl(scholarship.official_source);
+    const isScoutSelected = slug === 'khelo-india-sports-scholarship-scheme';
+    const cleanApplyUrl = isScoutSelected ? 'https://dashboard.kheloindia.gov.in/public/front/assets/become_kia/How%20to%20become%20a%20Khelo%20India%20Athlete.pdf' : sanitizeApplyUrl(scholarship.apply_url) || sanitizeApplyUrl(scholarship.official_source);
     const cleanOfficialSource = sanitizeApplyUrl(scholarship.official_source) || sanitizeApplyUrl(scholarship.apply_url);
 
     const relatedScholarships = await getRelatedScholarships(scholarship.id, 5);
@@ -343,7 +347,7 @@ export default async function ScholarshipDetail({ params }: { params: Promise<{ 
         return val;
     };
 
-    const applyIntro = getApplyIntro(scholarship.application_mode, scholarship.step_guide);
+    const applyIntro = isScoutSelected ? { heading: 'How Athletes Are Selected', text: 'There is no direct application. Athletes are identified through scouting; NSRS profile registration is not a funding application.' } : getApplyIntro(scholarship.application_mode, scholarship.step_guide);
 
     // FAQPage schema
     let faqSchema = null;
@@ -649,7 +653,7 @@ export default async function ScholarshipDetail({ params }: { params: Promise<{ 
                             <WikiInfobox 
                                 title={scholarship.title}
                                 amount={formatAmount(scholarship.amount_annual, scholarship.amount_description)}
-                                deadline={deadlineDisplay(scholarship, { day: 'numeric', month: 'short' }, 'Check portal')}
+                                deadline={isScoutSelected ? 'No direct application' : deadlineDisplay(scholarship, { day: 'numeric', month: 'short' }, 'Check portal')}
                                 eligibility={buildEligibilitySummary()}
                                 provider={scholarship.provider}
                                 applyUrl={cleanApplyUrl || ''}
@@ -685,7 +689,7 @@ export default async function ScholarshipDetail({ params }: { params: Promise<{ 
                             </div>
                         )}
 
-                        {isDeadlinePassed && (
+                        {!isScoutSelected && isDeadlinePassed && (
                             <div className="p-4 bg-amber-50 border border-amber-200 rounded-md flex gap-3">
                                 <Info className="h-5 w-5 text-amber-600 flex-shrink-0 mt-0.5" />
                                 <div>
@@ -941,9 +945,9 @@ export default async function ScholarshipDetail({ params }: { params: Promise<{ 
                         {/* Deadline & Apply Card */}
                         <div id="last-date" className="bg-white border border-slate-200 rounded-3xl p-6 shadow-[0_4px_12px_rgba(0,0,0,0.02)] text-center space-y-4 scroll-mt-24">
                             <div className="bg-red-50 border border-red-100 rounded-2xl p-4 text-center">
-                                <div className="text-[10px] font-black uppercase tracking-wider text-red-700 mb-0.5">Application Deadline</div>
+                                <div className="text-[10px] font-black uppercase tracking-wider text-red-700 mb-0.5">{isScoutSelected ? 'Selection' : 'Application Deadline'}</div>
                                 <div className="text-xl font-black text-red-700 font-heading">
-                                    {deadlineDisplay(scholarship, { day: 'numeric', month: 'short', year: 'numeric' }, 'Check Portal')}
+                                    {isScoutSelected ? 'No direct application' : deadlineDisplay(scholarship, { day: 'numeric', month: 'short', year: 'numeric' }, 'Check Portal')}
                                 </div>
                                 {scholarship.deadline_status === 'expected' && (
                                     <div className="text-[10px] text-red-600 mt-1 font-semibold leading-normal">
@@ -952,7 +956,7 @@ export default async function ScholarshipDetail({ params }: { params: Promise<{ 
                                 )}
                                 {scholarship.deadline_description && (
                                     <div className="text-[10px] text-red-600 mt-1 italic leading-normal">
-                                        {scholarship.deadline_description}
+                                        {isScoutSelected ? 'Selection is through recognized competitions and assessment; individual trials may have their own dates.' : scholarship.deadline_description}
                                     </div>
                                 )}
                             </div>
@@ -965,7 +969,7 @@ export default async function ScholarshipDetail({ params }: { params: Promise<{ 
                                     rel="noopener noreferrer"
                                     className="w-full inline-flex items-center justify-center gap-1.5 bg-brand hover:bg-brand-dark text-white text-sm font-bold rounded-xl py-3.5 shadow-md shadow-blue-100 transition-colors cursor-pointer"
                                 >
-                                    Apply on Official Portal ↗
+                                    {isScoutSelected ? 'Read Official Selection Guide ↗' : 'Apply on Official Portal ↗'}
                                 </a>
                             ) : (
                                 <span className="w-full inline-flex items-center justify-center bg-gray-100 text-gray-400 text-sm font-bold rounded-xl py-3.5 border border-dashed">
