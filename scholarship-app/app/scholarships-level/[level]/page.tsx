@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ level: st
         const canonical = CANONICAL_LEVELS[levelSlug];
         if (canonical) {
             return {
-                title: `${canonical.label} Scholarships - Complete List & Eligibility`,
+                title: `${canonical.label} Scholarships (2026) | IndiaScholarships`,
                 description: `Find all ${canonical.label} scholarships in India. Complete list with eligibility criteria, amounts, deadlines, and application process.`,
                 alternates: {
                     canonical: `https://www.indiascholarships.in/scholarships-level/${levelSlug}`,
@@ -136,6 +136,17 @@ export default async function LevelHubPage({ params }: { params: Promise<{ level
 
                     {/* One contextual link out to the jobs tracker for the same qualification */}
                     <PartnerJobsBox level={displayName} campaign="level-hub" className="mb-4" />
+
+                    {/* Application checklist for this level */}
+                    <section className="mb-12 bg-blue-50/40 rounded-3xl p-8 border border-blue-100">
+                        <h2 className="text-xl font-bold text-gray-900 mb-3">Applying for {displayName} Scholarships: Quick Checklist</h2>
+                        <p className="text-sm text-gray-700 leading-relaxed mb-3">
+                            Use the filters above to narrow down {displayName.toLowerCase()} schemes by state, social category, and annual family income. Most government schemes disburse funds directly to the student&apos;s Aadhaar-seeded bank account via DBT.
+                        </p>
+                        <p className="text-sm text-gray-700 leading-relaxed">
+                            Keep your latest {displayName.toLowerCase()} admission/bonafide certificate, previous marksheet, category certificate (if applicable), and a valid current-year income certificate ready before applying on the official portal. Always verify dates and eligibility rules on the official notice before submitting.
+                        </p>
+                    </section>
 
                     <div className="mt-16 pt-10 border-t border-gray-100">
                         <h2 className="text-2xl font-bold text-gray-900 mb-6">Explore Other Categories</h2>

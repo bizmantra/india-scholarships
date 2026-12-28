@@ -371,10 +371,10 @@ export default async function ScholarshipDetail({ params }: { params: Promise<{ 
         }
     } catch (e) {}
 
-    // FinancialAid schema
+    // MonetaryGrant schema (replaces invalid Schema.org FinancialAid type)
     const financialAidSchema = {
         '@context': 'https://schema.org',
-        '@type': 'FinancialAid',
+        '@type': 'MonetaryGrant',
         name: scholarship.title,
         ...(searchAliases.length > 0 && { alternateName: searchAliases }),
         description: scholarship.intro_seo || scholarship.title,
@@ -383,7 +383,7 @@ export default async function ScholarshipDetail({ params }: { params: Promise<{ 
             currency: 'INR',
             value: scholarship.amount_annual || 0
         },
-        provider: {
+        funder: {
             '@type': 'Organization',
             name: scholarship.provider || 'Scholarship Provider'
         },

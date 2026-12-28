@@ -1,0 +1,11 @@
+# IndiaScholarships
+
+> Free scholarship database and plain-language portal guides for Indian students covering central, state, corporate CSR, private trust, and study-abroad funding (Germany, USA, UK).
+
+## Core Sections
+- [Scholarships Catalog](https://www.indiascholarships.in/scholarships): Search and filter listed scholarships by state, category, income, and education level.
+- [State Scholarships](https://www.indiascholarships.in/state-scholarships): Browse state-specific post-matric and welfare scholarship schemes across India.
+- [Scholarship Guides](https://www.indiascholarships.in/guides): How-to guides for NSP, state portals, and funding categories.
+- [Study Abroad](https://www.indiascholarships.in/study-abroad): Costs, universities, scholarships, visas, and calculators for Germany, USA, and UK.
+- [Free Tools](https://www.indiascholarships.in/tools): Eligibility checker, CGPA converter, and budget/loan calculators.
+- [Sitemap](https://www.indiascholarships.in/sitemap.xml): Full XML sitemap index.

@@ -4,8 +4,8 @@ import ToolsClient from './ToolsClient';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-    title: 'Free Scholarship Tools & Calculators for Indian Students | IndiaScholarships',
-    description: 'Use free IndiaScholarships tools to check scholarship eligibility, convert CGPA to percentage, calculate family income limits, estimate scholarship amounts, plan education budgets, and compare EMI for student loans.',
+    title: 'Free Scholarship Tools & Calculators | IndiaScholarships',
+    description: 'Free tools to check scholarship eligibility, convert CGPA to percentage, estimate amounts, plan education budgets, and compare student loan EMIs.',
     alternates: {
         canonical: 'https://www.indiascholarships.in/tools',
     },

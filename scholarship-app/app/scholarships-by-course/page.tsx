@@ -4,8 +4,8 @@ import Header from '@/app/components/Header';
 import Footer from '@/app/components/Footer';
 
 export const metadata = {
-    title: 'Scholarships by Course - Engineering, Medical, Law & More | IndiaScholarships',
-    description: 'Find scholarships by course and field of study. Browse verified financial aid for Engineering, Medical, Commerce, Science, Law, Management, and other courses in India.',
+    title: 'Scholarships by Course in India (2026) | IndiaScholarships',
+    description: 'Browse scholarships by field of study: Engineering, Medical, Commerce, Science, Law, and Management funding from government and CSR programs.',
     alternates: {
         canonical: 'https://www.indiascholarships.in/scholarships-by-course',
     }
@@ -69,6 +69,17 @@ export default async function CourseScholarshipsPage() {
                             </Link>
                         );
                     })}
+                </section>
+
+                {/* Guidance */}
+                <section className="bg-blue-50/40 rounded-3xl p-8 border border-blue-100 mb-10">
+                    <h2 className="text-xl font-bold text-gray-900 mb-3 font-serif">Choosing Course-Specific vs. General Scholarships</h2>
+                    <p className="text-sm text-gray-700 leading-relaxed mb-3">
+                        Students in professional courses such as B.Tech, MBBS, LLB, and MBA can often apply to two pools of funding: stream-specific awards (from AICTE, corporate CSR foundations, and technical endowments) and general state or central post-matric schemes open to all recognised disciplines.
+                    </p>
+                    <p className="text-sm text-gray-700 leading-relaxed">
+                        Because most government portals prohibit receiving two government scholarships simultaneously, compare total annual support before choosing which scheme to accept. Private CSR scholarships often allow stacking alongside institutional fee waivers — check the official terms for each scheme.
+                    </p>
                 </section>
 
                 {/* Related Links */}

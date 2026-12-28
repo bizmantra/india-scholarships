@@ -81,7 +81,7 @@ export default function HomeClient({
                         </div>
 
                         <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-[var(--color-ink)] tracking-tight mb-5 md:mb-7 font-heading leading-[1.12]">
-                            Find Scholarships <br className="hidden sm:inline" />
+                            Find Verified <br className="hidden sm:inline" />
                             <span className="text-[var(--color-brand)]">Scholarships in India</span>
                         </h1>
                         <p className="text-sm sm:text-base md:text-lg text-[var(--color-ink-soft)] mb-8 md:mb-10 max-w-2xl mx-auto leading-relaxed font-medium">
@@ -93,7 +93,7 @@ export default function HomeClient({
                             <form onSubmit={handleSearch} className="relative w-full shadow-lg rounded-full border border-[var(--color-border-gray)] focus-within:border-[var(--color-brand)] focus-within:ring-4 focus-within:ring-[var(--color-brand)]/15 bg-white transition-all overflow-hidden p-1.5">
                                 <input
                                     type="text"
-                                    placeholder="Search course, class, state (e.g. NSP, Post-Matric, Maharashtra)…"
+                                    placeholder="Search NSP, state, or course…"
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
                                     className="w-full pl-6 pr-32 py-3.5 rounded-full text-sm font-medium focus:outline-none text-[var(--color-ink)] placeholder:text-[var(--color-ink-soft)]/60"
@@ -116,7 +116,7 @@ export default function HomeClient({
                     <div className="container mx-auto px-4 md:px-6 relative">
                         <div className="flex overflow-x-auto scrollbar-none snap-x snap-mandatory md:grid md:grid-cols-3 gap-3 md:gap-6 max-w-5xl mx-auto -mx-4 px-4 md:mx-auto md:px-0">
                             {[
-                                { title: 'Official Links', desc: 'Each listing links to where you apply.', color: 'text-[var(--color-success)] bg-[var(--color-success-soft)]' },
+                                { title: 'Official Links', desc: 'Direct official portal links.', color: 'text-[var(--color-success)] bg-[var(--color-success-soft)]' },
                                 { title: 'Filter Your Way', desc: 'By category, income, and state.', color: 'text-[var(--color-brand)] bg-[var(--color-brand-soft)]' },
                                 { title: 'Plain Guides', desc: 'How-to guides for major portals.', color: 'text-[#F59E0B] bg-[#FEF3C7]' }
                             ].map((feature, i) => (
@@ -253,9 +253,9 @@ export default function HomeClient({
                                     📊
                                 </div>
                                 <div>
-                                    <h4 className="text-base font-extrabold text-[var(--color-ink)] font-heading leading-snug">
+                                    <h3 className="text-base font-extrabold text-[var(--color-ink)] font-heading leading-snug">
                                         India Scholarships Statistics Report (2025-2026)
-                                    </h4>
+                                    </h3>
                                     <p className="text-xs text-[var(--color-ink-soft)] mt-1 font-medium leading-relaxed">
                                         Figures on central government scholarship budgets, corporate CSR funding, and Indian students studying abroad.
                                     </p>

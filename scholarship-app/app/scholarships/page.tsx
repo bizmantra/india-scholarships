@@ -4,8 +4,8 @@ import Header from '@/app/components/Header';
 import Footer from '@/app/components/Footer';
 
 export const metadata = {
-    title: 'Verified Scholarships Catalog - Search & Filter | IndiaScholarships',
-    description: 'Use the IndiaScholarships faceted search catalog to filter through hundreds of verified government and private schemes by caste, state, education level, and income.',
+    title: 'Scholarships in India: Search & Filter | IndiaScholarships',
+    description: 'Search and filter government, corporate CSR, and private scholarships in India by state, category, income limit, and education level.',
     alternates: {
         canonical: 'https://www.indiascholarships.in/scholarships',
     }
@@ -14,8 +14,21 @@ export const metadata = {
 export default async function ScholarshipsPage() {
     const scholarships = await getScholarshipsCatalog();
 
+    const breadcrumbSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.indiascholarships.in/' },
+            { '@type': 'ListItem', position: 2, name: 'Scholarships', item: 'https://www.indiascholarships.in/scholarships' },
+        ],
+    };
+
     return (
         <div className="min-h-screen bg-white">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+            />
             <Header />
 
             <main className="py-10 bg-gray-50/50">

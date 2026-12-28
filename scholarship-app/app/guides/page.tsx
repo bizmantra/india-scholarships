@@ -7,8 +7,8 @@ import { getAllPillars, PillarMetadata } from '@/lib/pillars';
 import { getAllArticles } from '@/lib/articles';
 
 export const metadata: Metadata = {
-    title: 'Scholarship Guides — Topic Guides, Portal Guides & How-To Articles | IndiaScholarships',
-    description: 'Everything explaining how India\'s scholarship systems work — evergreen topic guides by state and category, official portal login/status guides, and step-by-step how-to articles.',
+    title: 'Scholarship Guides & Portal How-Tos | IndiaScholarships',
+    description: 'Step-by-step guides for NSP, MahaDBT, OASIS, and state scholarship portals, plus category guides for SC/ST, OBC, and engineering students.',
     alternates: {
         canonical: 'https://www.indiascholarships.in/guides',
     },
@@ -95,8 +95,21 @@ export default function GuidesIndexPage() {
         .filter((p) => p.clusterStates.length > 0)
         .sort((a, b) => a.title.localeCompare(b.title));
 
+    const breadcrumbSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.indiascholarships.in/' },
+            { '@type': 'ListItem', position: 2, name: 'Scholarship Guides', item: 'https://www.indiascholarships.in/guides' },
+        ],
+    };
+
     return (
         <div className="min-h-screen bg-white">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+            />
             <Header />
 
             <div className="bg-gray-50 border-b border-gray-100">

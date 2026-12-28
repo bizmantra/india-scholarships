@@ -45,8 +45,9 @@ export default function Header() {
                         <Image
                             src="/logo/logo-is.png"
                             alt="IndiaScholarships"
-                            fill
-                            className="object-cover"
+                            width={40}
+                            height={40}
+                            className="object-cover w-10 h-10"
                             priority
                         />
                     </div>
