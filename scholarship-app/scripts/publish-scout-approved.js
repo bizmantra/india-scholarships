@@ -15,6 +15,7 @@ const path = require('path');
 const Database = require('better-sqlite3');
 const inbox = require('./lib/agent-inbox');
 const { cleanLinks } = require('./lib/source-tiers');
+const { deadlineColumns } = require('./lib/deadline-confirm');
 
 const dryRun = process.argv.includes('--dry-run');
 const AGENT = 'scout-publisher';
@@ -75,6 +76,7 @@ function run() {
     `);
     const markProposal = db.prepare(`UPDATE agent_proposals SET status = ?, decision_note = ? WHERE id = ?`);
 
+    const hasStatus = db.prepare('PRAGMA table_info(scholarships)').all().some(c => c.name === 'deadline_status');
     let published = 0;
     const publishedSlugs = [];
 
@@ -103,7 +105,14 @@ function run() {
             continue;
         }
         db.transaction(() => {
-            insert.run(toRow(fields));
+            const row = toRow(fields);
+            insert.run(row);
+            // The scout does not check its quote, so its date is an estimate until a later check confirms it
+            if (hasStatus && /^\d{4}-\d{2}-\d{2}$/.test(row.deadline || '')) {
+                const columns = deadlineColumns({ new_value: row.deadline, evidence_json: proposal.evidence_json, source_citation: row.official_source }, row);
+                db.prepare(`UPDATE scholarships SET ${Object.keys(columns).map(c => `${c} = ?`).join(', ')} WHERE id = ?`)
+                    .run(...Object.values(columns), row.id);
+            }
             insertChangelog.run(fields.id, fields.title, 'scout_added', JSON.stringify({
                 source_citation: fields.official_source,
                 approved_by: proposal.decided_by,

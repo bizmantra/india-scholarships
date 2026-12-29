@@ -5,6 +5,7 @@ import { AlertTriangle, Check, CheckCircle2, Circle, ExternalLink, Loader2, Rota
 import { afterDecision, api, CATEGORY_LABELS, handle, refreshActivity, refreshSummary, short } from './orchestrator';
 import { log, post, useStore, type Message, type Tone } from './store';
 import { LABELS as SA_LABELS, fieldType as saFieldType, parseTargetId } from '@/scripts/lib/sa-inbox';
+import { confirmsDeadline } from '@/scripts/lib/deadline-confirm';
 
 const toneText: Record<Tone, string> = {
     good: 'text-cc-good',
@@ -265,7 +266,7 @@ function ProposalsCard({ message }: { message: Extract<Message, { type: 'proposa
                                                 <span className="mx-1.5 text-cc-faint">→</span>
                                                 <span className="text-cc-text">{formatValue(i.field, i.new_value)}</span>
                                             </p>
-                                            <EvidenceLine json={i.evidence_json} field={i.field} />
+                                            <EvidenceLine json={i.evidence_json} field={i.field} item={i} />
                                         </>}
                                         <DecisionLine decision={decisions[i.id]} onUndo={() => undo(i.id)} onForce={() => decide([i.id], 'approve', true)} />
                                     </div>
@@ -435,7 +436,10 @@ const TIER_LABELS: Record<string, string> = {
     official: 'official site', provider: 'provider site', platform: 'application platform', aggregator: 'listing site', news: 'news site',
 };
 
-export function EvidenceLine({ json, field }: { json: string | null; field: string | null }) {
+export function EvidenceLine({ json, field, item }: {
+    json: string | null; field: string | null;
+    item?: { source_citation?: string | null; live_official_source?: string | null; live_apply_url?: string | null };
+}) {
     if (!json) return <p className="mt-1 text-[11px] text-cc-faint">No evidence recorded (proposed before evidence was required)</p>;
     let e: any;
     try { e = JSON.parse(json); } catch { return null; }
@@ -460,6 +464,13 @@ export function EvidenceLine({ json, field }: { json: string | null; field: stri
                 {host && <span className={e.officialSource ? 'text-cc-good' : 'text-cc-warn'}>{e.officialSource ? 'official site' : TIER_LABELS[e.tier] || 'other site'}</span>}
                 {e.specificSource === false && <span className="text-cc-warn">home page only</span>}
             </p>
+            {field === 'deadline' && item && (
+                <p className="text-cc-muted">
+                    Approving shows this date as {confirmsDeadline({ evidence_json: json, source_citation: item.source_citation }, { official_source: item.live_official_source, apply_url: item.live_apply_url })
+                        ? <span className="font-bold text-cc-good">confirmed</span>
+                        : <span className="font-bold text-cc-warn">expected (no official evidence)</span>}
+                </p>
+            )}
             {e.quote && <p className="italic text-cc-text-2">"{e.quote}"</p>}
             {Array.isArray(e.signals) && e.signals.length > 0 && (
                 <details className="text-cc-muted">

@@ -13,7 +13,7 @@
  *   not_earlier  it does not bring a live upcoming deadline forward
  * Anything unclear fails, and stays in the Inbox for the owner.
  */
-const { sourceTier, hostOf } = require('./source-tiers');
+const { hostOf, isOwnOrGovernment } = require('./source-tiers');
 const { nameOnPage } = require('./evidence');
 const { dayNumber } = require('./deadline-targets');
 
@@ -64,17 +64,6 @@ function applicationDates(text, options) {
         const after = text.slice(d.end, Math.min(dates[i + 1]?.start ?? text.length, d.end + 60));
         return /^\W*(?:is|will be)\b/i.test(after) && APPLY.test(after) && !OTHER.test(after);
     }).map(d => ({ ...d, sentence: text.slice(Math.max(0, d.start - 140), d.end + 60).trim() }));
-}
-
-// Is the page on a government site, or on the site this scholarship already gives as its own?
-function isOwnOrGovernment(url, row) {
-    const host = hostOf(url);
-    if (!host || !['official', 'provider'].includes(sourceTier(url))) return false;
-    if (/(^|\.)(gov\.in|nic\.in)$/.test(host)) return true;
-    // Anyone can post on these, so a listed link there proves nothing
-    if (/(^|\.)(facebook|instagram|x|twitter|linkedin|scribd|medium|blogspot|wordpress|google|telegram|t)\.(com|me)$/.test(host)) return false;
-    const own = `${row.official_source || ''} ${row.apply_url || ''}`.split(/[\s,]+/).map(hostOf).filter(Boolean);
-    return own.some(o => o === host || host.endsWith('.' + o) || o.endsWith('.' + host));
 }
 
 const isSpecific = url => { try { const u = new URL(url); return u.pathname.replace(/\/+$/, '').length > 1 || u.search.length > 1; } catch { return false; } };

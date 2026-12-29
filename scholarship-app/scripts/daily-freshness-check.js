@@ -103,7 +103,7 @@ async function runDailyCheck() {
     `);
 
     // How each proposed value was handled by the inbox (see proposeFieldChange)
-    const outcomes = { created: 0, superseded: 0, repeat: 0, unchanged: 0, unconfirmed: 0, invalid: 0, minor: 0, rejected_before: 0 };
+    const outcomes = { created: 0, superseded: 0, repeat: 0, unchanged: 0, unconfirmed: 0, invalid: 0, minor: 0, rejected_before: 0, no_source: 0 };
     let pendingReviewCount = 0;
     let failedCount = 0;
     const reviewChanges = [];

@@ -54,6 +54,24 @@ function sourceTier(url) {
     return 'provider';
 }
 
+// Is the page on a government site, or on the site this scholarship already gives as its own?
+function isOwnOrGovernment(url, row) {
+    const host = hostOf(url);
+    if (!host || !['official', 'provider'].includes(sourceTier(url))) return false;
+    if (/(^|\.)(gov\.in|nic\.in)$/.test(host)) return true;
+    // Anyone can post on these, so a listed link there proves nothing
+    if (/(^|\.)(facebook|instagram|x|twitter|linkedin|scribd|medium|blogspot|wordpress|google|telegram|t)\.(com|me)$/.test(host)) return false;
+    const own = `${row?.official_source || ''} ${row?.apply_url || ''}`.split(/[\s,]+/).map(hostOf).filter(Boolean);
+    return own.some(o => o === host || host.endsWith('.' + o) || o.endsWith('.' + host));
+}
+
+// True when a source field cites addresses and every one of them is our own site or a search redirect.
+// A note with no web address in it ("checked by phone") is not judged.
+function citesOnlyNonSources(value) {
+    const urls = splitUrls(value);
+    return urls.length > 0 && urls.every(u => sourceTier(u) === 'invalid');
+}
+
 // Tiers that can point to a scholarship but cannot be the final word on a fact
 const isSecondaryTier = tier => ['platform', 'aggregator', 'news'].includes(tier);
 // Best first: used to prefer the more trustworthy of two answers
@@ -67,4 +85,4 @@ function cleanLinks({ apply_url, official_source }) {
     return { official_source: official, apply_url: one(apply_url, v => splitUrls(v).find(u => sourceTier(u) !== 'invalid')) || official };
 }
 
-module.exports = { sourceTier, splitUrls, bestUrl, cleanLinks, isSecondaryTier, hostOf, TIER_RANK, COACHING, PLATFORMS, AGGREGATORS, NEWS };
+module.exports = { isOwnOrGovernment, citesOnlyNonSources, sourceTier, splitUrls, bestUrl, cleanLinks, isSecondaryTier, hostOf, TIER_RANK, COACHING, PLATFORMS, AGGREGATORS, NEWS };
