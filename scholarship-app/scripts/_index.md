@@ -5,8 +5,8 @@ Generated catalog of `scholarship-app/scripts/`. Re-run `python3 -I _tools/scrip
 
 ## Subfolders
 
-- `lib/` (16 files)
-- `study-abroad/` (116 files)
+- `lib/` (25 files)
+- `study-abroad/` (129 files)
 
 ## Top-level scripts
 
@@ -33,6 +33,7 @@ Generated catalog of `scholarship-app/scripts/`. Re-run `python3 -I _tools/scrip
 - `check-data-formats.js` — Format gate: fails (exit 1) if any scholarship or Study Abroad row has a field in a format the site 
 - `check-editorial-gaps.js` — console.log('🔍 Checking Editorial Content & News Gaps across database...');
 - `check-gap.js` — scripts/check-gap.js
+- `check-links.js` — Weekly link check: every Apply link and official link of every active scholarship.
 - `check-localized-gsc.js` — if (!email || !privateKey) {
 - `check-rajasthan.js` — console.log(rows);
 - `check_404s.js` — if (!fs.existsSync(csvPath)) {
@@ -122,6 +123,7 @@ Generated catalog of `scholarship-app/scripts/`. Re-run `python3 -I _tools/scrip
 - `morning-briefing.js` — Morning Briefing
 - `post-new-to-telegram.js` — scripts/post-new-to-telegram.js
 - `post-to-telegram.js` — scripts/post-to-telegram.js
+- `propose-seo-quickwin-deadlines-2026-12-23.js` — One-off: file four deadline proposals (read on the official pages on 2026-12-23) into the local agen
 - `publish-all-articles.js` — console.log('🔄 Resetting all article publishing dates to:', todayStr);
 - `publish-scout-approved.js` — Publish Scout-Approved Scholarships
 - `pull-from-turso.js` — Download the current Turso database into data/scholarships.db, the local working copy.
