@@ -49,6 +49,9 @@ function NewScholarshipSummary({ payloadJson, evidenceJson }: { payloadJson?: st
 
 interface Row {
     id: number;
+    source_citation?: string | null;
+    live_official_source?: string | null;
+    live_apply_url?: string | null;
     agent: string;
     kind: string;
     scholarship_title: string;
@@ -244,7 +247,7 @@ export default function InboxQueue({ team }: { team: string | null }) {
                                                     <EvidenceLine json={r.evidence_json} field={r.field} />
                                                 </>
                                             ) : (
-                                                <EvidenceLine json={r.evidence_json} field={r.field} />
+                                                <EvidenceLine json={r.evidence_json} field={r.field} item={r} />
                                             )}
                                             {href && <a href={href} target="_blank" rel="noreferrer" className="mt-2 inline-block text-[11px] text-cc-link hover:underline">Open the page</a>}
                                         </td>

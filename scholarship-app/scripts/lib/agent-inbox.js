@@ -13,6 +13,9 @@
  * better-sqlite3 database handle.
  */
 
+const { citesOnlyNonSources } = require('./source-tiers');
+const { confirmsDeadline, deadlineColumns } = require('./deadline-confirm');
+
 const DDL = [
     `CREATE TABLE IF NOT EXISTS agent_proposals (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -111,6 +114,8 @@ const FIELD_TYPES = {
 const PLACEHOLDERS = new Set(['', 'na', 'n/a', 'nil', 'none', 'null', 'unknown', 'not available', 'not specified', 'not found', 'tbd', 'check portal', '-', '0']);
 // Longer "we don't know" phrasings, e.g. "Check portal for email/phone support"
 const PLACEHOLDER_PHRASES = /^(check (the )?(official )?(portal|website)|not (specified|available|found|mentioned|published)|contact (the )?(provider|institution))/i;
+
+const hasColumn = (db, column) => db.prepare('PRAGMA table_info(scholarships)').all().some(c => c.name === column);
 
 function ensureAgentTables(db) {
     for (const sql of DDL) db.exec(sql);
@@ -214,6 +219,7 @@ function classify(field, oldValue, newValue, { withDateChange = false } = {}) {
  *   'unconfirmed'    the agent found nothing (blank/placeholder): not proposed
  *   'invalid'        the value is in the wrong format: not proposed
  *   'minor'          same fact in different words (see isMinorRewrite): not proposed, unless allowRewording
+ *   'no_source'      the only source is our own site or a search redirect: not proposed
  *   'rejected_before' the owner already rejected this exact value
  *   'repeat'         the same value is already waiting; its count is bumped
  *   'superseded'     a different value was waiting; it is replaced by this one
@@ -228,6 +234,16 @@ function proposeFieldChange(db, { agent, scholarshipId, scholarshipTitle, field,
     if (isUnconfirmed(field, after)) return 'unconfirmed';
     if (validateValue(field, after)) return 'invalid';
     if (!allowRewording && isMinorRewrite(field, before, after, { withDateChange })) return 'minor';
+
+    // Our own pages (and search redirects) are not a source for anything
+    if (citesOnlyNonSources(evidence?.source || source)) return 'no_source';
+
+    // Already on file as an estimate, and this proposal would not confirm it: nothing to ask the owner again
+    if (field === 'deadline' && hasColumn(db, 'deadline_expected')) {
+        const row = db.prepare('SELECT deadline_status, deadline_expected, official_source, apply_url FROM scholarships WHERE id = ?').get(scholarshipId);
+        if (row?.deadline_status === 'expected' && row.deadline_expected === after
+            && !confirmsDeadline({ evidence_json: evidenceJson, source_citation: source }, row)) return 'unchanged';
+    }
 
     const rejected = db.prepare(`SELECT 1 FROM agent_proposals WHERE kind = 'field_change' AND scholarship_id = ? AND field = ?
                                  AND status = 'rejected' AND new_value = ?`).get(scholarshipId, field, after);
@@ -284,14 +300,17 @@ function approveFieldProposal(db, proposal, actor) {
     const live = db.prepare(`SELECT ${proposal.field} AS value FROM scholarships WHERE id = ?`).get(proposal.scholarship_id);
     if (!live) throw new Error(`Scholarship ${proposal.scholarship_id} not found`);
 
+    if (citesOnlyNonSources(proposal.source_citation)) throw new Error('The only source given is our own site or a search redirect');
+
     let changelogId;
     db.transaction(() => {
-        // An approved deadline has a source behind it, so it stops being an estimate ("expected") or unknown.
-        // Older local copies may not have the column yet.
-        const confirmsDeadline = proposal.field === 'deadline'
-            && db.prepare('PRAGMA table_info(scholarships)').all().some(c => c.name === 'deadline_status');
-        db.prepare(`UPDATE scholarships SET ${proposal.field} = ?, verified_status = 'Verified', last_verified = datetime('now')${confirmsDeadline ? ", deadline_status = 'confirmed'" : ''} WHERE id = ?`)
-            .run(storedValue(proposal.field, proposal.new_value), proposal.scholarship_id);
+        // A deadline is only "confirmed" with official evidence; otherwise it is stored as an estimate.
+        // Older local copies may not have the status columns yet.
+        const columns = proposal.field === 'deadline' && hasColumn(db, 'deadline_status')
+            ? deadlineColumns(proposal, db.prepare('SELECT official_source, apply_url FROM scholarships WHERE id = ?').get(proposal.scholarship_id))
+            : { [proposal.field]: storedValue(proposal.field, proposal.new_value) };
+        db.prepare(`UPDATE scholarships SET ${Object.keys(columns).map(c => `${c} = ?`).join(', ')}, verified_status = 'Verified', last_verified = datetime('now') WHERE id = ?`)
+            .run(...Object.values(columns), proposal.scholarship_id);
         changelogId = db.prepare(`INSERT INTO scholarship_changelog (scholarship_id, scholarship_title, action_type, details) VALUES (?, ?, 'reviewed_applied', ?)`)
             .run(proposal.scholarship_id, proposal.scholarship_title, JSON.stringify({
                 changes: [{ field: proposal.field, old: asText(live.value), new: proposal.new_value }],

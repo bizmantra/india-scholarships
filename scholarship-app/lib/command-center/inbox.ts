@@ -14,6 +14,8 @@ import { getClient, scholarshipsHasColumn } from '@/lib/db';
 import { COUNTRIES } from '@/lib/study-abroad/countries';
 import * as rules from '@/scripts/lib/agent-inbox';
 import * as sa from '@/scripts/lib/sa-inbox';
+import { deadlineColumns } from '@/scripts/lib/deadline-confirm';
+import { citesOnlyNonSources } from '@/scripts/lib/source-tiers';
 import { refreshScholarshipPages, refreshStudyAbroadPages } from './revalidate';
 import { rows } from './server';
 
@@ -54,7 +56,7 @@ export interface DecideResult {
 }
 
 const LIST_SQL = `
-    SELECT p.*, s.slug, s.state, s.deadline AS live_deadline, COALESCE(g.clicks, 0) AS clicks,
+    SELECT p.*, s.slug, s.state, s.deadline AS live_deadline, s.official_source AS live_official_source, s.apply_url AS live_apply_url, COALESCE(g.clicks, 0) AS clicks,
            CASE WHEN s.deadline GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'
                 THEN CAST(julianday(s.deadline) - julianday(date('now')) AS INTEGER) END AS days_to_deadline,
            CASE WHEN p.field = 'deadline' AND p.new_value GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'
@@ -400,16 +402,21 @@ export async function decide(ids: number[], action: 'approve' | 'reject', actor:
             result.skipped.push({ id, title: p.scholarship_title, reason: `${field} was changed to "${shortValue(liveValue)}" after the agent looked. Review it again.` });
             continue;
         }
+        if (citesOnlyNonSources(p.source_citation)) { result.skipped.push({ id, title: p.scholarship_title, reason: 'The only source given is our own site or a search redirect' }); continue; }
+        // A deadline is only "confirmed" with official evidence; otherwise it is stored as an estimate
+        const columns: Record<string, unknown> = field === 'deadline' && hasDeadlineStatus
+            ? deadlineColumns(p, liveRow)
+            : { [field]: rules.storedValue(field, p.new_value) };
         statements.push(
             {
-                // An approved deadline has a source behind it, so it stops being an estimate ("expected") or unknown
-                sql: `UPDATE scholarships SET ${field} = ?, verified_status = 'Verified', last_verified = datetime('now')${field === 'deadline' && hasDeadlineStatus ? ", deadline_status = 'confirmed'" : ''} WHERE id = ?`,
-                args: [rules.storedValue(field, p.new_value), p.scholarship_id],
+                sql: `UPDATE scholarships SET ${Object.keys(columns).map(c => `${c} = ?`).join(', ')}, verified_status = 'Verified', last_verified = datetime('now') WHERE id = ?`,
+                args: [...Object.values(columns), p.scholarship_id] as any[],
             },
             {
                 sql: "INSERT INTO scholarship_changelog (scholarship_id, scholarship_title, action_type, details) VALUES (?, ?, 'reviewed_applied', ?)",
                 args: [p.scholarship_id, p.scholarship_title, JSON.stringify({
                     changes: [{ field, old: liveValue ?? '', new: p.new_value }],
+                    ...(field === 'deadline' && hasDeadlineStatus ? { previous_status: liveRow.deadline_status ?? null, previous_expected: liveRow.deadline_expected ?? null, applied_as: columns.deadline_status } : {}),
                     source_citation: p.source_citation,
                     approved_by: actor,
                     proposal_id: id,
@@ -537,20 +544,29 @@ export async function undo(id: number, actor: string): Promise<{ ok: boolean; me
         args: [id],
     });
     if (!log.rows[0]) return { ok: false, message: 'No record of this approval was found, so it cannot be undone automatically.' };
-    const previous = JSON.parse(String(log.rows[0].details)).changes?.[0]?.old ?? '';
-    const live = await client.execute({ sql: `SELECT ${field} AS value FROM scholarships WHERE id = ?`, args: [p.scholarship_id] });
-    if (!rules.sameValue(field, live.rows[0]?.value, p.new_value)) {
+    const details = JSON.parse(String(log.rows[0].details));
+    const previous = details.changes?.[0]?.old ?? '';
+    const hasDeadlineStatus = field === 'deadline' && await scholarshipsHasColumn('deadline_status');
+    const live = await client.execute({ sql: `SELECT * FROM scholarships WHERE id = ?`, args: [p.scholarship_id] });
+    const liveRow: any = live.rows[0];
+    // A deadline approved as an estimate sits in deadline_expected, not in deadline
+    const applied = details.applied_as === 'expected' ? liveRow?.deadline_expected : liveRow?.[field];
+    if (!rules.sameValue(field, applied, p.new_value)) {
         return { ok: false, message: `${field} has changed again since the approval, so it was left as it is.` };
     }
-    const hasDeadlineStatus = await scholarshipsHasColumn('deadline_status');
     const restored = rules.FIELD_TYPES[field as keyof typeof rules.FIELD_TYPES] === 'int' && previous !== '' ? Number(previous) : previous;
+    const columns: Record<string, unknown> = { [field]: restored };
+    if (hasDeadlineStatus && 'previous_status' in details) {
+        columns.deadline_status = details.previous_status;
+        columns.deadline_expected = details.previous_expected;
+    } else if (hasDeadlineStatus && !/^\d{4}-\d{2}-\d{2}$/.test(String(restored))) {
+        // Older approvals did not record the status: back to "expected" if an estimate is on file, otherwise "unknown"
+        columns.deadline_status = liveRow.deadline_expected ? 'expected' : 'unknown';
+    }
     await client.batch([
         {
-            // Back to a non-date value: go back to "expected" if an estimate is on file, otherwise "unknown"
-            sql: `UPDATE scholarships SET ${field} = ?${field === 'deadline' && hasDeadlineStatus && !/^\d{4}-\d{2}-\d{2}$/.test(String(restored))
-                ? ", deadline_status = CASE WHEN deadline_expected IS NOT NULL AND deadline_expected <> '' THEN 'expected' ELSE 'unknown' END"
-                : ''} WHERE id = ?`,
-            args: [restored, p.scholarship_id],
+            sql: `UPDATE scholarships SET ${Object.keys(columns).map(c => `${c} = ?`).join(', ')} WHERE id = ?`,
+            args: [...Object.values(columns), p.scholarship_id] as any[],
         },
         {
             sql: "INSERT INTO scholarship_changelog (scholarship_id, scholarship_title, action_type, details) VALUES (?, ?, 'undo', ?)",
