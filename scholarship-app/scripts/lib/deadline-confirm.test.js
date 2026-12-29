@@ -22,7 +22,7 @@ test('only agreed answers on a government or own page confirm a date', () => {
 
 test('weak evidence is stored as an estimate, not a date', () => {
     assert.deepEqual(deadlineColumns(proposal('secondary', 'https://www.buddy4study.com/page/x'), row),
-        { deadline: 'Not specified', deadline_status: 'expected', deadline_expected: '2027-01-15' });
+        { deadline: '', deadline_status: 'expected', deadline_expected: '2027-01-15' });
 });
 
 function database() {
@@ -46,7 +46,7 @@ test('approving a listing-site date writes an estimate and is not asked again', 
     assert.equal(propose(db, 'secondary', 'https://www.buddy4study.com/page/x'), 'created');
     inbox.approveFieldProposal(db, db.prepare('SELECT * FROM agent_proposals').get(), 'owner');
     assert.deepEqual(db.prepare('SELECT deadline, deadline_status, deadline_expected FROM scholarships').get(),
-        { deadline: 'Not specified', deadline_status: 'expected', deadline_expected: '2027-01-15' });
+        { deadline: '', deadline_status: 'expected', deadline_expected: '2027-01-15' });
     assert.equal(propose(db, 'secondary', 'https://www.buddy4study.com/page/x'), 'unchanged');
     assert.equal(propose(db, 'verified', 'https://example-trust.org/notice'), 'created');
 });

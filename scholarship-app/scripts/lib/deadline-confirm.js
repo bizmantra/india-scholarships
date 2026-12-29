@@ -19,7 +19,7 @@ function confirmsDeadline(proposal, row) {
 function deadlineColumns(proposal, row) {
     const value = String(proposal.new_value);
     if (confirmsDeadline(proposal, row)) return { deadline: value, deadline_status: 'confirmed' };
-    return { deadline: 'Not specified', deadline_status: 'expected', deadline_expected: value };
+    return { deadline: '', deadline_status: 'expected', deadline_expected: value };
 }
 
 module.exports = { confirmsDeadline, deadlineColumns };

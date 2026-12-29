@@ -260,7 +260,7 @@ export function formatDeadlineDate(
  * What to show as a scholarship's deadline.
  *
  * A date is only shown as a deadline when it is confirmed. A row with deadline_status 'expected' keeps its
- * estimate in deadline_expected and has "Not specified" in deadline, so every list, filter and "closing soon" query
+ * estimate in deadline_expected and has an empty deadline, so every list, filter and "closing soon" query
  * already treats it as having no fixed date. Here it reads "Expected ~31 Oct 2026" instead.
  */
 export function deadlineDisplay(
